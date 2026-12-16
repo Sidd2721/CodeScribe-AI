@@ -5,14 +5,25 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
       "destination": {
         "type": "service",
         "service": "codescribe-ai"
       }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "frontend"
+      }
     }
   ],
   "services": {
+    "frontend": {
+      "root": "public",
+      "outputDirectory": "."
+    },
     "codescribe-ai": {
       "root": ".",
       "entrypoint": "api/index.py",

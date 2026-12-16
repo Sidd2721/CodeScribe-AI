@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import time
 from uuid import uuid4
 
 from flask import Blueprint, Response, current_app, g, jsonify, request
@@ -34,7 +35,7 @@ def _quality_before_request():
     allowed, limit, remaining, reset = limiter.consume(client_fingerprint(request))
     g.rate_limit = (limit, remaining, reset)
     if not allowed:
-        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(__import__("time").monotonic())))
+        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(time.monotonic())))
     return None
 
 
