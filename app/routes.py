@@ -18,7 +18,7 @@ from app.ingest.zip_upload import ingest_zip_bytes
 from app.llm.router import build_router
 from app.pipeline.executor import PipelineExecutor
 from app.ratelimit import TokenBucketLimiter
-from app.security import client_fingerprint
+from app.security import client_fingerprint, scan_and_redact
 from app.render.export import export_json
 from app.render.mermaid import render_mermaid
 from app.render.offline import document_symbols, render_overview, render_tree
@@ -41,7 +41,7 @@ def _quality_before_request():
         allowed, limit, remaining, reset = limiter.consume(key)
     g.rate_limit = (limit, remaining, reset)
     if not allowed:
-        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(time.monotonic())))
+        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(time.time())))
     return None
 
 
@@ -139,16 +139,31 @@ def _audit(action: str, actor: str, target: str | None = None, detail: dict | No
         store.audit.append({"actor": actor, "action": action, "target": target, "detail": detail or {}})
 
 
+def _is_test_path(path: str) -> bool:
+    parts = [part for part in path.replace("\\", "/").split("/") if part]
+    if not parts:
+        return False
+    name = parts[-1]
+    return "tests" in parts or "test" in parts or name.startswith("test_") or name.endswith("_test.py")
+
+
 @api_bp.post("/analyze")
 def analyze():
     started = time.perf_counter()
     is_multipart = bool(request.files)
-    body = request.get_json(silent=True) or {} if not is_multipart else {}
+    if is_multipart:
+        body: dict = {}
+    else:
+        raw_body = request.get_json(silent=True)
+        if raw_body is not None and not isinstance(raw_body, dict):
+            raise ProblemError("UNSUPPORTED_SOURCE", "Request body must be a JSON object.")
+        body = raw_body or {}
+    settings = current_app.config["CODESCRIBE"]
     idem_key = request.headers.get("Idempotency-Key")
     idem_scope = None
     if idem_key:
         user_for_key = current_user()
-        idem_scope = user_for_key.user_id or client_fingerprint(request)
+        idem_scope = user_for_key.user_id or client_fingerprint(request, settings.ip_hash_salt)
         idem = current_app.extensions.setdefault("idempotency", IdempotencyStore())
         try:
             replay = idem.begin(idem_scope, idem_key, body)
@@ -160,89 +175,129 @@ def analyze():
             completed = idem.wait(idem_scope, idem_key)
             if completed:
                 return jsonify(completed["body"]), completed["status_code"]
-    source = body.get("source") or {}
-    kind = "zip" if is_multipart else source.get("kind", "paste")
-    code = source.get("code", "")
-    mode = request.form.get("mode", "quick") if is_multipart else body.get("mode", "quick")
-    settings = current_app.config["CODESCRIBE"]
-    user = current_user()
-    source_files: dict[str, bytes | str] | None = None
-    commit_sha = None
-    if kind == "github":
-        if not user.signed_in:
-            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to import a repository.")
-        try:
-            ingested = ingest_github_url(source.get("url", ""), settings)
-        except ValueError as exc:
-            raise ProblemError(str(exc), "The repository could not be imported.") from exc
-        source_files = dict(ingested.files)
-        commit_sha = ingested.commit_sha
-    elif kind == "zip":
-        if not user.signed_in:
-            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to upload a zip archive.")
-        upload = request.files.get("file")
-        if upload is None:
-            raise ProblemError("EMPTY_INPUT", "Upload a zip archive.")
-        try:
-            source_files = dict(ingest_zip_bytes(upload.read(settings.max_upload_bytes + 1), settings))
-        except ValueError as exc:
-            code_value = str(exc)
-            raise ProblemError(code_value if code_value in {"INPUT_TOO_LARGE", "UNSUPPORTED_SOURCE"} else "UNSUPPORTED_SOURCE", "The zip archive could not be imported.") from exc
-    elif kind != "paste":
-        raise ProblemError("UNSUPPORTED_SOURCE", "The requested source kind is unsupported.")
-    if source_files is None and (not isinstance(code, str) or not code.strip()):
-        raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
-    if mode != "quick" and not user.signed_in:
-        raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to use standard analysis mode.")
-    source_bytes = len(code.encode("utf-8")) if source_files is None else sum(len(value) for value in source_files.values() if isinstance(value, bytes))
-    max_bytes = settings.max_paste_bytes if user.signed_in else settings.anon_max_paste_bytes
-    if source_files is None and source_bytes > max_bytes:
-        raise ProblemError("INPUT_TOO_LARGE", "The pasted source exceeds the configured limit.")
-    if mode not in {"quick", "standard"}:
-        raise ProblemError("UNSUPPORTED_SOURCE", "The requested mode is unsupported.")
-    analysis = analyze_source(code, "pasted.py") if source_files is None else analyze_files(source_files)
-    if analysis.file_errors and not analysis.symbols:
-        error = analysis.file_errors[0]
-        raise ProblemError(error.get("code", "SYNTAX_ERROR"), "The pasted source could not be parsed.", file="pasted.py", line=error.get("line"))
-    if mode == "standard":
-        quota = current_app.extensions.get("codescribe_quota")
-        if quota is not None and not quota.consume_standard_job(user):
-            raise ProblemError("QUOTA_EXCEEDED", "The daily standard-job quota has been reached.")
-    elif not user.signed_in:
-        quota = current_app.extensions.get("codescribe_quota")
-        if quota is not None and not quota.consume_anonymous_quick_job(client_fingerprint(request, settings.ip_hash_salt)):
-            raise ProblemError("QUOTA_EXCEEDED", "The daily anonymous quick-job quota has been reached.")
-    graph = analyze_graph(analysis.edges, analysis.symbols)
-    docs = document_symbols(analysis.symbols)
-    job_id = str(uuid4())
-    warnings = [{"code": item["code"], "file": item["file"]} for item in analysis.file_errors]
-    job = {
-        "job_id": job_id,
-        "status": "done" if mode == "quick" else "planned",
-        "mode": mode,
-        "owner_user_id": user.user_id,
-        "stats": {
-            "files": sum(1 for item in analysis.files if item.get("python")),
-            "symbols": len(analysis.symbols),
-            "bytes": source_bytes,
-        },
-        "warnings": warnings,
-        "analysis": analysis.to_dict(),
-        "graph": graph,
-        "docs": docs,
-        "tree": render_tree(analysis.symbols),
-        "overview": render_overview(analysis.symbols),
-        "source": {"kind": kind, "label": source.get("url", "pasted.py"), "commit_sha": commit_sha},
-    }
-    _store().save_job(job)
-    metrics = current_app.extensions.get("codescribe_metrics")
-    if metrics is not None:
-        metrics.record_job(status=job["status"], latency_ms=round((time.perf_counter() - started) * 1000), degraded=bool(warnings))
-    response = jsonify(_payload(job))
-    response.status_code = 200 if mode == "quick" else 202
-    if idem_key and idem_scope:
-        current_app.extensions["idempotency"].complete(idem_scope, idem_key, _payload(job), response.status_code)
-    return response
+    try:
+        raw_source = body.get("source")
+        if raw_source is not None and not isinstance(raw_source, dict):
+            raise ProblemError("UNSUPPORTED_SOURCE", "Source must be an object.")
+        source = raw_source or {}
+        raw_options = body.get("options")
+        if raw_options is not None and not isinstance(raw_options, dict):
+            raise ProblemError("UNSUPPORTED_SOURCE", "Options must be an object.")
+        options = raw_options or {}
+        kind = "zip" if is_multipart else source.get("kind", "paste")
+        if not isinstance(kind, str):
+            raise ProblemError("UNSUPPORTED_SOURCE", "The requested source kind is unsupported.")
+        code = source.get("code", "")
+        mode = request.form.get("mode", "quick") if is_multipart else body.get("mode", "quick")
+        if not isinstance(mode, str):
+            raise ProblemError("UNSUPPORTED_SOURCE", "The requested mode is unsupported.")
+        include_tests = (
+            request.form.get("include_tests", "true").strip().lower() != "false"
+            if is_multipart
+            else bool(options.get("include_tests", True))
+        )
+        user = current_user()
+        source_files: dict[str, bytes | str] | None = None
+        commit_sha = None
+        if kind == "github":
+            if not user.signed_in:
+                raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to import a repository.")
+            try:
+                ingested = ingest_github_url(source.get("url", ""), settings, ref=source.get("ref"))
+            except ValueError as exc:
+                raise ProblemError(str(exc), "The repository could not be imported.") from exc
+            source_files = dict(ingested.files)
+            commit_sha = ingested.commit_sha
+        elif kind == "zip":
+            if not user.signed_in:
+                raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to upload a zip archive.")
+            upload = request.files.get("file")
+            if upload is None:
+                raise ProblemError("EMPTY_INPUT", "Upload a zip archive.")
+            try:
+                source_files = dict(ingest_zip_bytes(upload.read(settings.max_upload_bytes + 1), settings))
+            except ValueError as exc:
+                code_value = str(exc)
+                raise ProblemError(code_value if code_value in {"INPUT_TOO_LARGE", "UNSUPPORTED_SOURCE"} else "UNSUPPORTED_SOURCE", "The zip archive could not be imported.") from exc
+        elif kind != "paste":
+            raise ProblemError("UNSUPPORTED_SOURCE", "The requested source kind is unsupported.")
+        if source_files is None and (not isinstance(code, str) or not code.strip()):
+            raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
+        if mode != "quick" and not user.signed_in:
+            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to use standard analysis mode.")
+        if source_files is not None and not include_tests:
+            source_files = {path: content for path, content in source_files.items() if not _is_test_path(path)}
+        if source_files is not None and not any(path.endswith(".py") for path in source_files):
+            raise ProblemError("NO_PYTHON_FILES", "No Python files were found in the submitted source.")
+        source_bytes = len(code.encode("utf-8")) if source_files is None else sum(len(value) for value in source_files.values() if isinstance(value, bytes))
+        max_bytes = settings.max_paste_bytes if user.signed_in else settings.anon_max_paste_bytes
+        if source_files is None and source_bytes > max_bytes:
+            raise ProblemError("INPUT_TOO_LARGE", "The pasted source exceeds the configured limit.")
+        if mode not in {"quick", "standard"}:
+            raise ProblemError("UNSUPPORTED_SOURCE", "The requested mode is unsupported.")
+        redaction_count = 0
+        if source_files is None:
+            _, findings = scan_and_redact(code, "pasted.py")
+            redaction_count = len(findings)
+        else:
+            for path, content in source_files.items():
+                if not path.endswith(".py"):
+                    continue
+                text_val = content.decode("utf-8", "replace") if isinstance(content, bytes) else str(content)
+                _, findings = scan_and_redact(text_val, path)
+                redaction_count += len(findings)
+        analysis = analyze_source(code, "pasted.py") if source_files is None else analyze_files(source_files)
+        if analysis.file_errors and not analysis.symbols:
+            error = analysis.file_errors[0]
+            raise ProblemError(error.get("code", "SYNTAX_ERROR"), "The pasted source could not be parsed.", file=error.get("file", "pasted.py"), line=error.get("line"))
+        if mode == "standard":
+            quota = current_app.extensions.get("codescribe_quota")
+            if quota is not None and not quota.consume_standard_job(user):
+                raise ProblemError("QUOTA_EXCEEDED", "The daily standard-job quota has been reached.")
+        elif not user.signed_in:
+            quota = current_app.extensions.get("codescribe_quota")
+            if quota is not None and not quota.consume_anonymous_quick_job(client_fingerprint(request, settings.ip_hash_salt)):
+                raise ProblemError("QUOTA_EXCEEDED", "The daily anonymous quick-job quota has been reached.")
+        graph = analyze_graph(analysis.edges, analysis.symbols)
+        docs = document_symbols(analysis.symbols)
+        job_id = str(uuid4())
+        warnings: list[dict] = [{"code": item["code"], "file": item["file"]} for item in analysis.file_errors]
+        if redaction_count > 0:
+            warnings.append({"code": "SECRETS_REDACTED", "count": redaction_count})
+        label = source.get("url", "pasted.py") if isinstance(source.get("url"), str) and source.get("url") else "pasted.py"
+        job = {
+            "job_id": job_id,
+            "status": "done" if mode == "quick" else "planned",
+            "mode": mode,
+            "owner_user_id": user.user_id,
+            "client_hash": client_fingerprint(request, settings.ip_hash_salt),
+            "redaction_count": redaction_count,
+            "stats": {
+                "files": sum(1 for item in analysis.files if item.get("python")),
+                "symbols": len(analysis.symbols),
+                "bytes": source_bytes,
+            },
+            "warnings": warnings,
+            "analysis": analysis.to_dict(),
+            "graph": graph,
+            "docs": docs,
+            "tree": render_tree(analysis.symbols),
+            "overview": render_overview(analysis.symbols),
+            "source": {"kind": kind, "label": label, "commit_sha": commit_sha},
+        }
+        _store().save_job(job)
+        metrics = current_app.extensions.get("codescribe_metrics")
+        if metrics is not None:
+            metrics.record_job(status=job["status"], latency_ms=round((time.perf_counter() - started) * 1000), degraded=bool(warnings))
+        response = jsonify(_payload(job))
+        response.status_code = 200 if mode == "quick" else 202
+        if idem_key and idem_scope:
+            current_app.extensions["idempotency"].complete(idem_scope, idem_key, _payload(job), response.status_code)
+        return response
+    except Exception:
+        if idem_key and idem_scope:
+            current_app.extensions["idempotency"].abort(idem_scope, idem_key)
+        raise
 
 
 @api_bp.get("/jobs/<job_id>")
@@ -284,7 +339,11 @@ def advance(job_id: str):
 @require_auth
 def list_jobs():
     user = current_user()
-    limit = min(max(int(request.args.get("limit", 20)), 1), 100)
+    raw_limit = request.args.get("limit", "20")
+    try:
+        limit = min(max(int(raw_limit), 1), 100)
+    except (TypeError, ValueError) as exc:
+        raise ProblemError("UNSUPPORTED_SOURCE", "The limit parameter must be an integer.") from exc
     cursor = request.args.get("cursor")
     offset = int(cursor) if cursor and cursor.isdigit() else 0
     store = _store()
@@ -339,11 +398,12 @@ def get_symbol(job_id: str, symbol_id: str):
     if symbol is None:
         raise ProblemError("NOT_FOUND", "The requested symbol was not found.")
     resolved_id = symbol["id"]
+    meta = (job.get("symbol_meta") or {}).get(resolved_id, {})
     value = dict(symbol)
     value["doc"] = job["docs"].get(resolved_id)
-    value["doc_tier"] = "offline"
-    value["grounding"] = {"score": 1.0, "badge": "green", "issues": []}
-    value["provenance"] = {"provider": "offline", "model": None, "cache_hit": False, "prompt_version": None, "commit": None}
+    value["doc_tier"] = meta.get("doc_tier", "offline")
+    value["grounding"] = meta.get("grounding", {"score": 1.0, "badge": "green", "issues": []})
+    value["provenance"] = meta.get("provenance", {"provider": "offline", "model": None, "cache_hit": False, "prompt_version": None, "commit": (job.get("source") or {}).get("commit_sha")})
     value["calls"] = [{"target": edge["target"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["source"] == resolved_id and edge["type"] == "calls"]
     value["called_by"] = [{"source": edge["source"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["target"] == resolved_id and edge["type"] == "calls"]
     return jsonify(value)
@@ -357,7 +417,14 @@ def get_graph(job_id: str):
 @api_bp.get("/jobs/<job_id>/diagram")
 def get_diagram(job_id: str):
     job = _job(job_id)
-    value = render_mermaid(job["analysis"]["symbols"], job["analysis"]["edges"], request.args.get("type", "architecture"), request.args.get("root"), int(request.args.get("depth", 3)))
+    try:
+        depth = int(request.args.get("depth", 3))
+    except (TypeError, ValueError) as exc:
+        raise ProblemError("UNSUPPORTED_SOURCE", "The depth parameter must be an integer.") from exc
+    try:
+        value = render_mermaid(job["analysis"]["symbols"], job["analysis"]["edges"], request.args.get("type", "architecture"), request.args.get("root"), depth)
+    except ValueError as exc:
+        raise ProblemError("UNSUPPORTED_SOURCE", "The requested diagram type is unsupported.") from exc
     return jsonify(value)
 
 

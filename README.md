@@ -95,8 +95,8 @@ unhealthy. The product never imports or executes analyzed code.
 ## Current verified condition
 
 - Local verification passes (`bash scripts/verify_all.sh` + `pytest tests/e2e -q`):
-  `unit` (`61 passed`), `contract` (`3 passed`), `property` (`6 passed`),
-  `security` (`105 passed, 1 xfailed`), `eval` (`1 passed`), `e2e`
+  `unit` (`68 passed`), `contract` (`3 passed`), `property` (`6 passed`),
+  `security` (`106 passed, 0 xfailed`), `eval` (`1 passed`), `e2e`
   (`5 passed` in Chromium), `architecture` (`3 contracts kept, 0 broken`),
   `ruff`, `mypy`, `spectral`, `secret-scan`, and `mock-schema-check` (`16/16`).
 - Hosted GitHub Actions CI (`agent/b-backend` run `49837443719`) passed all 6

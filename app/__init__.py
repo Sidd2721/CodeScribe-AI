@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from flask import Flask
+from flask import Flask, request
 
 from app.config import Settings
 from app.db import create_store
@@ -13,6 +13,7 @@ from app.errors import register_error_handlers
 from app.logging_setup import configure_logging
 from app.metrics import MetricsService
 from app.routes import api_bp
+from app.security import apply_security_headers
 
 
 def create_app(settings: Settings | None = None) -> Flask:
@@ -33,6 +34,16 @@ def create_app(settings: Settings | None = None) -> Flask:
     configure_logging(app, config.log_level)
     app.register_blueprint(api_bp, url_prefix="/api")
     register_error_handlers(app)
+
+    @app.after_request
+    def _security_headers(response):
+        if request.path.startswith("/api/"):
+            return apply_security_headers(response)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        return response
 
     auth_bp: Any = None
     try:

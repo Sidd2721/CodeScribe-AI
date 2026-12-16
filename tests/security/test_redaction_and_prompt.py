@@ -51,10 +51,6 @@ def test_secrets_are_redacted_and_findings_contain_no_secret_values(label: str, 
         assert set(finding.keys()) == {"kind", "path", "offset"}
 
 
-@pytest.mark.xfail(
-    reason="Agent B defect in app/security/redaction.py: missing GitHub token pattern (ghp_/github_pat_); logged in docs/HANDOFF_C_TO_B.md",
-    strict=True,
-)
 def test_bare_github_token_is_redacted() -> None:
     gh_token = "ghp_" + "BareToken0123456789abcdef12345678"
     source = f'HEADERS = {{"Authorization": "Bearer {gh_token}"}}\n'

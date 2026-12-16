@@ -18,7 +18,7 @@ def test_fake_provider_eval_gate_has_thirty_golden_symbols() -> None:
     for facts in golden:
         output = provider.generate(build_prompt(facts, "")).text
         doc, parsed = parse_doc_output(output, fallback=lambda: {"summary": "offline"})
-        if parsed:
+        if not parsed.get("fallback"):
             valid += 1
         result = verify_doc(doc, facts)
         scores.append(result.score)

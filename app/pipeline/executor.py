@@ -75,10 +75,27 @@ class PipelineExecutor:
         dependency_hashes = [job["docs"].get(edge["target"], {}).get("summary", "") for edge in job["analysis"]["edges"] if edge["source"] == symbol_id]
         key = cache_key(symbol.get("source_hash", ""), [hashlib.sha256(value.encode()).hexdigest() for value in dependency_hashes], PROMPT_VERSION)
         cached = self.cache.get(key)
+        meta_map = job.setdefault("symbol_meta", {})
+        commit_sha = (job.get("source") or {}).get("commit_sha")
         if cached:
             job["docs"][symbol_id] = cached["doc"]
             job["cache_hits"] += 1
             state["status"] = "done"
+            state["cache_key"] = key
+            cached_provider = cached.get("provider", "offline")
+            cached_grounding = cached.get("grounding") or {"score": 1.0, "badge": "green", "issues": []}
+            state["grounding_score"] = cached_grounding.get("score")
+            meta_map[symbol_id] = {
+                "doc_tier": "offline" if cached_provider == "offline" or cached_grounding.get("badge") == "red" else "ai",
+                "grounding": cached_grounding,
+                "provenance": {
+                    "provider": cached_provider,
+                    "model": cached.get("model"),
+                    "cache_hit": True,
+                    "prompt_version": PROMPT_VERSION,
+                    "commit": commit_sha,
+                },
+            }
             return
         facts = dict(symbol.get("facts", {}))
         facts.update({"file": symbol.get("file"), "qualified_name": symbol.get("qualified_name"), "parameters": symbol.get("params", [])})
@@ -91,12 +108,29 @@ class PipelineExecutor:
         if self.metrics is not None:
             self.metrics.record_llm_call(response, job_id=str(job.get("job_id")))
         text = response.text
-        doc, _ = parse_doc_output(text, fallback=lambda: empty_doc("invalid provider output"))
+        doc, parse_meta = parse_doc_output(text, fallback=lambda: empty_doc("invalid provider output"))
         doc, verification = verify_or_offline(doc, facts)
         if verification.badge == "red":
             job["degraded_count"] += 1
         job["docs"][symbol_id] = doc
-        self.cache.put_if_absent(key, {"doc": doc, "provider": "router", "model": "offline"})
+        used_offline = response.provider == "offline" or parse_meta.get("fallback") or verification.badge == "red"
+        provider_name = "offline" if used_offline else response.provider
+        model_name = None if used_offline else response.model
+        grounding_dict = verification.to_dict()
+        state["cache_key"] = key
+        state["grounding_score"] = verification.score
+        meta_map[symbol_id] = {
+            "doc_tier": "offline" if used_offline else "ai",
+            "grounding": grounding_dict,
+            "provenance": {
+                "provider": provider_name,
+                "model": model_name,
+                "cache_hit": False,
+                "prompt_version": PROMPT_VERSION,
+                "commit": commit_sha,
+            },
+        }
+        self.cache.put_if_absent(key, {"doc": doc, "provider": provider_name, "model": model_name, "grounding": grounding_dict})
         state["status"] = "done"
 
     def advance(self, job: dict[str, Any], *, budget_seconds: float = 40.0, max_attempts: int = 3, overload_max_leased: int = 40) -> dict[str, Any]:
@@ -160,6 +194,8 @@ class PipelineExecutor:
                             status="done",
                             attempts=state.get("attempts", 0),
                             doc=job["docs"].get(symbol_id),
+                            cache_key=state.get("cache_key"),
+                            grounding_score=state.get("grounding_score"),
                         )
                     self._leased -= 1
                 self._fault_symbols += 1

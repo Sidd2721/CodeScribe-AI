@@ -38,6 +38,12 @@ class IdempotencyStore:
             item = self._items[(scope, key)]
             item.update({"body": body, "status_code": status_code, "complete": True})
 
+    def abort(self, scope: str, key: str) -> None:
+        with self._lock:
+            item = self._items.get((scope, key))
+            if item and not item.get("complete"):
+                self._items.pop((scope, key), None)
+
     def wait(self, scope: str, key: str, timeout: float = 2.0) -> dict[str, Any] | None:
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:

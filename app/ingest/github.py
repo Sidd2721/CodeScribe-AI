@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
 import httpx
 
 from app.security import parse_github_url, safe_extract_zip, validate_redirect_hop
+
+
+_REF_SEGMENT = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 
 
 class IngestRejected(ValueError):
@@ -23,13 +27,28 @@ class IngestedSource:
     commit_sha: str | None
 
 
-def ingest_github_url(url: str, settings: Any, *, client: httpx.Client | None = None) -> IngestedSource:
+def ingest_github_url(url: str, settings: Any, *, ref: str | None = None, client: httpx.Client | None = None) -> IngestedSource:
+    if not isinstance(url, str):
+        raise IngestRejected("INVALID_URL")
     try:
-        owner, repo, ref = parse_github_url(url)
+        owner, repo, parsed_ref = parse_github_url(url)
     except ValueError as exc:
         raise IngestRejected("INVALID_URL") from exc
-    base = settings.github_base_override or "https://codeload.github.com"
-    path = f"/{owner}/{repo}/zip/{ref or 'HEAD'}"
+    if parsed_ref is None and ref is not None:
+        if not isinstance(ref, str):
+            raise IngestRejected("INVALID_URL")
+        candidate_ref = ref.strip()
+        if candidate_ref:
+            if not all(_REF_SEGMENT.fullmatch(part) for part in candidate_ref.split("/")):
+                raise IngestRejected("INVALID_URL")
+            parsed_ref = candidate_ref
+    resolved_ref = parsed_ref
+    base = (
+        settings.github_base_override
+        if getattr(settings, "env", "local") in {"local", "test"} and settings.github_base_override
+        else "https://codeload.github.com"
+    )
+    path = f"/{owner}/{repo}/zip/{resolved_ref or 'HEAD'}"
     target = base.rstrip("/") + path
     http = client or httpx.Client(timeout=httpx.Timeout(15.0, connect=5.0), follow_redirects=False)
     close = client is None
@@ -62,7 +81,7 @@ def ingest_github_url(url: str, settings: Any, *, client: httpx.Client | None = 
             raise IngestRejected("INPUT_TOO_LARGE")
         files = safe_extract_zip(data, settings)
         commit_sha = response.headers.get("x-github-commit-sha")
-        return IngestedSource(files, owner, repo, ref, commit_sha)
+        return IngestedSource(files, owner, repo, resolved_ref, commit_sha)
     finally:
         if close:
             http.close()

@@ -135,17 +135,23 @@ class PostgresStore:
         if stage not in {"created", "ingest", "analyze", "graph", "generate", "verify", "assemble"}:
             stage = "assemble" if status in {"done", "done_degraded", "complete"} else "created"
 
+        cache_hits = int(job.get("cache_hits", 0) or 0)
+        degraded_count = int(job.get("degraded_count", 0) or 0)
+        redaction_count = int(job.get("redaction_count", 0) or 0)
+
         def insert(connection: Any) -> None:
             connection.execute(
                 """
                 INSERT INTO jobs (id, owner_user_id, client_hash, source_kind,
-                    source_ref, source_label, mode, status, stage, total, done, expires_at, result)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    source_ref, source_label, mode, status, stage, total, done,
+                    cache_hits, degraded_count, redaction_count, expires_at, result)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status,
                     stage = EXCLUDED.stage, done = EXCLUDED.done,
                     total = EXCLUDED.total,
                     cache_hits = EXCLUDED.cache_hits,
                     degraded_count = EXCLUDED.degraded_count,
+                    redaction_count = EXCLUDED.redaction_count,
                     result = EXCLUDED.result
                 """,
                 (
@@ -160,6 +166,9 @@ class PostgresStore:
                     stage,
                     total,
                     done,
+                    cache_hits,
+                    degraded_count,
+                    redaction_count,
                     expires,
                     json.dumps(job),
                 ),
@@ -397,7 +406,10 @@ class PostgresStore:
             total = len(jobs)
             degraded = sum(1 for row in jobs if (row[2] or 0) > 0)
             errors = sum(1 for row in jobs if row[0] in {"failed", "error"})
-            return {"window": "24h", "jobs": total, "cache_hit_ratio": sum(1 for row in calls if row[5]) / len(calls) if calls else 0.0, "provider_mix": provider_mix, "latency_ms": {"p50": 0, "p95": 0}, "degraded_share": degraded / total if total else 0.0, "error_rate": errors / total if total else 0.0, "cost_estimate_usd": float(sum(row[2] or 0 for row in calls))}
+            latencies = sorted(int(row[3] or 0) for row in calls if row[3] is not None)
+            p50 = latencies[min(len(latencies) - 1, int(round((len(latencies) - 1) * 0.50)))] if latencies else 0
+            p95 = latencies[min(len(latencies) - 1, int(round((len(latencies) - 1) * 0.95)))] if latencies else 0
+            return {"window": "24h", "jobs": total, "cache_hit_ratio": sum(1 for row in calls if row[5]) / len(calls) if calls else 0.0, "provider_mix": provider_mix, "latency_ms": {"p50": p50, "p95": p95}, "degraded_share": degraded / total if total else 0.0, "error_rate": errors / total if total else 0.0, "cost_estimate_usd": float(sum(row[2] or 0 for row in calls))}
         return self.run(read)
 
     def consume_rate_limit(self, client_key: str, *, capacity: float = 60.0, refill_per_second: float = 1.0, cost: float = 1.0) -> tuple[bool, int, int, int]:

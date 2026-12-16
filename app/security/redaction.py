@@ -11,6 +11,8 @@ from typing import Any
 _SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("google_api_key", re.compile(r"AIza[0-9A-Za-z_-]{20,}")),
     ("groq_api_key", re.compile(r"gsk_[0-9A-Za-z_-]{20,}")),
+    ("openrouter_api_key", re.compile(r"\bsk-or-v1-[0-9A-Za-z]{20,}\b")),
+    ("github_token", re.compile(r"\b(?:gh[pousr]_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,})\b")),
     ("stripe_secret_key", re.compile(r"sk_(?:live|test)_[0-9A-Za-z_-]{10,}")),
     (
         "database_url",
