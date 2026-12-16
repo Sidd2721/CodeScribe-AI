@@ -52,8 +52,8 @@ Tier tags: T0 ship-blocking, T1 quality, T2 evidence.
   ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_crash_resume.py -q` -> `2 passed in 2.57s`; crash-after-one resumes without duplicate provider calls, provider 429 parks degraded docs, and db-slow injection is available.
 [x] B-18 T1 Property and robustness tests: random text and random generated Python never crash analyze_files; cache key stability; Python 2 syntax, null bytes, deep nesting, huge lines handled.
    ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/property -q` -> `6 passed in 2.81s`; Hypothesis covers random bytes/generated Python and deterministic checks cover null bytes, invalid encodings, huge lines, deep nesting, and cache-key normalization.
-[ ] B-19 T2 Query-count budget tests (tree, symbols, graph, advance) and EXPLAIN notes for the main queries in docs/PERFORMANCE.md; add indexes where justified.
-   ACCEPT: pytest tests/integration/test_query_budget.py -q.
+[x] B-19 T2 Query-count budget tests (tree, symbols, graph, advance) and EXPLAIN notes for the main queries in docs/PERFORMANCE.md; add indexes where justified.
+   ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_query_budget.py -q` -> `1 passed in 2.84s`; bounded tree/graph/overview reads, production EXPLAIN shapes, and status/stage indexes are documented.
 [ ] B-20 T2 Eval harness: tests/eval/golden.json with 30 or more golden symbols (derived from fixtures), metrics (schema-valid rate, mean grounding, invented-identifier rate), CI gate thresholds with the fake provider, optional live mode when LIVE_LLM_TESTS=1 with a small token budget.
    ACCEPT: pytest tests/eval -q.
 [ ] B-21 T2 Mutation testing: run mutmut on app/analysis and the verifier; record the score in docs/MUTATION.md; add tests for surviving mutants until the score is at least 70 percent or explain why not.
