@@ -3,6 +3,7 @@ info:
   title: CodeScribe AI API
   version: 0.1.0
   description: Deterministic and AI-assisted Python repository documentation API.
+  contact: {name: CodeScribe AI}
 servers:
   - url: /api
 tags:
@@ -15,6 +16,7 @@ paths:
     get:
       tags: [health]
       operationId: health
+      description: Return service health and provider availability.
       responses:
         '200':
           description: Service health.
@@ -25,6 +27,7 @@ paths:
     get:
       tags: [auth]
       operationId: config
+      description: Return public runtime configuration and limits.
       responses:
         '200':
           description: Public runtime configuration.
@@ -35,6 +38,7 @@ paths:
     get:
       tags: [auth]
       operationId: me
+      description: Return the current principal and quota.
       responses:
         '200':
           description: Current principal and quota.
@@ -45,6 +49,7 @@ paths:
     get:
       tags: [auth]
       operationId: exportMe
+      description: Export the signed-in user's metadata and audit entries.
       security: [{bearerAuth: []}]
       responses:
         '200': {description: Exported user metadata, content: {application/json: {schema: {type: object}}}}
@@ -53,6 +58,7 @@ paths:
     delete:
       tags: [auth]
       operationId: eraseMe
+      description: Erase the signed-in user's data while retaining a minimal audit record.
       security: [{bearerAuth: []}]
       responses:
         '204': {description: User data erased.}
@@ -61,6 +67,7 @@ paths:
     post:
       tags: [analysis]
       operationId: analyze
+      description: Analyze pasted, GitHub, or uploaded Python source.
       parameters:
         - {$ref: '#/components/parameters/IdempotencyKey'}
       requestBody:
@@ -82,6 +89,7 @@ paths:
     get:
       tags: [jobs]
       operationId: listJobs
+      description: List the signed-in user's jobs with cursor pagination.
       security: [{bearerAuth: []}]
       parameters:
         - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
@@ -94,12 +102,14 @@ paths:
     get:
       tags: [jobs]
       operationId: getJob
+      description: Return the status and progress of a job.
       responses:
         '200': {description: Job status, content: {application/json: {schema: {$ref: '#/components/schemas/AnalyzeResponse'}}}}
         '404': {$ref: '#/components/responses/Problem'}
     delete:
       tags: [jobs]
       operationId: deleteJob
+      description: Delete a job owned by the current principal.
       responses:
         '204': {description: Job deleted.}
         '404': {$ref: '#/components/responses/Problem'}
@@ -107,6 +117,7 @@ paths:
     post:
       tags: [jobs]
       operationId: advanceJob
+      description: Run one bounded, resumable pipeline batch.
       parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
       responses:
         '200': {description: One bounded executor batch, content: {application/json: {schema: {type: object}}}}
@@ -115,12 +126,14 @@ paths:
     get:
       tags: [jobs]
       operationId: getTree
+      description: Return the documented symbol tree for a job.
       parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
       responses: {'200': {description: Symbol tree, content: {application/json: {schema: {type: object}}}}}
   /jobs/{job_id}/symbols/{symbol_id}:
     get:
       tags: [jobs]
       operationId: getSymbol
+      description: Return facts and documentation for one symbol.
       parameters:
         - {name: job_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {name: symbol_id, in: path, required: true, schema: {type: string}}
@@ -129,12 +142,14 @@ paths:
     get:
       tags: [jobs]
       operationId: getGraph
+      description: Return the dependency graph for a job.
       parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
       responses: {'200': {description: Dependency graph, content: {application/json: {schema: {type: object}}}}}
   /jobs/{job_id}/diagram:
     get:
       tags: [jobs]
       operationId: getDiagram
+      description: Return an escaped Mermaid diagram for a job.
       parameters:
         - {name: job_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {name: type, in: query, schema: {type: string, enum: [architecture, callflow, class]}}
@@ -145,18 +160,21 @@ paths:
     get:
       tags: [jobs]
       operationId: getInsights
+      description: Return graph-derived project insights.
       parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
       responses: {'200': {description: Project insights, content: {application/json: {schema: {type: object}}}}}
   /jobs/{job_id}/overview:
     get:
       tags: [jobs]
       operationId: getOverview
+      description: Return the generated project overview.
       parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
       responses: {'200': {description: Project overview, content: {application/json: {schema: {type: object}}}}}
   /jobs/{job_id}/export:
     get:
       tags: [jobs]
       operationId: exportJob
+      description: Download JSON or a Markdown/HTML documentation bundle.
       parameters:
         - {name: job_id, in: path, required: true, schema: {type: string, format: uuid}}
         - {name: format, in: query, schema: {type: string, enum: [md, html, json], default: json}}
