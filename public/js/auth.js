@@ -59,18 +59,27 @@ function loadClerkScript(publishableKey) {
       return;
     }
     const fapiDomain = deriveClerkFapiDomain(publishableKey);
-    const src = fapiDomain
-      ? `https://${fapiDomain}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`
-      : "https://cdn.jsdelivr.net/npm/@clerk/clerk-js@5/dist/clerk.browser.js";
-
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.setAttribute("data-clerk-publishable-key", publishableKey);
-    script.onload = () => resolve(window.Clerk);
-    script.onerror = () => reject(new Error("Failed to load ClerkJS SDK"));
-    document.head.appendChild(script);
+    if (!fapiDomain) {
+      reject(new Error("The Clerk publishable key has an invalid Frontend API domain"));
+      return;
+    }
+    const load = (src) => new Promise((scriptResolve, scriptReject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.onload = scriptResolve;
+      script.onerror = () => scriptReject(new Error("Failed to load ClerkJS SDK"));
+      document.head.appendChild(script);
+    });
+    load(`https://${fapiDomain}/npm/@clerk/ui@1/dist/ui.browser.js`)
+      .then(() => load(`https://${fapiDomain}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`))
+      .then(() => {
+        if (!window.Clerk) throw new Error("ClerkJS did not initialize");
+        window.Clerk.__codescribePublishableKey = publishableKey;
+        resolve(window.Clerk);
+      })
+      .catch(reject);
   });
 }
 
@@ -109,7 +118,7 @@ export async function initAuth() {
   if (state.config?.auth_mode === "clerk" && pk) {
     try {
       const clerk = await loadClerkScript(pk);
-      await clerk.load();
+      await clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
       state.clerk = clerk;
       state.signedIn = Boolean(clerk.user);
       state.user = clerk.user
