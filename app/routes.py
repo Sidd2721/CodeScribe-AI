@@ -348,13 +348,19 @@ def get_overview(job_id: str):
 def get_export(job_id: str):
     job = _job(job_id)
     value = {"overview": job["overview"], "symbols": job["analysis"]["symbols"], "graph": job["graph"], "docs": job["docs"]}
+    value["diagrams"] = [
+        render_mermaid(job["analysis"]["symbols"], job["analysis"]["edges"], diagram_type)
+        for diagram_type in ("architecture", "callflow", "class")
+    ]
     format_name = request.args.get("format", "json")
     if format_name == "json":
         return Response(export_json(value), mimetype="application/json", headers={"Content-Disposition": f"attachment; filename={job_id}.json"})
     if format_name == "md":
-        return Response(export_markdown(value), mimetype="text/markdown", headers={"Content-Disposition": f"attachment; filename={job_id}.md"})
+        from app.render.export import export_bundle
+        return Response(export_bundle(value), mimetype="application/zip", headers={"Content-Disposition": f"attachment; filename={job_id}-docs.zip"})
     if format_name == "html":
-        return Response(export_html(value), mimetype="text/html", headers={"Content-Disposition": f"attachment; filename={job_id}.html"})
+        from app.render.export import export_bundle
+        return Response(export_bundle(value, html_mode=True), mimetype="application/zip", headers={"Content-Disposition": f"attachment; filename={job_id}-html.zip"})
     raise ProblemError("UNSUPPORTED_SOURCE", "The requested export format is unsupported.")
 
 

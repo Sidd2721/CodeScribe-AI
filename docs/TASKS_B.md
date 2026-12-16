@@ -44,8 +44,8 @@ Tier tags: T0 ship-blocking, T1 quality, T2 evidence.
    FOLLOW-UP EVIDENCE: C handoff security regression `python -m pytest tests/unit/test_security_basic.py tests/security/test_ssrf_and_archives.py -q` -> `75 passed in 2.34s`; `python -m ruff check --no-cache app tests` -> `All checks passed!`; URL fragments and Windows drive-letter archive paths are now rejected, and Flask is pinned to 3.1.3 per pip-audit.
 [x] B-14 T1 Rate limiting (Postgres token bucket, atomic) and per-user daily AI quota, RATE_LIMITED and QUOTA_EXCEEDED responses.
    ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_ratelimit.py -q` -> `3 passed in 2.94s` (concurrency, retry reset, per-user quota, spoofed forwarded headers ignored); Postgres bucket/quota paths are wired through the store boundary.
-[ ] B-15 T1 Exports: Markdown bundle (README, module pages, API reference, .mmd diagrams), JSON, escaped HTML (T3 if time).
-   ACCEPT: pytest tests/integration/test_export.py -q.
+[x] B-15 T1 Exports: Markdown bundle (README, module pages, API reference, .mmd diagrams), JSON, escaped HTML (T3 if time).
+   ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_export.py -q` -> `1 passed in 3.07s`; JSON downloads, Markdown/HTML are deterministic zip bundles, module/API/diagram files are present, and HTML escapes markup.
 [ ] B-16 T1 GET /api/status metrics, llm_calls logging with tokens and estimated cost, cost_estimate_usd.
    ACCEPT: pytest tests/integration/test_status.py -q.
 [ ] B-17 T1 Fault injection (FAULT_INJECT crash_after_n_symbols, provider_429, db_slow) and the crash test: kill mid-job, resume, each symbol documented exactly once, zero duplicate provider calls.
