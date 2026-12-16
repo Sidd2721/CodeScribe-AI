@@ -1,0 +1,40 @@
+{
+  "job": {
+    "job_id": "fixture-0-1-0-0",
+    "status": "done",
+    "mode": "quick",
+    "stage": "assemble",
+    "done": true,
+    "progress": {
+      "done": 0,
+      "total": 0
+    },
+    "stats": {
+      "files": 0,
+      "symbols": 0,
+      "bytes": 0
+    },
+    "warnings": []
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "kind": "project",
+      "name": "Project",
+      "doc_status": "ready",
+      "children": []
+    }
+  },
+  "graph": {
+    "nodes": [],
+    "edges": [],
+    "cycles": [],
+    "dead_code_candidates": [],
+    "docstring_coverage": {
+      "covered": 0,
+      "total": 0,
+      "ratio": 0
+    }
+  },
+  "symbols": {}
+}

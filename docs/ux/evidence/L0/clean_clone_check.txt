@@ -1,0 +1,27 @@
+=== Clean Copy Check (C:\Users\avadu\AppData\Local\Temp\cs-clean-verify) ===
+✔ adapters normalize all public/mock/*.json fixtures (36.3832ms)
+✔ adapters normalize real tests/golden/*.json snapshots and join tree + graph (9.7123ms)
+✔ adapters tolerate missing, null, and extra unknown fields safely (3.0595ms)
+✔ parseErrorResponse handles RFC 9457 problem+json and platform HTML errors (62.2707ms)
+✔ http client caches ETag and handles 304 Not Modified + POST Idempotency-Key (6.2238ms)
+✔ persistence enforces cs2: allow-list and store notifies subscribers (1.1011ms)
+✔ layout is deterministic with 0 overlaps and monotone solid edges (25.3838ms)
+✔ barycenter sweep reduces crossings below naive order (2.7083ms)
+✔ SCC cycles and self-recursion are detected and laid out cleanly (1.333ms)
+✔ handles 0-node and 1-node graphs gracefully (0.8103ms)
+✔ handles 600+ node synthetic graph with clustering and searchFirst (96.115ms)
+✔ handles pathological 300-fn module, 200-char names, and unicode names (8.4904ms)
+✔ tour, storyboard, spatial index, and label LOD tiers work (1.7905ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 420.0057
+NODE_TEST_EXIT=0
+check-imports: OK (67 files, 134 import edges verified, 0 violations)
+CHECK_IMPORTS_EXIT=0
+check-completion: OK (30 rows verified, 0 failures)
+CHECK_COMPLETION_EXIT=0

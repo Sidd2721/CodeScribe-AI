@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/zip",
+    "Cache-Control": "private, no-cache",
+    "ETag": "\"847e13564b4d309a31ad8e649ef3a3c1217431ff9f530e0fd3d0d874eb1118a5\"",
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "X-Request-Id": "8662a093-652f-46ce-954e-2399c5244513",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Disposition": "attachment; filename=c3463781-6ff7-4220-b97f-1ceaeb71c361-docs.zip"
+  },
+  "raw_bytes": 3140
+}

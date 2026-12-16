@@ -1,0 +1,37 @@
+{
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [],
+            "doc_status": "ready",
+            "id": "pasted.py::RateConfig",
+            "kind": "class",
+            "name": "RateConfig",
+            "path": "pasted.py",
+            "qualified_name": "RateConfig"
+          },
+          {
+            "children": [],
+            "doc_status": "ready",
+            "id": "pasted.py::compute_wait_seconds",
+            "kind": "function",
+            "name": "compute_wait_seconds",
+            "path": "pasted.py",
+            "qualified_name": "compute_wait_seconds"
+          }
+        ],
+        "doc_status": "ready",
+        "id": "file:pasted.py",
+        "kind": "module",
+        "name": "pasted.py",
+        "path": "pasted.py"
+      }
+    ],
+    "doc_status": "ready",
+    "id": "root",
+    "kind": "project",
+    "name": "Project"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "backend_gate": {
+    "openapi_sha256": "4022914151AB71C591324B48CA016284DD31365697B4D1EB71C1ECE0C4280489",
+    "openapi_unchanged": true,
+    "health_csp": true,
+    "me_cache_control": "no-store"
+  },
+  "spot_mutations": [
+    {
+      "mutation": "home_cta_broken",
+      "file": "public/v2/copy/strings.js",
+      "caught": true,
+      "failure": "CTA missing"
+    },
+    {
+      "mutation": "map_stations_broken",
+      "file": "public/v2/views/map.js",
+      "caught": true,
+      "failure": "No stations rendered"
+    },
+    {
+      "mutation": "function_anatomy_broken",
+      "file": "public/v2/views/function.js",
+      "caught": true,
+      "failure": "Anatomy SVG missing"
+    },
+    {
+      "mutation": "journey_disclaimer_broken",
+      "file": "public/v2/copy/strings.js",
+      "caught": true,
+      "failure": "Disclaimer missing"
+    },
+    {
+      "mutation": "new_load_sample_broken",
+      "file": "public/v2/copy/strings.js",
+      "caught": true,
+      "failure": "Load example missing"
+    }
+  ]
+}

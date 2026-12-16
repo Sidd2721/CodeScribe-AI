@@ -1,0 +1,18 @@
+{
+  "done": true,
+  "job_id": "c3463781-6ff7-4220-b97f-1ceaeb71c361",
+  "mode": "quick",
+  "next_poll_ms": null,
+  "progress": {
+    "done": 2,
+    "total": 2
+  },
+  "stage": "assemble",
+  "stats": {
+    "bytes": 412,
+    "files": 1,
+    "symbols": 3
+  },
+  "status": "done",
+  "warnings": []
+}

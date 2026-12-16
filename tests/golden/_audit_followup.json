@@ -1,0 +1,357 @@
+{
+  "symbol": {
+    "status": 200,
+    "bytes": 2223,
+    "keys": [
+      "called_by",
+      "calls",
+      "decorators",
+      "doc",
+      "doc_tier",
+      "end_line",
+      "existing_docstring",
+      "facts",
+      "file",
+      "grounding",
+      "id",
+      "is_entry_point",
+      "kind",
+      "name",
+      "params",
+      "provenance",
+      "qualified_name",
+      "returns_annotation",
+      "signature",
+      "source_hash",
+      "start_line"
+    ]
+  },
+  "k1_and_pre_finish": {
+    "standard_post_status": 202,
+    "standard_initial": {
+      "done": false,
+      "job_id": "70eaeba2-227e-48b5-aa04-941a5c6ca69d",
+      "mode": "standard",
+      "next_poll_ms": 500,
+      "progress": {
+        "done": 0,
+        "total": 12
+      },
+      "stage": "ingest",
+      "stats": {
+        "bytes": 519,
+        "files": 1,
+        "symbols": 13
+      },
+      "status": "planned",
+      "warnings": []
+    },
+    "pre_advance_tree": {
+      "status": 200,
+      "body": {
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_0",
+                  "kind": "function",
+                  "name": "fn_0",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_0"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_1",
+                  "kind": "function",
+                  "name": "fn_1",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_1"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_10",
+                  "kind": "function",
+                  "name": "fn_10",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_10"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_11",
+                  "kind": "function",
+                  "name": "fn_11",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_11"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_2",
+                  "kind": "function",
+                  "name": "fn_2",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_2"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_3",
+                  "kind": "function",
+                  "name": "fn_3",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_3"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_4",
+                  "kind": "function",
+                  "name": "fn_4",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_4"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_5",
+                  "kind": "function",
+                  "name": "fn_5",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_5"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_6",
+                  "kind": "function",
+                  "name": "fn_6",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_6"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_7",
+                  "kind": "function",
+                  "name": "fn_7",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_7"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_8",
+                  "kind": "function",
+                  "name": "fn_8",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_8"
+                },
+                {
+                  "children": [],
+                  "doc_status": "ready",
+                  "id": "pasted.py::fn_9",
+                  "kind": "function",
+                  "name": "fn_9",
+                  "path": "pasted.py",
+                  "qualified_name": "fn_9"
+                }
+              ],
+              "doc_status": "ready",
+              "id": "file:pasted.py",
+              "kind": "module",
+              "name": "pasted.py",
+              "path": "pasted.py"
+            }
+          ],
+          "doc_status": "ready",
+          "id": "root",
+          "kind": "project",
+          "name": "Project"
+        }
+      }
+    },
+    "pre_advance_graph": {
+      "status": 200,
+      "keys": [
+        "cycles",
+        "dead_code_candidates",
+        "docstring_coverage",
+        "edges",
+        "levels",
+        "nodes",
+        "pagerank"
+      ],
+      "node_count": 13
+    },
+    "pre_wait_job": {
+      "done": false,
+      "job_id": "70eaeba2-227e-48b5-aa04-941a5c6ca69d",
+      "mode": "standard",
+      "next_poll_ms": 500,
+      "progress": {
+        "done": 0,
+        "total": 12
+      },
+      "stage": "ingest",
+      "stats": {
+        "bytes": 519,
+        "files": 1,
+        "symbols": 13
+      },
+      "status": "planned",
+      "warnings": []
+    },
+    "wait_seconds": 3.0,
+    "after_wait_no_advance_job": {
+      "done": false,
+      "job_id": "70eaeba2-227e-48b5-aa04-941a5c6ca69d",
+      "mode": "standard",
+      "next_poll_ms": 500,
+      "progress": {
+        "done": 0,
+        "total": 12
+      },
+      "stage": "ingest",
+      "stats": {
+        "bytes": 519,
+        "files": 1,
+        "symbols": 13
+      },
+      "status": "planned",
+      "warnings": []
+    },
+    "one_advance": {
+      "status": 200,
+      "body": {
+        "cache_hits": 0,
+        "degraded_count": 0,
+        "done": true,
+        "job_id": "70eaeba2-227e-48b5-aa04-941a5c6ca69d",
+        "next_poll_ms": null,
+        "processed": 12,
+        "progress": {
+          "done": 12,
+          "total": 12
+        },
+        "providers": {},
+        "stage": "assemble",
+        "status": "done"
+      }
+    },
+    "after_one_advance_job": {
+      "done": true,
+      "job_id": "70eaeba2-227e-48b5-aa04-941a5c6ca69d",
+      "mode": "standard",
+      "next_poll_ms": null,
+      "progress": {
+        "done": 12,
+        "total": 12
+      },
+      "stage": "assemble",
+      "stats": {
+        "bytes": 519,
+        "files": 1,
+        "symbols": 13
+      },
+      "status": "done",
+      "warnings": []
+    }
+  },
+  "cycle_level_test": {
+    "cycles": [
+      [
+        "pasted.py::alpha",
+        "pasted.py::beta"
+      ]
+    ],
+    "node_levels": {
+      "pasted.py::alpha": 0,
+      "pasted.py::beta": 0,
+      "pasted.py::gamma": 1,
+      "pasted.py::module": 0
+    },
+    "edges": [
+      {
+        "source": "pasted.py::alpha",
+        "source_level": 0,
+        "target": "pasted.py::beta",
+        "target_level": 0,
+        "type": "calls",
+        "violates_strict_downward": true
+      },
+      {
+        "source": "pasted.py::beta",
+        "source_level": 0,
+        "target": "pasted.py::alpha",
+        "target_level": 0,
+        "type": "calls",
+        "violates_strict_downward": true
+      },
+      {
+        "source": "pasted.py::gamma",
+        "source_level": 1,
+        "target": "pasted.py::alpha",
+        "target_level": 0,
+        "type": "calls",
+        "violates_strict_downward": false
+      }
+    ]
+  },
+  "synthetic_600_nodes": {
+    "input_bytes": 14776,
+    "analyze_status": 200,
+    "analyze_stats": {
+      "bytes": 14776,
+      "files": 1,
+      "symbols": 601
+    },
+    "analyze_raw_bytes": 230,
+    "analyze_gzip_bytes": 186,
+    "tree": {
+      "status": 200,
+      "raw_bytes": 80873,
+      "gzip_bytes": 5052
+    },
+    "graph": {
+      "status": 200,
+      "raw_bytes": 133251,
+      "gzip_bytes": 12044
+    },
+    "diagram_arch": {
+      "status": 200,
+      "raw_bytes": 42070,
+      "gzip_bytes": 8750
+    },
+    "insights": {
+      "status": 200,
+      "raw_bytes": 32520,
+      "gzip_bytes": 1735
+    },
+    "overview": {
+      "status": 200,
+      "raw_bytes": 10972,
+      "gzip_bytes": 1580
+    },
+    "export_json": {
+      "status": 200,
+      "raw_bytes": 1090919,
+      "gzip_bytes": 88935
+    },
+    "export_md": {
+      "status": 200,
+      "raw_bytes": 117595,
+      "gzip_bytes": 73245
+    },
+    "export_html": {
+      "status": 200,
+      "raw_bytes": 119246,
+      "gzip_bytes": 74081
+    }
+  }
+}

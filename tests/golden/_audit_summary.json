@@ -1,0 +1,659 @@
+{
+  "endpoints": {
+    "health": {
+      "path": "/api/health",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "4352c69d-3b2e-4d01-ba97-3a23702f1293",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 154
+    },
+    "status": {
+      "path": "/api/status",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "edad55e5-0bac-4207-9bcf-9d3bd68c2697",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 157
+    },
+    "config": {
+      "path": "/api/config",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "197ea5d9-a126-4077-83d2-7adaf50846ca",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 495
+    },
+    "me": {
+      "path": "/api/me",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "6db0baca-224b-4ae6-8b5e-e77ceb0f2186",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 89
+    },
+    "identity": {
+      "path": "/api/identity",
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/problem+json",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "6bc4f2bd-39fa-4d21-9d64-3441c3763a3e",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 182
+    },
+    "analyze_quick": {
+      "path": "/api/analyze",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "8a3923b5-189c-4f15-ad21-babb274025de",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 222
+    },
+    "job_get": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"c148828774be040fb56a2832bb9d39aa2607f86be6a5fd34f560322bef3506ee\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "a928a84d-adb9-4a88-81ba-187b23b785b2",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 222
+    },
+    "tree": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/tree",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"7eadaf31ff16812d48f8dd8b67c2ddb84e09c4227408982d5727e1505c93e248\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "de3b51aa-d668-41e4-a60f-5fbbb129d51d",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 536
+    },
+    "graph": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/graph",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"13c352392fac7b598ec0b000fead92e79bc69c6888a0baa89207779787d57bc4\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "29deddf1-624c-4220-a16c-cbdd0bb1a5dc",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 1392
+    },
+    "diagram_architecture": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/diagram?type=architecture",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"cc03216a72a6d8e31049f71256d315b1ea86c0a84ea1164587d9ae5764fc3616\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "d76133b0-f8f8-448a-b7fa-22546b2f134c",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 268
+    },
+    "diagram_callflow": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/diagram?type=callflow",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"8655269fa8dd1af21463ea5611b170dd2414b682e974380424209ff4db90475c\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "2d4d4bd9-9dfc-4305-b53b-e7bfb3b47dfd",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 264
+    },
+    "diagram_class": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/diagram?type=class",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"6b704cfbadaf99e5ad3c75a3d633c9229e3624f085f99b8f5dcd1c29df852f20\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "7c94381a-70ce-4b3f-948c-357dbfd1f3a6",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 267
+    },
+    "insights": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/insights",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"b254aebf25ff6b6914a897c04a18089ff7f1ffcd8b6241c7f04ea4e401d011cd\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "04085958-2e94-40b6-92c5-e16bc4dae610",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 577
+    },
+    "overview": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/overview",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"1fd77d4110c15c3dba21f2cbf6aaf1f67cbbc85797826d74da688f8e9b5ba2c9\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "c0c13df9-7d00-4052-9acd-00f00969f4a5",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "bytes": 338
+    },
+    "export_json": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/export?format=json",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"457a6d266c3af430306b4bf26d76f3306a3dcca55a0f02b10d30067041df6411\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "74d90893-b9b2-42d5-a3dc-3bee14b5abc9",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Disposition": "attachment; filename=c3463781-6ff7-4220-b97f-1ceaeb71c361.json"
+      },
+      "bytes": 9323
+    },
+    "export_md": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/export?format=md",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"847e13564b4d309a31ad8e649ef3a3c1217431ff9f530e0fd3d0d874eb1118a5\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "8662a093-652f-46ce-954e-2399c5244513",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Disposition": "attachment; filename=c3463781-6ff7-4220-b97f-1ceaeb71c361-docs.zip"
+      },
+      "bytes": 3140
+    },
+    "export_html": {
+      "path": "/api/jobs/c3463781-6ff7-4220-b97f-1ceaeb71c361/export?format=html",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Cache-Control": "private, no-cache",
+        "ETag": "\"7f39d9b7530286e7a3733e704583d01cd83d2ec7790a8f2247e879b5526f8dac\"",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "X-Request-Id": "9884bf38-b7ee-4b71-a7be-b5e3763a075a",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Disposition": "attachment; filename=c3463781-6ff7-4220-b97f-1ceaeb71c361-html.zip"
+      },
+      "bytes": 3427
+    }
+  },
+  "mock_diffs": {
+    "config": {
+      "real_keys": [
+        "ai_enabled",
+        "auth_mode",
+        "clerk_publishable_key",
+        "limits"
+      ],
+      "mock_keys": [
+        "ai_enabled",
+        "auth_mode",
+        "clerk_publishable_key",
+        "limits"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "status": {
+      "real_keys": [
+        "cache_hit_ratio",
+        "cost_estimate_usd",
+        "degraded_share",
+        "error_rate",
+        "jobs",
+        "latency_ms",
+        "provider_mix",
+        "window"
+      ],
+      "mock_keys": [
+        "cache_hit_ratio",
+        "cost_estimate_usd",
+        "degraded_share",
+        "error_rate",
+        "jobs",
+        "latency_ms",
+        "provider_mix",
+        "window"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "me": {
+      "real_keys": [
+        "quota",
+        "signed_in",
+        "user_id"
+      ],
+      "mock_keys": [
+        "quota",
+        "signed_in",
+        "user_id"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "analyze_quick": {
+      "real_keys": [
+        "done",
+        "job_id",
+        "mode",
+        "next_poll_ms",
+        "progress",
+        "stage",
+        "stats",
+        "status",
+        "warnings"
+      ],
+      "mock_keys": [
+        "cache_hits",
+        "created_at",
+        "degraded_count",
+        "done",
+        "expires_at",
+        "job_id",
+        "mode",
+        "next_poll_ms",
+        "owner",
+        "progress",
+        "providers",
+        "source",
+        "stage",
+        "status",
+        "warnings"
+      ],
+      "only_in_real": [
+        "stats"
+      ],
+      "only_in_mock": [
+        "cache_hits",
+        "created_at",
+        "degraded_count",
+        "expires_at",
+        "owner",
+        "providers",
+        "source"
+      ]
+    },
+    "tree": {
+      "real_keys": [
+        "root"
+      ],
+      "mock_keys": [
+        "root"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "graph": {
+      "real_keys": [
+        "cycles",
+        "dead_code_candidates",
+        "docstring_coverage",
+        "edges",
+        "levels",
+        "nodes",
+        "pagerank"
+      ],
+      "mock_keys": [
+        "cycles",
+        "edges",
+        "nodes"
+      ],
+      "only_in_real": [
+        "dead_code_candidates",
+        "docstring_coverage",
+        "levels",
+        "pagerank"
+      ],
+      "only_in_mock": [],
+      "node_keys_real": [
+        "id",
+        "level",
+        "rank"
+      ],
+      "node_keys_mock": [
+        "id",
+        "kind",
+        "level",
+        "name",
+        "rank"
+      ],
+      "edge_keys_real": [
+        "confidence",
+        "source",
+        "target",
+        "type"
+      ],
+      "edge_keys_mock": [
+        "confidence",
+        "source",
+        "target",
+        "type"
+      ]
+    },
+    "diagram_architecture": {
+      "real_keys": [
+        "hidden_nodes",
+        "mermaid",
+        "node_map",
+        "truncated",
+        "type"
+      ],
+      "mock_keys": [
+        "hidden_nodes",
+        "mermaid",
+        "node_map",
+        "truncated",
+        "type"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "diagram_callflow": {
+      "real_keys": [
+        "hidden_nodes",
+        "mermaid",
+        "node_map",
+        "truncated",
+        "type"
+      ],
+      "mock_keys": [
+        "hidden_nodes",
+        "mermaid",
+        "node_map",
+        "truncated",
+        "type"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "diagram_class": {
+      "real_keys": [
+        "hidden_nodes",
+        "mermaid",
+        "node_map",
+        "truncated",
+        "type"
+      ],
+      "mock_keys": [
+        "hidden_nodes",
+        "mermaid",
+        "node_map",
+        "truncated",
+        "type"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "insights": {
+      "real_keys": [
+        "central",
+        "coverage",
+        "cycles",
+        "dead_code_candidates",
+        "entry_points",
+        "hotspots"
+      ],
+      "mock_keys": [
+        "central",
+        "coverage",
+        "cycles",
+        "dead_code_candidates",
+        "entry_points",
+        "hotspots"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    },
+    "overview": {
+      "real_keys": [
+        "components",
+        "labels",
+        "reading_order",
+        "summary",
+        "title"
+      ],
+      "mock_keys": [
+        "components",
+        "labels",
+        "reading_order",
+        "summary",
+        "title"
+      ],
+      "only_in_real": [],
+      "only_in_mock": []
+    }
+  },
+  "unverified": {
+    "diagram_depth": {
+      "-1": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      },
+      "0": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      },
+      "1": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      },
+      "3": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      },
+      "5": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      },
+      "6": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      },
+      "10": {
+        "status": 200,
+        "body": {
+          "hidden_nodes": 0,
+          "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+          "node_map": {
+            "n1": "pasted.py::RateConfig",
+            "n2": "pasted.py::compute_wait_seconds",
+            "n3": "pasted.py::module"
+          },
+          "truncated": false,
+          "type": "architecture"
+        }
+      }
+    },
+    "k1_and_pre_finish": {
+      "standard_post_status": 401,
+      "standard_initial": {
+        "code": "AUTH_REQUIRED_FOR_MODE",
+        "detail": "Sign in to use standard analysis mode.",
+        "request_id": "af349034-13c3-4300-823c-9b97c02b7e0a",
+        "status": 401,
+        "title": "Auth Required For Mode",
+        "type": "/errors/AUTH_REQUIRED_FOR_MODE"
+      },
+      "pre_advance_tree": {
+        "status": 404,
+        "keys": "{\"code\":\"NOT_FOUND\",\"detail\":\"The requested job was not found.\",\"request_id\":\"0ddaee18-39a2-41b9-97ca-83a4203f9b19\",\"status\":404,\"title\":\"Not Found\",\"type\":\"/errors/NOT_FOUND\"}\n"
+      },
+      "pre_advance_graph": {
+        "status": 404,
+        "keys": "{\"code\":\"NOT_FOUND\",\"detail\":\"The requested job was not found.\",\"request_id\":\"6c26dd16-b2f7-47a2-85f7-d5f802c4ec48\",\"status\":404,\"title\":\"Not Found\",\"type\":\"/errors/NOT_FOUND\"}\n"
+      },
+      "pre_wait_job": {
+        "code": "NOT_FOUND",
+        "detail": "The requested job was not found.",
+        "request_id": "5666fc52-8ce4-4ce6-aaaf-4f3edbd6b157",
+        "status": 404,
+        "title": "Not Found",
+        "type": "/errors/NOT_FOUND"
+      },
+      "after_4_5s_no_advance_job": {
+        "code": "NOT_FOUND",
+        "detail": "The requested job was not found.",
+        "request_id": "f6673b30-53ab-4d0a-a8f6-34c1b78e99ce",
+        "status": 404,
+        "title": "Not Found",
+        "type": "/errors/NOT_FOUND"
+      },
+      "after_one_advance": {
+        "status": 404,
+        "body": {
+          "code": "NOT_FOUND",
+          "detail": "The requested job was not found.",
+          "request_id": "2f6efa1c-b42d-435a-a116-8a7582aaa4fb",
+          "status": 404,
+          "title": "Not Found",
+          "type": "/errors/NOT_FOUND"
+        }
+      }
+    },
+    "layering_level": {
+      "node_levels": {
+        "pasted.py::entry": 2,
+        "pasted.py::leaf": 0,
+        "pasted.py::middle": 1,
+        "pasted.py::module": 0
+      },
+      "edges": [
+        {
+          "source": "pasted.py::entry",
+          "source_level": 2,
+          "target": "pasted.py::middle",
+          "target_level": 1,
+          "type": "calls"
+        },
+        {
+          "source": "pasted.py::middle",
+          "source_level": 1,
+          "target": "pasted.py::leaf",
+          "target_level": 0,
+          "type": "calls"
+        }
+      ]
+    },
+    "synthetic_600_nodes": {
+      "input_bytes": 51262,
+      "analyze_status": 413,
+      "analyze_raw_bytes": 210,
+      "analyze_gzip_bytes": 187
+    }
+  }
+}

@@ -1,0 +1,87 @@
+/* CodeScribe v2 — Base Reset, Typography & Accessibility Defaults */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--cs-surface);
+  color: var(--cs-text);
+  font-family: var(--cs-font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cs-focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--cs-space-2);
+  padding: var(--cs-space-2) var(--cs-space-3);
+  background-color: var(--cs-surface-elevated);
+  color: var(--cs-text);
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-md);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--cs-space-4);
+}
+
+.mono {
+  font-family: var(--cs-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--cs-text-muted);
+}
+
+.secondary {
+  color: var(--cs-text-secondary);
+}
+
+pre,
+code {
+  font-family: var(--cs-font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -3,6 +3,10 @@ import * as auth from './auth.js';
 import { api } from './api.js';
 import { router, startRouter } from './router.js';
 
+if (new URLSearchParams(window.location.search).get('ui') === 'v2') {
+  window.location.replace(`./v2/index.html${window.location.search}${window.location.hash}`);
+}
+
 let currentRetryFn = null;
 
 const ui = {

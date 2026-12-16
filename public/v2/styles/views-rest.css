@@ -1,0 +1,140 @@
+/* CodeScribe AI v2 — Views 10–14 (How, Library, Status, Account, NotFound) */
+
+.cs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-5);
+}
+
+.cs-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cs-space-3);
+}
+
+.cs-row-gap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+}
+
+.cs-muted {
+  color: var(--cs-text-secondary);
+  margin: 0;
+}
+
+.cs-muted-sm {
+  color: var(--cs-text-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* How It Works — 7-Chapter Story & Scroll Progress */
+.cs-how-progress {
+  position: sticky;
+  top: 64px;
+  z-index: 20;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  padding: var(--cs-space-3) var(--cs-space-4);
+}
+
+.cs-how-track {
+  height: 4px;
+  border-radius: var(--cs-radius-full);
+  background: var(--cs-border);
+  overflow: hidden;
+  margin-top: var(--cs-space-2);
+}
+
+.cs-how-fill {
+  height: 100%;
+  background: var(--cs-accent);
+  width: 14%;
+  transition: width var(--cs-duration-progress) linear;
+}
+
+.cs-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--cs-space-4);
+}
+
+.cs-chapter-card {
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  padding: var(--cs-space-4);
+}
+
+.cs-chapter-card.is-active {
+  border-color: var(--cs-accent);
+  background: var(--cs-surface-elevated);
+}
+
+/* Library Card Grid */
+.cs-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--cs-space-4);
+}
+
+.cs-library-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-3);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  padding: var(--cs-space-4);
+}
+
+/* Status Traffic-Light Grid */
+.cs-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cs-space-4);
+}
+
+.cs-traffic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--cs-space-3) var(--cs-space-4);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+}
+
+.cs-details-panel {
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-surface-2);
+  padding: var(--cs-space-3) var(--cs-space-4);
+}
+
+.cs-details-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.cs-kv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--cs-space-3);
+  margin-top: var(--cs-space-3);
+}
+
+.cs-kv-item {
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+  padding: var(--cs-space-2) var(--cs-space-3);
+  background: var(--cs-surface);
+}

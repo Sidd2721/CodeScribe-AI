@@ -1,0 +1,145 @@
+{
+  "routes": [
+    {
+      "route": "#/",
+      "data_page": "home",
+      "reps": []
+    },
+    {
+      "route": "#/new",
+      "data_page": "new",
+      "reps": []
+    },
+    {
+      "route": "#/build/sample",
+      "data_page": "building",
+      "reps": []
+    },
+    {
+      "route": "#/p/sample",
+      "data_page": "overview",
+      "reps": []
+    },
+    {
+      "route": "#/p/sample/map",
+      "data_page": "map",
+      "reps": [
+        "R1",
+        "R13",
+        "R2",
+        "R7",
+        "R8",
+        "R9"
+      ]
+    },
+    {
+      "route": "#/p/sample/journey",
+      "data_page": "journey",
+      "reps": [
+        "R4"
+      ]
+    },
+    {
+      "route": "#/p/sample/fn/taskflow%2Fcore.py%3A%3Arun_task",
+      "data_page": "function",
+      "reps": [
+        "R15",
+        "R5",
+        "R6",
+        "R9"
+      ]
+    },
+    {
+      "route": "#/p/sample/health",
+      "data_page": "health",
+      "reps": [
+        "R11",
+        "R12",
+        "R7"
+      ]
+    },
+    {
+      "route": "#/p/sample/export",
+      "data_page": "export",
+      "reps": [
+        "R14"
+      ]
+    },
+    {
+      "route": "#/how",
+      "data_page": "how",
+      "reps": [
+        "R10"
+      ]
+    },
+    {
+      "route": "#/library",
+      "data_page": "library",
+      "reps": []
+    },
+    {
+      "route": "#/status",
+      "data_page": "status",
+      "reps": []
+    },
+    {
+      "route": "#/account",
+      "data_page": "account",
+      "reps": []
+    },
+    {
+      "route": "#/this-route-does-not-exist",
+      "data_page": "notfound",
+      "reps": []
+    }
+  ],
+  "reps_found": [
+    "R1",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R2",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "viewports": [
+    {
+      "viewport": "390x844",
+      "home_overflow": false,
+      "map_overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "home_overflow": false,
+      "map_overflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "home_overflow": false,
+      "map_overflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "home_overflow": false,
+      "map_overflow": false
+    }
+  ],
+  "keyboard_ok": true,
+  "reduced_motion_ok": true,
+  "signed_out_ok": true,
+  "xss_inert": true,
+  "leak_check": {
+    "heap_before": 1625508,
+    "heap_after": 2360512,
+    "growth_pct": 45.22
+  },
+  "console_errors": [],
+  "page_errors": []
+}

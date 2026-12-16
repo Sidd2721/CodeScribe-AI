@@ -1,0 +1,8 @@
+.....                                                                    [100%]
+============================== warnings summary ===============================
+..\OneDrive\Desktop\codescribe-ai-target\.venv\lib\site-packages\schemathesis\generation\coverage.py:279
+  C:\Users\avadu\OneDrive\Desktop\codescribe-ai-target\.venv\lib\site-packages\schemathesis\generation\coverage.py:279: DeprecationWarning: jsonschema.exceptions.RefResolutionError is deprecated as of version 4.18.0. If you wish to catch potential reference resolution errors, directly catch referencing.exceptions.Unresolvable.
+    ref_error: type[Exception] = jsonschema.RefResolutionError,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 21.72s

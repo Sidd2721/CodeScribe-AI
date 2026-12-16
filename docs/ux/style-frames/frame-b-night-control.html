@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frame B — Night Control Room | CodeScribe AI</title>
+  <style>
+    /* Layer 1: Primitive oklch tokens (Night Control Room — crisp Linear-like slate, constant-L/C lines) */
+    :root {
+      --p-slate-0: oklch(0.155 0.010 260);
+      --p-slate-1: oklch(0.190 0.011 260);
+      --p-slate-2: oklch(0.230 0.012 260);
+      --p-ink-1: oklch(0.955 0.005 260);
+      --p-ink-2: oklch(0.765 0.010 260);
+      --p-ink-3: oklch(0.640 0.010 260);
+      --p-rule-soft: oklch(0.285 0.012 260);
+      --p-rule-strong: oklch(0.385 0.014 260);
+
+      --p-sky: oklch(0.735 0.145 245);
+      --p-sky-ink: oklch(0.150 0.015 255);
+      --p-sky-tint: oklch(0.250 0.045 245);
+
+      /* 8 transit lines at constant lightness L=0.74 and chroma C=0.145 */
+      --p-line-1: oklch(0.74 0.145 245);
+      --p-line-2: oklch(0.74 0.145 155);
+      --p-line-3: oklch(0.74 0.145 65);
+      --p-line-4: oklch(0.74 0.145 310);
+      --p-line-5: oklch(0.74 0.145 195);
+      --p-line-6: oklch(0.74 0.145 95);
+      --p-line-7: oklch(0.74 0.145 25);
+      --p-line-8: oklch(0.74 0.145 280);
+
+      --p-ok: oklch(0.74 0.140 155);
+      --p-ok-bg: oklch(0.24 0.045 155);
+      --p-warn: oklch(0.78 0.145 75);
+      --p-warn-bg: oklch(0.26 0.050 75);
+      --p-danger: oklch(0.69 0.175 25);
+      --p-danger-bg: oklch(0.25 0.060 25);
+
+      /* Layer 2: Semantic tokens */
+      --surface-canvas: var(--p-slate-0);
+      --surface-panel: var(--p-slate-1);
+      --surface-elevated: var(--p-slate-2);
+      --surface-zone-even: oklch(0.172 0.010 260);
+      --surface-zone-odd: oklch(0.200 0.011 260);
+
+      --text-primary: var(--p-ink-1);
+      --text-secondary: var(--p-ink-2);
+      --text-muted: var(--p-ink-3);
+
+      --border-subtle: var(--p-rule-soft);
+      --border-strong: var(--p-rule-strong);
+
+      --accent-primary: var(--p-sky);
+      --accent-primary-ink: var(--p-sky-ink);
+      --accent-tint: var(--p-sky-tint);
+      --focus-ring: var(--p-sky);
+
+      --line-1: var(--p-line-1);
+      --line-2: var(--p-line-2);
+      --line-3: var(--p-line-3);
+      --line-4: var(--p-line-4);
+      --line-5: var(--p-line-5);
+      --line-6: var(--p-line-6);
+      --line-7: var(--p-line-7);
+      --line-8: var(--p-line-8);
+
+      --grounding-ok: var(--p-ok);
+      --grounding-ok-bg: var(--p-ok-bg);
+      --grounding-warn: var(--p-warn);
+      --grounding-warn-bg: var(--p-warn-bg);
+      --grounding-danger: var(--p-danger);
+      --grounding-danger-bg: var(--p-danger-bg);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--surface-panel);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: var(--accent-tint);
+      border: 1px solid var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      color: var(--text-primary);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .frame-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      background-color: var(--surface-elevated);
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hero-sub {
+      margin: 0 0 24px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 54ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-elevated);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      background-color: oklch(0.270 0.012 260);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .btn-primary:hover {
+      background-color: oklch(0.785 0.145 245);
+    }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-card {
+      padding: 12px 14px;
+      background-color: var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-item svg {
+      color: var(--grounding-ok);
+      flex-shrink: 0;
+    }
+
+    .example-card {
+      background-color: var(--surface-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background-color: var(--surface-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+
+    .badge-example {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--accent-tint);
+      color: var(--accent-primary);
+      border: 1px solid oklch(0.45 0.09 245);
+    }
+
+    .example-svg-wrap {
+      padding: 14px;
+      background-color: var(--surface-canvas);
+    }
+
+    .map-section {
+      margin-top: 40px;
+    }
+
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .map-title-group h2 {
+      margin: 0 0 2px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .map-title-group p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .lens-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--surface-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+
+    .lens-btn {
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .lens-btn[aria-pressed="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .codemap-stage {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 290px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background-color: var(--surface-panel);
+      overflow: hidden;
+    }
+
+    .legend-pane {
+      padding: 16px;
+      background-color: var(--surface-panel);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pane-heading {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .line-swatch {
+      width: 18px;
+      height: 4px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .map-canvas-pane {
+      position: relative;
+      background-color: var(--surface-canvas);
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .station-card {
+      padding: 16px;
+      background-color: var(--surface-panel);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .station-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .station-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .grounding-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .grounding-ok {
+      background-color: var(--grounding-ok-bg);
+      color: var(--grounding-ok);
+      border: 1px solid oklch(0.45 0.09 155);
+    }
+
+    .grounding-warn {
+      background-color: var(--grounding-warn-bg);
+      color: var(--grounding-warn);
+      border: 1px solid oklch(0.48 0.09 75);
+    }
+
+    .meta-block {
+      padding: 10px 12px;
+      background-color: var(--surface-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .edge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      margin: 3px 3px 0 0;
+    }
+
+    .edge-chip.dashed {
+      border-style: dashed;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .codemap-stage { grid-template-columns: 1fr; }
+      .legend-pane { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .station-card { border-left: none; border-top: 1px solid var(--border-subtle); }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 10px 16px; }
+      .nav-links { display: none; }
+      .container { padding: 24px 16px 48px; }
+      .steps-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <polyline points="16 6 22 12 16 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+        </span>
+        <span>CodeScribe</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-item active" href="#hero">Overview</a>
+        <a class="nav-item" href="#codemap">Code map</a>
+        <a class="nav-item" href="#codemap">History</a>
+        <a class="nav-item" href="#codemap">Status</a>
+      </nav>
+      <span class="frame-tag mono">Frame B · Night Control</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero-grid" aria-label="Home hero">
+      <div>
+        <div class="eyebrow">Python Architecture Control Room</div>
+        <h1>See how your Python code fits together.</h1>
+        <p class="hero-sub">
+          Paste code or a GitHub link and get a map you can follow, step by step. We never run your code.
+        </p>
+
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="18" r="3"></circle>
+              <path d="M8.6 7.4L15.4 16.6"></path>
+            </svg>
+            Explain my code
+          </button>
+          <a href="#codemap" class="btn">Explore sample map</a>
+        </div>
+
+        <div class="steps-strip">
+          <div class="step-card">
+            <div class="step-num mono">01 · INPUT</div>
+            <div class="step-title">Paste or link repo</div>
+            <div class="step-desc">Python snippet, public GitHub URL, or .zip archive.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num mono">02 · MAP</div>
+            <div class="step-title">Trace module lines</div>
+            <div class="step-desc">Calls, instantiations, fare zones, and cycles.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num mono">03 · VERIFY</div>
+            <div class="step-title">Read with proof</div>
+            <div class="step-desc">Every summary checked against parsed source facts.</div>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <span class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            AST-verified facts
+          </span>
+          <span class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Secrets redacted before AI
+          </span>
+          <span class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            Never executes your code
+          </span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-head">
+          <span class="mono" style="font-weight:600;">taskflow · 5 modules · 12 symbols</span>
+          <span class="badge-example">Example</span>
+        </div>
+        <div class="example-svg-wrap">
+          <svg viewBox="0 0 540 280" width="100%" role="img" aria-label="Example metro map of taskflow">
+            <rect x="0" y="8" width="540" height="58" rx="4" fill="var(--surface-zone-odd)" />
+            <rect x="0" y="72" width="540" height="62" rx="4" fill="var(--surface-zone-even)" />
+            <rect x="0" y="140" width="540" height="62" rx="4" fill="var(--surface-zone-odd)" />
+            <rect x="0" y="208" width="540" height="64" rx="4" fill="var(--surface-zone-even)" />
+
+            <text x="10" y="24" font-size="10" font-weight="700" fill="var(--text-muted)" class="mono">Z3 ENTRY</text>
+            <text x="10" y="88" font-size="10" font-weight="700" fill="var(--text-muted)" class="mono">Z2 WORKER</text>
+            <text x="10" y="156" font-size="10" font-weight="700" fill="var(--text-muted)" class="mono">Z1 DOMAIN</text>
+            <text x="10" y="224" font-size="10" font-weight="700" fill="var(--text-muted)" class="mono">Z0 LEAF</text>
+
+            <path d="M 160 38 L 160 172 L 120 240" fill="none" stroke="var(--line-3)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 160 38 L 300 38 L 300 104 L 220 172 L 220 240" fill="none" stroke="var(--line-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 300 104 L 405 104 L 405 240" fill="none" stroke="var(--line-5)" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" />
+            <path d="M 340 104 C 375 122, 375 154, 340 172" fill="none" stroke="var(--grounding-danger)" stroke-width="2.5" />
+            <path d="M 340 172 C 305 154, 305 122, 340 104" fill="none" stroke="var(--grounding-danger)" stroke-width="2.5" stroke-dasharray="5 3" />
+
+            <circle cx="160" cy="38" r="6" fill="var(--surface-canvas)" stroke="var(--line-1)" stroke-width="3" />
+            <text x="172" y="42" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">create_app</text>
+
+            <circle cx="300" cy="104" r="6" fill="var(--surface-canvas)" stroke="var(--line-2)" stroke-width="3" />
+            <text x="235" y="100" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">Worker</text>
+
+            <circle cx="340" cy="104" r="6.5" fill="var(--surface-canvas)" stroke="var(--grounding-danger)" stroke-width="3" />
+            <text x="352" y="99" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">Worker.dispatch</text>
+
+            <circle cx="160" cy="172" r="5.5" fill="var(--surface-canvas)" stroke="var(--line-3)" stroke-width="3" />
+            <text x="78" y="176" font-size="11" fill="var(--text-primary)" class="mono">load_settings</text>
+
+            <circle cx="340" cy="172" r="6.5" fill="var(--surface-canvas)" stroke="var(--line-4)" stroke-width="3" />
+            <text x="352" y="176" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">TokenBucket.consume</text>
+
+            <circle cx="120" cy="240" r="5.5" fill="var(--surface-canvas)" stroke="var(--line-3)" stroke-width="3" />
+            <text x="64" y="256" font-size="11" fill="var(--text-primary)" class="mono">Settings</text>
+
+            <circle cx="220" cy="240" r="5.5" fill="var(--surface-canvas)" stroke="var(--line-4)" stroke-width="3" />
+            <text x="172" y="256" font-size="11" fill="var(--text-primary)" class="mono">TokenBucket.refill</text>
+
+            <circle cx="405" cy="240" r="5.5" fill="var(--surface-canvas)" stroke="var(--line-5)" stroke-width="3" />
+            <text x="364" y="256" font-size="11" fill="var(--text-primary)" class="mono">JobStore.save</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="codemap" class="map-section" aria-label="Interactive code map">
+      <div class="map-header">
+        <div class="map-title-group">
+          <h2>Code map · taskflow</h2>
+          <p class="mono">4 fare zones · 5 module lines · 1 cycle detected (Worker.dispatch ↔ TokenBucket.consume)</p>
+        </div>
+
+        <div class="lens-switcher" role="group" aria-label="Map lens">
+          <button type="button" class="lens-btn" aria-pressed="true">Structure</button>
+          <button type="button" class="lens-btn" aria-pressed="false">Zones</button>
+          <button type="button" class="lens-btn" aria-pressed="false">Importance</button>
+          <button type="button" class="lens-btn" aria-pressed="false">Trust</button>
+          <button type="button" class="lens-btn" aria-pressed="false">Cycles</button>
+        </div>
+      </div>
+
+      <div class="codemap-stage">
+        <aside class="legend-pane" aria-label="Module line legend">
+          <div>
+            <h3 class="pane-heading">Module lines</h3>
+            <div class="legend-list">
+              <div class="legend-row"><span class="line-swatch" style="background:var(--line-1)"></span><span class="mono">__init__.py</span></div>
+              <div class="legend-row"><span class="line-swatch" style="background:var(--line-2)"></span><span class="mono">worker.py</span></div>
+              <div class="legend-row"><span class="line-swatch" style="background:var(--line-3)"></span><span class="mono">config.py</span></div>
+              <div class="legend-row"><span class="line-swatch" style="background:var(--line-4)"></span><span class="mono">limiter.py</span></div>
+              <div class="legend-row"><span class="line-swatch" style="background:var(--line-5)"></span><span class="mono">storage.py</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="pane-heading">Track key</h3>
+            <div class="legend-list">
+              <div class="legend-row">
+                <svg width="24" height="10" aria-hidden="true"><line x1="0" y1="5" x2="24" y2="5" stroke="var(--text-primary)" stroke-width="2.5"/></svg>
+                <span>Resolved call</span>
+              </div>
+              <div class="legend-row">
+                <svg width="24" height="10" aria-hidden="true"><line x1="0" y1="5" x2="24" y2="5" stroke="var(--text-secondary)" stroke-width="2.5" stroke-dasharray="4 3"/></svg>
+                <span>Heuristic / ambiguous</span>
+              </div>
+              <div class="legend-row">
+                <svg width="24" height="12" aria-hidden="true"><polygon points="12,1 17,6 12,11 7,6" fill="var(--surface-canvas)" stroke="var(--text-primary)" stroke-width="2"/></svg>
+                <span>Instantiates class</span>
+              </div>
+              <div class="legend-row">
+                <svg width="24" height="10" aria-hidden="true"><line x1="0" y1="5" x2="24" y2="5" stroke="var(--grounding-danger)" stroke-width="2.5"/></svg>
+                <span>Cycle loop</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="map-canvas-pane">
+          <svg viewBox="0 0 760 440" width="100%" role="img" aria-label="Full code map of taskflow">
+            <rect x="8" y="10" width="744" height="86" rx="6" fill="var(--surface-zone-odd)" stroke="var(--border-subtle)" />
+            <rect x="8" y="106" width="744" height="102" rx="6" fill="var(--surface-zone-even)" stroke="var(--border-subtle)" />
+            <rect x="8" y="218" width="744" height="102" rx="6" fill="var(--surface-zone-odd)" stroke="var(--border-subtle)" />
+            <rect x="8" y="330" width="744" height="98" rx="6" fill="var(--surface-zone-even)" stroke="var(--border-subtle)" />
+
+            <text x="22" y="32" font-size="11" font-weight="700" fill="var(--text-muted)" class="mono">ZONE 3 · ENTRYPOINTS</text>
+            <text x="22" y="128" font-size="11" font-weight="700" fill="var(--text-muted)" class="mono">ZONE 2 · ORCHESTRATION</text>
+            <text x="22" y="240" font-size="11" font-weight="700" fill="var(--text-muted)" class="mono">ZONE 1 · DOMAIN &amp; CONFIG</text>
+            <text x="22" y="352" font-size="11" font-weight="700" fill="var(--text-muted)" class="mono">ZONE 0 · LEAF &amp; STORAGE</text>
+
+            <rect x="195" y="18" width="96" height="20" rx="4" fill="var(--line-1)" />
+            <text x="243" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary-ink)" class="mono">__init__.py</text>
+
+            <rect x="330" y="114" width="84" height="20" rx="4" fill="var(--line-2)" />
+            <text x="372" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary-ink)" class="mono">worker.py</text>
+
+            <rect x="90" y="226" width="84" height="20" rx="4" fill="var(--line-3)" />
+            <text x="132" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary-ink)" class="mono">config.py</text>
+
+            <rect x="445" y="226" width="86" height="20" rx="4" fill="var(--line-4)" />
+            <text x="488" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary-ink)" class="mono">limiter.py</text>
+
+            <rect x="575" y="338" width="88" height="20" rx="4" fill="var(--line-5)" />
+            <text x="619" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-primary-ink)" class="mono">storage.py</text>
+
+            <path d="M 243 66 L 132 66 L 132 276 L 132 384" fill="none" stroke="var(--line-3)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 243 66 L 350 66 L 350 166" fill="none" stroke="var(--line-1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 350 166 L 350 276" fill="none" stroke="var(--line-4)" stroke-width="4" stroke-linecap="round" />
+            <path d="M 350 166 L 560 166 L 560 384" fill="none" stroke="var(--line-5)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 488 276 L 488 384" fill="none" stroke="var(--line-4)" stroke-width="4" stroke-linecap="round" />
+
+            <path d="M 488 166 L 635 166 L 635 384" fill="none" stroke="var(--line-5)" stroke-width="3.5" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path d="M 488 166 C 538 190, 538 252, 488 276" fill="none" stroke="var(--grounding-danger)" stroke-width="3" />
+            <path d="M 488 276 C 438 252, 438 190, 488 166" fill="none" stroke="var(--grounding-danger)" stroke-width="3" stroke-dasharray="6 4" />
+            <rect x="524" y="210" width="84" height="20" rx="4" fill="var(--grounding-danger-bg)" stroke="var(--grounding-danger)" />
+            <text x="566" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="var(--grounding-danger)" class="mono">CYCLE x1</text>
+
+            <polygon points="350,110 356,116 350,122 344,116" fill="var(--surface-canvas)" stroke="var(--line-1)" stroke-width="2.5" />
+            <polygon points="132,324 138,330 132,336 126,330" fill="var(--surface-canvas)" stroke="var(--line-3)" stroke-width="2.5" />
+            <polygon points="350,218 356,224 350,230 344,224" fill="var(--surface-canvas)" stroke="var(--line-4)" stroke-width="2.5" />
+            <polygon points="560,276 566,282 560,288 554,282" fill="var(--surface-canvas)" stroke="var(--line-5)" stroke-width="2.5" />
+
+            <circle cx="243" cy="66" r="7" fill="var(--surface-canvas)" stroke="var(--line-1)" stroke-width="3.5" />
+            <text x="257" y="70" font-size="12" font-weight="700" fill="var(--text-primary)" class="mono">create_app</text>
+
+            <circle cx="350" cy="166" r="7" fill="var(--surface-canvas)" stroke="var(--line-2)" stroke-width="3.5" />
+            <text x="285" y="162" font-size="12" font-weight="600" fill="var(--text-primary)" class="mono">Worker</text>
+
+            <circle cx="488" cy="166" r="8" fill="var(--surface-canvas)" stroke="var(--grounding-danger)" stroke-width="3.5" />
+            <text x="488" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)" class="mono">Worker.dispatch</text>
+
+            <circle cx="132" cy="276" r="6.5" fill="var(--surface-canvas)" stroke="var(--line-3)" stroke-width="3.5" />
+            <text x="145" y="280" font-size="12" font-weight="600" fill="var(--text-primary)" class="mono">load_settings</text>
+
+            <circle cx="350" cy="276" r="6.5" fill="var(--surface-canvas)" stroke="var(--line-4)" stroke-width="3.5" />
+            <text x="262" y="280" font-size="12" font-weight="600" fill="var(--text-primary)" class="mono">TokenBucket</text>
+
+            <circle cx="488" cy="276" r="8" fill="var(--surface-canvas)" stroke="var(--grounding-danger)" stroke-width="3.5" />
+            <text x="502" y="280" font-size="12" font-weight="700" fill="var(--text-primary)" class="mono">TokenBucket.consume</text>
+
+            <circle cx="132" cy="384" r="6.5" fill="var(--surface-canvas)" stroke="var(--line-3)" stroke-width="3.5" />
+            <text x="145" y="388" font-size="12" font-weight="600" fill="var(--text-primary)" class="mono">Settings</text>
+
+            <circle cx="350" cy="384" r="6" fill="var(--surface-canvas)" stroke="var(--line-2)" stroke-width="3" stroke-dasharray="3 2" />
+            <text x="240" y="388" font-size="11" fill="var(--text-muted)" class="mono">legacy_cleanup</text>
+
+            <circle cx="488" cy="384" r="6.5" fill="var(--surface-canvas)" stroke="var(--grounding-warn)" stroke-width="3.5" />
+            <text x="488" y="405" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">TokenBucket.refill</text>
+
+            <circle cx="560" cy="384" r="6.5" fill="var(--surface-canvas)" stroke="var(--line-5)" stroke-width="3.5" />
+            <text x="560" y="405" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">JobStore</text>
+
+            <circle cx="635" cy="384" r="6.5" fill="var(--surface-canvas)" stroke="var(--line-5)" stroke-width="3.5" />
+            <text x="648" y="388" font-size="11" font-weight="600" fill="var(--text-primary)" class="mono">JobStore.save</text>
+          </svg>
+        </div>
+
+        <aside class="station-card" aria-label="Selected station details">
+          <div class="station-header">
+            <span class="pane-heading" style="margin:0;">Selected station</span>
+            <div class="station-title mono">Worker.dispatch</div>
+            <span class="grounding-pill grounding-ok">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Verified · Grounded
+            </span>
+          </div>
+
+          <div class="meta-block mono">
+            <div>taskflow/worker.py · L34–L58</div>
+            <div style="color:var(--text-secondary);margin-top:4px;">Level 2 · PageRank 0.184</div>
+          </div>
+
+          <div style="font-size:13px;color:var(--text-secondary);">
+            Acquires a rate-limit token before persisting and dispatching the next queued task payload.
+          </div>
+
+          <div>
+            <h4 class="pane-heading">Outgoing tracks</h4>
+            <div>
+              <span class="edge-chip mono">calls → TokenBucket.consume</span>
+              <span class="edge-chip dashed mono">heuristic → JobStore.save</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="pane-heading">Attention</h4>
+            <span class="grounding-pill grounding-warn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              In 2-node cycle
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.lens-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lens-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+  </script>
+</body>
+</html>

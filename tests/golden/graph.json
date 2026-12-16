@@ -1,0 +1,81 @@
+{
+  "cycles": [],
+  "dead_code_candidates": [
+    "pasted.py::RateConfig",
+    "pasted.py::compute_wait_seconds",
+    "pasted.py::module"
+  ],
+  "docstring_coverage": {
+    "coverage": 0.3333333333333333,
+    "documented": 1,
+    "total": 3
+  },
+  "edges": [
+    {
+      "confidence": "unresolved",
+      "source": "pasted.py::RateConfig",
+      "target": "external:dataclass",
+      "type": "calls"
+    },
+    {
+      "confidence": "external",
+      "source": "pasted.py::compute_wait_seconds",
+      "target": "external:ValueError",
+      "type": "calls"
+    },
+    {
+      "confidence": "external",
+      "source": "pasted.py::module",
+      "target": "external:dataclasses",
+      "type": "imports"
+    }
+  ],
+  "levels": {
+    "external:ValueError": 0,
+    "external:dataclass": 0,
+    "external:dataclasses": 0,
+    "pasted.py::RateConfig": 1,
+    "pasted.py::compute_wait_seconds": 1,
+    "pasted.py::module": 1
+  },
+  "nodes": [
+    {
+      "id": "external:ValueError",
+      "level": 0,
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "external:dataclass",
+      "level": 0,
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "external:dataclasses",
+      "level": 0,
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "pasted.py::RateConfig",
+      "level": 1,
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "pasted.py::compute_wait_seconds",
+      "level": 1,
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "pasted.py::module",
+      "level": 1,
+      "rank": 0.16666666666666666
+    }
+  ],
+  "pagerank": {
+    "external:ValueError": 0.16666666666666666,
+    "external:dataclass": 0.16666666666666666,
+    "external:dataclasses": 0.16666666666666666,
+    "pasted.py::RateConfig": 0.16666666666666666,
+    "pasted.py::compute_wait_seconds": 0.16666666666666666,
+    "pasted.py::module": 0.16666666666666666
+  }
+}

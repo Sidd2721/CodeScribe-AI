@@ -1,0 +1,107 @@
+{
+  "job": {
+    "job_id": "fixture-1-1-0-1",
+    "status": "done",
+    "mode": "quick",
+    "stage": "assemble",
+    "done": true,
+    "progress": {
+      "done": 1,
+      "total": 1
+    },
+    "stats": {
+      "files": 1,
+      "symbols": 1,
+      "bytes": 64
+    },
+    "warnings": []
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "kind": "project",
+      "name": "Project",
+      "doc_status": "ready",
+      "children": [
+        {
+          "id": "file:pkg/mod_01.py",
+          "kind": "module",
+          "name": "pkg/mod_01.py",
+          "path": "pkg/mod_01.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_01.py::fn_0",
+              "kind": "function",
+              "name": "fn_0",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_0",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "pkg/mod_01.py::fn_0",
+        "name": "fn_0",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 0,
+        "rank": 0.6457
+      }
+    ],
+    "edges": [],
+    "cycles": [],
+    "dead_code_candidates": [],
+    "docstring_coverage": {
+      "covered": 1,
+      "total": 1,
+      "ratio": 1
+    }
+  },
+  "symbols": {
+    "pkg/mod_01.py::fn_0": {
+      "id": "pkg/mod_01.py::fn_0",
+      "name": "fn_0",
+      "qualified_name": "fn_0",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 1,
+      "end_line": 5,
+      "signature": "def fn_0(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": true,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_0."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    }
+  }
+}

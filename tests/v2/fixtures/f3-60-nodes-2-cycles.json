@@ -1,0 +1,3787 @@
+{
+  "job": {
+    "job_id": "fixture-60-6-2-42",
+    "status": "done",
+    "mode": "quick",
+    "stage": "assemble",
+    "done": true,
+    "progress": {
+      "done": 60,
+      "total": 60
+    },
+    "stats": {
+      "files": 6,
+      "symbols": 60,
+      "bytes": 3840
+    },
+    "warnings": []
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "kind": "project",
+      "name": "Project",
+      "doc_status": "ready",
+      "children": [
+        {
+          "id": "file:pkg/mod_01.py",
+          "kind": "module",
+          "name": "pkg/mod_01.py",
+          "path": "pkg/mod_01.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_01.py::fn_0",
+              "kind": "function",
+              "name": "fn_0",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_0",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_6",
+              "kind": "function",
+              "name": "fn_6",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_6",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_12",
+              "kind": "function",
+              "name": "fn_12",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_12",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_18",
+              "kind": "function",
+              "name": "fn_18",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_18",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_24",
+              "kind": "function",
+              "name": "fn_24",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_24",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_30",
+              "kind": "function",
+              "name": "fn_30",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_30",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_36",
+              "kind": "function",
+              "name": "fn_36",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_36",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_42",
+              "kind": "function",
+              "name": "fn_42",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_42",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_48",
+              "kind": "function",
+              "name": "fn_48",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_48",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_01.py::fn_54",
+              "kind": "function",
+              "name": "fn_54",
+              "path": "pkg/mod_01.py",
+              "qualified_name": "fn_54",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "file:pkg/mod_02.py",
+          "kind": "module",
+          "name": "pkg/mod_02.py",
+          "path": "pkg/mod_02.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_02.py::fn_1",
+              "kind": "function",
+              "name": "fn_1",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_1",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_7",
+              "kind": "function",
+              "name": "fn_7",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_7",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_13",
+              "kind": "function",
+              "name": "fn_13",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_13",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_19",
+              "kind": "function",
+              "name": "fn_19",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_19",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_25",
+              "kind": "function",
+              "name": "fn_25",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_25",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_31",
+              "kind": "function",
+              "name": "fn_31",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_31",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_37",
+              "kind": "function",
+              "name": "fn_37",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_37",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_43",
+              "kind": "function",
+              "name": "fn_43",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_43",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_49",
+              "kind": "function",
+              "name": "fn_49",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_49",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_02.py::fn_55",
+              "kind": "function",
+              "name": "fn_55",
+              "path": "pkg/mod_02.py",
+              "qualified_name": "fn_55",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "file:pkg/mod_03.py",
+          "kind": "module",
+          "name": "pkg/mod_03.py",
+          "path": "pkg/mod_03.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_03.py::fn_2",
+              "kind": "function",
+              "name": "fn_2",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_2",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_8",
+              "kind": "function",
+              "name": "fn_8",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_8",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_14",
+              "kind": "function",
+              "name": "fn_14",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_14",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_20",
+              "kind": "function",
+              "name": "fn_20",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_20",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_26",
+              "kind": "function",
+              "name": "fn_26",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_26",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_32",
+              "kind": "function",
+              "name": "fn_32",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_32",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_38",
+              "kind": "function",
+              "name": "fn_38",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_38",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_44",
+              "kind": "function",
+              "name": "fn_44",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_44",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_50",
+              "kind": "function",
+              "name": "fn_50",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_50",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_03.py::fn_56",
+              "kind": "function",
+              "name": "fn_56",
+              "path": "pkg/mod_03.py",
+              "qualified_name": "fn_56",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "file:pkg/mod_04.py",
+          "kind": "module",
+          "name": "pkg/mod_04.py",
+          "path": "pkg/mod_04.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_04.py::fn_3",
+              "kind": "function",
+              "name": "fn_3",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_3",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_9",
+              "kind": "function",
+              "name": "fn_9",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_9",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_15",
+              "kind": "function",
+              "name": "fn_15",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_15",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_21",
+              "kind": "function",
+              "name": "fn_21",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_21",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_27",
+              "kind": "function",
+              "name": "fn_27",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_27",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_33",
+              "kind": "function",
+              "name": "fn_33",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_33",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_39",
+              "kind": "function",
+              "name": "fn_39",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_39",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_45",
+              "kind": "function",
+              "name": "fn_45",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_45",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_51",
+              "kind": "function",
+              "name": "fn_51",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_51",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_04.py::fn_57",
+              "kind": "function",
+              "name": "fn_57",
+              "path": "pkg/mod_04.py",
+              "qualified_name": "fn_57",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "file:pkg/mod_05.py",
+          "kind": "module",
+          "name": "pkg/mod_05.py",
+          "path": "pkg/mod_05.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_05.py::fn_4",
+              "kind": "function",
+              "name": "fn_4",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_4",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_10",
+              "kind": "function",
+              "name": "fn_10",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_10",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_16",
+              "kind": "function",
+              "name": "fn_16",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_16",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_22",
+              "kind": "function",
+              "name": "fn_22",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_22",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_28",
+              "kind": "function",
+              "name": "fn_28",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_28",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_34",
+              "kind": "function",
+              "name": "fn_34",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_34",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_40",
+              "kind": "function",
+              "name": "fn_40",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_40",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_46",
+              "kind": "function",
+              "name": "fn_46",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_46",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_52",
+              "kind": "function",
+              "name": "fn_52",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_52",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_05.py::fn_58",
+              "kind": "function",
+              "name": "fn_58",
+              "path": "pkg/mod_05.py",
+              "qualified_name": "fn_58",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "file:pkg/mod_06.py",
+          "kind": "module",
+          "name": "pkg/mod_06.py",
+          "path": "pkg/mod_06.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "pkg/mod_06.py::fn_5",
+              "kind": "function",
+              "name": "fn_5",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_5",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_11",
+              "kind": "function",
+              "name": "fn_11",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_11",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_17",
+              "kind": "function",
+              "name": "fn_17",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_17",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_23",
+              "kind": "function",
+              "name": "fn_23",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_23",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_29",
+              "kind": "function",
+              "name": "fn_29",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_29",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_35",
+              "kind": "function",
+              "name": "fn_35",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_35",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_41",
+              "kind": "function",
+              "name": "fn_41",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_41",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_47",
+              "kind": "function",
+              "name": "fn_47",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_47",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_53",
+              "kind": "function",
+              "name": "fn_53",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_53",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "pkg/mod_06.py::fn_59",
+              "kind": "function",
+              "name": "fn_59",
+              "path": "pkg/mod_06.py",
+              "qualified_name": "fn_59",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "pkg/mod_01.py::fn_0",
+        "name": "fn_0",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 3,
+        "rank": 0.621
+      },
+      {
+        "id": "pkg/mod_02.py::fn_1",
+        "name": "fn_1",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 3,
+        "rank": 0.4759
+      },
+      {
+        "id": "pkg/mod_03.py::fn_2",
+        "name": "fn_2",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 3,
+        "rank": 0.8598
+      },
+      {
+        "id": "pkg/mod_04.py::fn_3",
+        "name": "fn_3",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 3,
+        "rank": 0.6862
+      },
+      {
+        "id": "pkg/mod_05.py::fn_4",
+        "name": "fn_4",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 3,
+        "rank": 0.2161
+      },
+      {
+        "id": "pkg/mod_06.py::fn_5",
+        "name": "fn_5",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 3,
+        "rank": 0.5503
+      },
+      {
+        "id": "pkg/mod_01.py::fn_6",
+        "name": "fn_6",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 3,
+        "rank": 0.3096
+      },
+      {
+        "id": "pkg/mod_02.py::fn_7",
+        "name": "fn_7",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 3,
+        "rank": 0.6435
+      },
+      {
+        "id": "pkg/mod_03.py::fn_8",
+        "name": "fn_8",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 3,
+        "rank": 0.8722
+      },
+      {
+        "id": "pkg/mod_04.py::fn_9",
+        "name": "fn_9",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 3,
+        "rank": 0.4987
+      },
+      {
+        "id": "pkg/mod_05.py::fn_10",
+        "name": "fn_10",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 3,
+        "rank": 0.2874
+      },
+      {
+        "id": "pkg/mod_06.py::fn_11",
+        "name": "fn_11",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 3,
+        "rank": 0.888
+      },
+      {
+        "id": "pkg/mod_01.py::fn_12",
+        "name": "fn_12",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 3,
+        "rank": 0.7585
+      },
+      {
+        "id": "pkg/mod_02.py::fn_13",
+        "name": "fn_13",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 3,
+        "rank": 0.3417
+      },
+      {
+        "id": "pkg/mod_03.py::fn_14",
+        "name": "fn_14",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 3,
+        "rank": 0.2374
+      },
+      {
+        "id": "pkg/mod_04.py::fn_15",
+        "name": "fn_15",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 2,
+        "rank": 0.5257
+      },
+      {
+        "id": "pkg/mod_05.py::fn_16",
+        "name": "fn_16",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 2,
+        "rank": 0.7023
+      },
+      {
+        "id": "pkg/mod_06.py::fn_17",
+        "name": "fn_17",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 2,
+        "rank": 0.6301
+      },
+      {
+        "id": "pkg/mod_01.py::fn_18",
+        "name": "fn_18",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 2,
+        "rank": 0.0537
+      },
+      {
+        "id": "pkg/mod_02.py::fn_19",
+        "name": "fn_19",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 2,
+        "rank": 0.4972
+      },
+      {
+        "id": "pkg/mod_03.py::fn_20",
+        "name": "fn_20",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 2,
+        "rank": 0.8455
+      },
+      {
+        "id": "pkg/mod_04.py::fn_21",
+        "name": "fn_21",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 2,
+        "rank": 0.0986
+      },
+      {
+        "id": "pkg/mod_05.py::fn_22",
+        "name": "fn_22",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 2,
+        "rank": 0.6127
+      },
+      {
+        "id": "pkg/mod_06.py::fn_23",
+        "name": "fn_23",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 2,
+        "rank": 0.08
+      },
+      {
+        "id": "pkg/mod_01.py::fn_24",
+        "name": "fn_24",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 2,
+        "rank": 0.3036
+      },
+      {
+        "id": "pkg/mod_02.py::fn_25",
+        "name": "fn_25",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 2,
+        "rank": 0.1087
+      },
+      {
+        "id": "pkg/mod_03.py::fn_26",
+        "name": "fn_26",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 2,
+        "rank": 0.2264
+      },
+      {
+        "id": "pkg/mod_04.py::fn_27",
+        "name": "fn_27",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 2,
+        "rank": 0.7944
+      },
+      {
+        "id": "pkg/mod_05.py::fn_28",
+        "name": "fn_28",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 2,
+        "rank": 0.5538
+      },
+      {
+        "id": "pkg/mod_06.py::fn_29",
+        "name": "fn_29",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 2,
+        "rank": 0.0758
+      },
+      {
+        "id": "pkg/mod_01.py::fn_30",
+        "name": "fn_30",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 1,
+        "rank": 0.2144
+      },
+      {
+        "id": "pkg/mod_02.py::fn_31",
+        "name": "fn_31",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 1,
+        "rank": 0.8506
+      },
+      {
+        "id": "pkg/mod_03.py::fn_32",
+        "name": "fn_32",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 1,
+        "rank": 0.5134
+      },
+      {
+        "id": "pkg/mod_04.py::fn_33",
+        "name": "fn_33",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 1,
+        "rank": 0.8186
+      },
+      {
+        "id": "pkg/mod_05.py::fn_34",
+        "name": "fn_34",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 1,
+        "rank": 0.3535
+      },
+      {
+        "id": "pkg/mod_06.py::fn_35",
+        "name": "fn_35",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 1,
+        "rank": 0.4774
+      },
+      {
+        "id": "pkg/mod_01.py::fn_36",
+        "name": "fn_36",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 1,
+        "rank": 0.0856
+      },
+      {
+        "id": "pkg/mod_02.py::fn_37",
+        "name": "fn_37",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 1,
+        "rank": 0.0988
+      },
+      {
+        "id": "pkg/mod_03.py::fn_38",
+        "name": "fn_38",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 1,
+        "rank": 0.5788
+      },
+      {
+        "id": "pkg/mod_04.py::fn_39",
+        "name": "fn_39",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 1,
+        "rank": 0.6169
+      },
+      {
+        "id": "pkg/mod_05.py::fn_40",
+        "name": "fn_40",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 1,
+        "rank": 0.2829
+      },
+      {
+        "id": "pkg/mod_06.py::fn_41",
+        "name": "fn_41",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 1,
+        "rank": 0.6634
+      },
+      {
+        "id": "pkg/mod_01.py::fn_42",
+        "name": "fn_42",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 1,
+        "rank": 0.249
+      },
+      {
+        "id": "pkg/mod_02.py::fn_43",
+        "name": "fn_43",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 1,
+        "rank": 0.3384
+      },
+      {
+        "id": "pkg/mod_03.py::fn_44",
+        "name": "fn_44",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 1,
+        "rank": 0.7517
+      },
+      {
+        "id": "pkg/mod_04.py::fn_45",
+        "name": "fn_45",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 0,
+        "rank": 0.8658
+      },
+      {
+        "id": "pkg/mod_05.py::fn_46",
+        "name": "fn_46",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 0,
+        "rank": 0.5326
+      },
+      {
+        "id": "pkg/mod_06.py::fn_47",
+        "name": "fn_47",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 0,
+        "rank": 0.244
+      },
+      {
+        "id": "pkg/mod_01.py::fn_48",
+        "name": "fn_48",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 0,
+        "rank": 0.32
+      },
+      {
+        "id": "pkg/mod_02.py::fn_49",
+        "name": "fn_49",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 0,
+        "rank": 0.3283
+      },
+      {
+        "id": "pkg/mod_03.py::fn_50",
+        "name": "fn_50",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 0,
+        "rank": 0.121
+      },
+      {
+        "id": "pkg/mod_04.py::fn_51",
+        "name": "fn_51",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 0,
+        "rank": 0.6769
+      },
+      {
+        "id": "pkg/mod_05.py::fn_52",
+        "name": "fn_52",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 0,
+        "rank": 0.6967
+      },
+      {
+        "id": "pkg/mod_06.py::fn_53",
+        "name": "fn_53",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 0,
+        "rank": 0.7084
+      },
+      {
+        "id": "pkg/mod_01.py::fn_54",
+        "name": "fn_54",
+        "kind": "function",
+        "module": "pkg/mod_01.py",
+        "level": 0,
+        "rank": 0.9314
+      },
+      {
+        "id": "pkg/mod_02.py::fn_55",
+        "name": "fn_55",
+        "kind": "function",
+        "module": "pkg/mod_02.py",
+        "level": 0,
+        "rank": 0.1336
+      },
+      {
+        "id": "pkg/mod_03.py::fn_56",
+        "name": "fn_56",
+        "kind": "function",
+        "module": "pkg/mod_03.py",
+        "level": 0,
+        "rank": 0.9465
+      },
+      {
+        "id": "pkg/mod_04.py::fn_57",
+        "name": "fn_57",
+        "kind": "function",
+        "module": "pkg/mod_04.py",
+        "level": 0,
+        "rank": 0.4596
+      },
+      {
+        "id": "pkg/mod_05.py::fn_58",
+        "name": "fn_58",
+        "kind": "function",
+        "module": "pkg/mod_05.py",
+        "level": 0,
+        "rank": 0.9452
+      },
+      {
+        "id": "pkg/mod_06.py::fn_59",
+        "name": "fn_59",
+        "kind": "function",
+        "module": "pkg/mod_06.py",
+        "level": 0,
+        "rank": 0.1804
+      }
+    ],
+    "edges": [
+      {
+        "source": "pkg/mod_01.py::fn_0",
+        "target": "pkg/mod_02.py::fn_1",
+        "type": "instantiates",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_02.py::fn_1",
+        "target": "pkg/mod_03.py::fn_2",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_2",
+        "target": "pkg/mod_05.py::fn_4",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_3",
+        "target": "pkg/mod_06.py::fn_5",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_4",
+        "target": "pkg/mod_01.py::fn_6",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_5",
+        "target": "pkg/mod_03.py::fn_8",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_01.py::fn_6",
+        "target": "pkg/mod_02.py::fn_7",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_7",
+        "target": "pkg/mod_05.py::fn_10",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_8",
+        "target": "pkg/mod_06.py::fn_11",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_9",
+        "target": "pkg/mod_05.py::fn_10",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_10",
+        "target": "pkg/mod_02.py::fn_13",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_06.py::fn_11",
+        "target": "pkg/mod_01.py::fn_12",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_12",
+        "target": "pkg/mod_03.py::fn_14",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_13",
+        "target": "pkg/mod_05.py::fn_16",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_14",
+        "target": "pkg/mod_04.py::fn_15",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_15",
+        "target": "pkg/mod_01.py::fn_18",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_05.py::fn_16",
+        "target": "pkg/mod_01.py::fn_18",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_17",
+        "target": "pkg/mod_03.py::fn_20",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_18",
+        "target": "pkg/mod_03.py::fn_20",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_19",
+        "target": "pkg/mod_04.py::fn_21",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_20",
+        "target": "pkg/mod_05.py::fn_22",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_04.py::fn_21",
+        "target": "pkg/mod_06.py::fn_23",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_22",
+        "target": "pkg/mod_06.py::fn_23",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_23",
+        "target": "pkg/mod_03.py::fn_26",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_24",
+        "target": "pkg/mod_02.py::fn_25",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_25",
+        "target": "pkg/mod_04.py::fn_27",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_03.py::fn_26",
+        "target": "pkg/mod_06.py::fn_29",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_27",
+        "target": "pkg/mod_01.py::fn_30",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_28",
+        "target": "pkg/mod_02.py::fn_31",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_29",
+        "target": "pkg/mod_03.py::fn_32",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_30",
+        "target": "pkg/mod_03.py::fn_32",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_02.py::fn_31",
+        "target": "pkg/mod_04.py::fn_33",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_32",
+        "target": "pkg/mod_04.py::fn_33",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_33",
+        "target": "pkg/mod_05.py::fn_34",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_34",
+        "target": "pkg/mod_02.py::fn_37",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_35",
+        "target": "pkg/mod_01.py::fn_36",
+        "type": "instantiates",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_01.py::fn_36",
+        "target": "pkg/mod_04.py::fn_39",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_37",
+        "target": "pkg/mod_05.py::fn_40",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_38",
+        "target": "pkg/mod_04.py::fn_39",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_39",
+        "target": "pkg/mod_06.py::fn_41",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_40",
+        "target": "pkg/mod_02.py::fn_43",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_06.py::fn_41",
+        "target": "pkg/mod_01.py::fn_42",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_42",
+        "target": "pkg/mod_04.py::fn_45",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_43",
+        "target": "pkg/mod_03.py::fn_44",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_44",
+        "target": "pkg/mod_06.py::fn_47",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_45",
+        "target": "pkg/mod_01.py::fn_48",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_05.py::fn_46",
+        "target": "pkg/mod_06.py::fn_47",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_47",
+        "target": "pkg/mod_02.py::fn_49",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_48",
+        "target": "pkg/mod_02.py::fn_49",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_49",
+        "target": "pkg/mod_04.py::fn_51",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_50",
+        "target": "pkg/mod_05.py::fn_52",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_04.py::fn_51",
+        "target": "pkg/mod_05.py::fn_52",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_52",
+        "target": "pkg/mod_01.py::fn_54",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_06.py::fn_53",
+        "target": "pkg/mod_03.py::fn_56",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_54",
+        "target": "pkg/mod_02.py::fn_55",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_55",
+        "target": "pkg/mod_05.py::fn_58",
+        "type": "calls",
+        "confidence": 0.65
+      },
+      {
+        "source": "pkg/mod_03.py::fn_56",
+        "target": "pkg/mod_05.py::fn_58",
+        "type": "instantiates",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_57",
+        "target": "pkg/mod_05.py::fn_58",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_05.py::fn_58",
+        "target": "pkg/mod_06.py::fn_59",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_01.py::fn_0",
+        "target": "pkg/mod_02.py::fn_1",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_02.py::fn_1",
+        "target": "pkg/mod_01.py::fn_0",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_03.py::fn_2",
+        "target": "pkg/mod_04.py::fn_3",
+        "type": "calls",
+        "confidence": 1
+      },
+      {
+        "source": "pkg/mod_04.py::fn_3",
+        "target": "pkg/mod_03.py::fn_2",
+        "type": "calls",
+        "confidence": 1
+      }
+    ],
+    "cycles": [
+      [
+        "pkg/mod_01.py::fn_0",
+        "pkg/mod_02.py::fn_1"
+      ],
+      [
+        "pkg/mod_03.py::fn_2",
+        "pkg/mod_04.py::fn_3"
+      ]
+    ],
+    "dead_code_candidates": [
+      "pkg/mod_06.py::fn_59"
+    ],
+    "docstring_coverage": {
+      "covered": 60,
+      "total": 60,
+      "ratio": 1
+    }
+  },
+  "symbols": {
+    "pkg/mod_01.py::fn_0": {
+      "id": "pkg/mod_01.py::fn_0",
+      "name": "fn_0",
+      "qualified_name": "fn_0",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 1,
+      "end_line": 5,
+      "signature": "def fn_0(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": true,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_0."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_1": {
+      "id": "pkg/mod_02.py::fn_1",
+      "name": "fn_1",
+      "qualified_name": "fn_1",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 6,
+      "end_line": 10,
+      "signature": "def fn_1(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_1."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_2": {
+      "id": "pkg/mod_03.py::fn_2",
+      "name": "fn_2",
+      "qualified_name": "fn_2",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 11,
+      "end_line": 15,
+      "signature": "def fn_2(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_2."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_3": {
+      "id": "pkg/mod_04.py::fn_3",
+      "name": "fn_3",
+      "qualified_name": "fn_3",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 16,
+      "end_line": 20,
+      "signature": "def fn_3(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_3."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_4": {
+      "id": "pkg/mod_05.py::fn_4",
+      "name": "fn_4",
+      "qualified_name": "fn_4",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 21,
+      "end_line": 25,
+      "signature": "def fn_4(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_4."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_5": {
+      "id": "pkg/mod_06.py::fn_5",
+      "name": "fn_5",
+      "qualified_name": "fn_5",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 26,
+      "end_line": 30,
+      "signature": "def fn_5(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_5."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_6": {
+      "id": "pkg/mod_01.py::fn_6",
+      "name": "fn_6",
+      "qualified_name": "fn_6",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 31,
+      "end_line": 35,
+      "signature": "def fn_6(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_6."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_7": {
+      "id": "pkg/mod_02.py::fn_7",
+      "name": "fn_7",
+      "qualified_name": "fn_7",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 36,
+      "end_line": 40,
+      "signature": "def fn_7(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_7."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_8": {
+      "id": "pkg/mod_03.py::fn_8",
+      "name": "fn_8",
+      "qualified_name": "fn_8",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 41,
+      "end_line": 45,
+      "signature": "def fn_8(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_8."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_9": {
+      "id": "pkg/mod_04.py::fn_9",
+      "name": "fn_9",
+      "qualified_name": "fn_9",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 46,
+      "end_line": 50,
+      "signature": "def fn_9(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_9."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_10": {
+      "id": "pkg/mod_05.py::fn_10",
+      "name": "fn_10",
+      "qualified_name": "fn_10",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 51,
+      "end_line": 55,
+      "signature": "def fn_10(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_10."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_11": {
+      "id": "pkg/mod_06.py::fn_11",
+      "name": "fn_11",
+      "qualified_name": "fn_11",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 56,
+      "end_line": 60,
+      "signature": "def fn_11(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_11."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_12": {
+      "id": "pkg/mod_01.py::fn_12",
+      "name": "fn_12",
+      "qualified_name": "fn_12",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 61,
+      "end_line": 65,
+      "signature": "def fn_12(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_12."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_13": {
+      "id": "pkg/mod_02.py::fn_13",
+      "name": "fn_13",
+      "qualified_name": "fn_13",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 66,
+      "end_line": 70,
+      "signature": "def fn_13(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_13."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_14": {
+      "id": "pkg/mod_03.py::fn_14",
+      "name": "fn_14",
+      "qualified_name": "fn_14",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 71,
+      "end_line": 75,
+      "signature": "def fn_14(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_14."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_15": {
+      "id": "pkg/mod_04.py::fn_15",
+      "name": "fn_15",
+      "qualified_name": "fn_15",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 76,
+      "end_line": 80,
+      "signature": "def fn_15(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_15."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_16": {
+      "id": "pkg/mod_05.py::fn_16",
+      "name": "fn_16",
+      "qualified_name": "fn_16",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 81,
+      "end_line": 85,
+      "signature": "def fn_16(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_16."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_17": {
+      "id": "pkg/mod_06.py::fn_17",
+      "name": "fn_17",
+      "qualified_name": "fn_17",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 86,
+      "end_line": 90,
+      "signature": "def fn_17(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_17."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_18": {
+      "id": "pkg/mod_01.py::fn_18",
+      "name": "fn_18",
+      "qualified_name": "fn_18",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 91,
+      "end_line": 95,
+      "signature": "def fn_18(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_18."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_19": {
+      "id": "pkg/mod_02.py::fn_19",
+      "name": "fn_19",
+      "qualified_name": "fn_19",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 96,
+      "end_line": 100,
+      "signature": "def fn_19(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_19."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_20": {
+      "id": "pkg/mod_03.py::fn_20",
+      "name": "fn_20",
+      "qualified_name": "fn_20",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 101,
+      "end_line": 105,
+      "signature": "def fn_20(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_20."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_21": {
+      "id": "pkg/mod_04.py::fn_21",
+      "name": "fn_21",
+      "qualified_name": "fn_21",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 106,
+      "end_line": 110,
+      "signature": "def fn_21(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_21."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_22": {
+      "id": "pkg/mod_05.py::fn_22",
+      "name": "fn_22",
+      "qualified_name": "fn_22",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 111,
+      "end_line": 115,
+      "signature": "def fn_22(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_22."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_23": {
+      "id": "pkg/mod_06.py::fn_23",
+      "name": "fn_23",
+      "qualified_name": "fn_23",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 116,
+      "end_line": 120,
+      "signature": "def fn_23(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_23."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_24": {
+      "id": "pkg/mod_01.py::fn_24",
+      "name": "fn_24",
+      "qualified_name": "fn_24",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 121,
+      "end_line": 125,
+      "signature": "def fn_24(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_24."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_25": {
+      "id": "pkg/mod_02.py::fn_25",
+      "name": "fn_25",
+      "qualified_name": "fn_25",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 126,
+      "end_line": 130,
+      "signature": "def fn_25(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_25."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_26": {
+      "id": "pkg/mod_03.py::fn_26",
+      "name": "fn_26",
+      "qualified_name": "fn_26",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 131,
+      "end_line": 135,
+      "signature": "def fn_26(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_26."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_27": {
+      "id": "pkg/mod_04.py::fn_27",
+      "name": "fn_27",
+      "qualified_name": "fn_27",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 136,
+      "end_line": 140,
+      "signature": "def fn_27(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_27."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_28": {
+      "id": "pkg/mod_05.py::fn_28",
+      "name": "fn_28",
+      "qualified_name": "fn_28",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 141,
+      "end_line": 145,
+      "signature": "def fn_28(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_28."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_29": {
+      "id": "pkg/mod_06.py::fn_29",
+      "name": "fn_29",
+      "qualified_name": "fn_29",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 146,
+      "end_line": 150,
+      "signature": "def fn_29(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_29."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_30": {
+      "id": "pkg/mod_01.py::fn_30",
+      "name": "fn_30",
+      "qualified_name": "fn_30",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 151,
+      "end_line": 155,
+      "signature": "def fn_30(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_30."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_31": {
+      "id": "pkg/mod_02.py::fn_31",
+      "name": "fn_31",
+      "qualified_name": "fn_31",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 156,
+      "end_line": 160,
+      "signature": "def fn_31(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_31."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_32": {
+      "id": "pkg/mod_03.py::fn_32",
+      "name": "fn_32",
+      "qualified_name": "fn_32",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 161,
+      "end_line": 165,
+      "signature": "def fn_32(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_32."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_33": {
+      "id": "pkg/mod_04.py::fn_33",
+      "name": "fn_33",
+      "qualified_name": "fn_33",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 166,
+      "end_line": 170,
+      "signature": "def fn_33(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_33."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_34": {
+      "id": "pkg/mod_05.py::fn_34",
+      "name": "fn_34",
+      "qualified_name": "fn_34",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 171,
+      "end_line": 175,
+      "signature": "def fn_34(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_34."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_35": {
+      "id": "pkg/mod_06.py::fn_35",
+      "name": "fn_35",
+      "qualified_name": "fn_35",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 176,
+      "end_line": 180,
+      "signature": "def fn_35(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_35."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_36": {
+      "id": "pkg/mod_01.py::fn_36",
+      "name": "fn_36",
+      "qualified_name": "fn_36",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 181,
+      "end_line": 185,
+      "signature": "def fn_36(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_36."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_37": {
+      "id": "pkg/mod_02.py::fn_37",
+      "name": "fn_37",
+      "qualified_name": "fn_37",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 186,
+      "end_line": 190,
+      "signature": "def fn_37(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_37."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_38": {
+      "id": "pkg/mod_03.py::fn_38",
+      "name": "fn_38",
+      "qualified_name": "fn_38",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 191,
+      "end_line": 195,
+      "signature": "def fn_38(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_38."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_39": {
+      "id": "pkg/mod_04.py::fn_39",
+      "name": "fn_39",
+      "qualified_name": "fn_39",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 196,
+      "end_line": 200,
+      "signature": "def fn_39(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_39."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_40": {
+      "id": "pkg/mod_05.py::fn_40",
+      "name": "fn_40",
+      "qualified_name": "fn_40",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 1,
+      "end_line": 5,
+      "signature": "def fn_40(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_40."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_41": {
+      "id": "pkg/mod_06.py::fn_41",
+      "name": "fn_41",
+      "qualified_name": "fn_41",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 6,
+      "end_line": 10,
+      "signature": "def fn_41(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_41."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_42": {
+      "id": "pkg/mod_01.py::fn_42",
+      "name": "fn_42",
+      "qualified_name": "fn_42",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 11,
+      "end_line": 15,
+      "signature": "def fn_42(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_42."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_43": {
+      "id": "pkg/mod_02.py::fn_43",
+      "name": "fn_43",
+      "qualified_name": "fn_43",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 16,
+      "end_line": 20,
+      "signature": "def fn_43(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_43."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_44": {
+      "id": "pkg/mod_03.py::fn_44",
+      "name": "fn_44",
+      "qualified_name": "fn_44",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 21,
+      "end_line": 25,
+      "signature": "def fn_44(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_44."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_45": {
+      "id": "pkg/mod_04.py::fn_45",
+      "name": "fn_45",
+      "qualified_name": "fn_45",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 26,
+      "end_line": 30,
+      "signature": "def fn_45(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_45."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_46": {
+      "id": "pkg/mod_05.py::fn_46",
+      "name": "fn_46",
+      "qualified_name": "fn_46",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 31,
+      "end_line": 35,
+      "signature": "def fn_46(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_46."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_47": {
+      "id": "pkg/mod_06.py::fn_47",
+      "name": "fn_47",
+      "qualified_name": "fn_47",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 36,
+      "end_line": 40,
+      "signature": "def fn_47(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_47."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_48": {
+      "id": "pkg/mod_01.py::fn_48",
+      "name": "fn_48",
+      "qualified_name": "fn_48",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 41,
+      "end_line": 45,
+      "signature": "def fn_48(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_48."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_49": {
+      "id": "pkg/mod_02.py::fn_49",
+      "name": "fn_49",
+      "qualified_name": "fn_49",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 46,
+      "end_line": 50,
+      "signature": "def fn_49(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_49."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_50": {
+      "id": "pkg/mod_03.py::fn_50",
+      "name": "fn_50",
+      "qualified_name": "fn_50",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 51,
+      "end_line": 55,
+      "signature": "def fn_50(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_50."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_51": {
+      "id": "pkg/mod_04.py::fn_51",
+      "name": "fn_51",
+      "qualified_name": "fn_51",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 56,
+      "end_line": 60,
+      "signature": "def fn_51(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_51."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_52": {
+      "id": "pkg/mod_05.py::fn_52",
+      "name": "fn_52",
+      "qualified_name": "fn_52",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 61,
+      "end_line": 65,
+      "signature": "def fn_52(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_52."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_53": {
+      "id": "pkg/mod_06.py::fn_53",
+      "name": "fn_53",
+      "qualified_name": "fn_53",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 66,
+      "end_line": 70,
+      "signature": "def fn_53(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_53."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_01.py::fn_54": {
+      "id": "pkg/mod_01.py::fn_54",
+      "name": "fn_54",
+      "qualified_name": "fn_54",
+      "kind": "function",
+      "file": "pkg/mod_01.py",
+      "start_line": 71,
+      "end_line": 75,
+      "signature": "def fn_54(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_54."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_02.py::fn_55": {
+      "id": "pkg/mod_02.py::fn_55",
+      "name": "fn_55",
+      "qualified_name": "fn_55",
+      "kind": "function",
+      "file": "pkg/mod_02.py",
+      "start_line": 76,
+      "end_line": 80,
+      "signature": "def fn_55(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_55."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_03.py::fn_56": {
+      "id": "pkg/mod_03.py::fn_56",
+      "name": "fn_56",
+      "qualified_name": "fn_56",
+      "kind": "function",
+      "file": "pkg/mod_03.py",
+      "start_line": 81,
+      "end_line": 85,
+      "signature": "def fn_56(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_56."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_04.py::fn_57": {
+      "id": "pkg/mod_04.py::fn_57",
+      "name": "fn_57",
+      "qualified_name": "fn_57",
+      "kind": "function",
+      "file": "pkg/mod_04.py",
+      "start_line": 86,
+      "end_line": 90,
+      "signature": "def fn_57(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_57."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_05.py::fn_58": {
+      "id": "pkg/mod_05.py::fn_58",
+      "name": "fn_58",
+      "qualified_name": "fn_58",
+      "kind": "function",
+      "file": "pkg/mod_05.py",
+      "start_line": 91,
+      "end_line": 95,
+      "signature": "def fn_58(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_58."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    },
+    "pkg/mod_06.py::fn_59": {
+      "id": "pkg/mod_06.py::fn_59",
+      "name": "fn_59",
+      "qualified_name": "fn_59",
+      "kind": "function",
+      "file": "pkg/mod_06.py",
+      "start_line": 96,
+      "end_line": 100,
+      "signature": "def fn_59(x: int) -> int",
+      "decorators": [],
+      "params": [
+        {
+          "name": "x",
+          "annotation": "int"
+        }
+      ],
+      "returns_annotation": "int",
+      "is_entry_point": false,
+      "doc": {
+        "summary": "Deterministic generated summary for fn_59."
+      },
+      "doc_tier": "offline",
+      "facts": {
+        "calls": []
+      },
+      "grounding": {
+        "score": 1,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": null,
+        "cache_hit": false
+      },
+      "calls": [],
+      "called_by": []
+    }
+  }
+}

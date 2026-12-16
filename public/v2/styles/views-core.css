@@ -1,0 +1,301 @@
+/* CodeScribe v2 — Core Views 5-7 (Map, Journey, Function) */
+
+/* Shared view header & layout */
+.cs-view-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-4);
+}
+
+.cs-view-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-3);
+}
+
+/* View 5: Full-bleed Code Map (#/p/:job/map) — fixes D1 & D2 */
+.cs-map-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
+  gap: var(--cs-space-3);
+  align-items: stretch;
+}
+
+.cs-map-rail {
+  background-color: var(--cs-surface-elevated);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  padding: var(--cs-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-4);
+  overflow-y: auto;
+}
+
+.cs-map-stage {
+  position: relative;
+  height: clamp(440px, 68dvh, 720px);
+  min-height: 440px;
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-lg);
+  background-color: var(--cs-surface);
+  background-image:
+    linear-gradient(to right, var(--cs-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cs-grid-minor) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.cs-map-stage.is-panning {
+  cursor: grabbing;
+}
+
+.cs-map-world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.cs-map-toolbar {
+  position: absolute;
+  top: var(--cs-space-3);
+  right: var(--cs-space-3);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-1);
+  padding: var(--cs-space-1);
+  background-color: var(--cs-surface-elevated);
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-md);
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.cs-map-minimap-dock {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+  pointer-events: auto;
+  max-width: 156px;
+}
+
+.cs-module-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--cs-space-2) var(--cs-space-3);
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-border);
+  background-color: var(--cs-surface);
+  color: var(--cs-text);
+  font-family: var(--cs-font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cs-module-toggle[aria-pressed="false"] {
+  opacity: 0.45;
+}
+
+.cs-module-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--cs-radius-full);
+  flex-shrink: 0;
+}
+
+.cs-module-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cs-module-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* View 8 & 9: Health & Export */
+.cs-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--cs-space-4);
+}
+
+.cs-mix-bar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--cs-radius-full);
+  overflow: hidden;
+  background-color: var(--cs-surface-2);
+  border: 1px solid var(--cs-border);
+}
+
+.cs-mix-seg-ok { background-color: var(--cs-ok); }
+.cs-mix-seg-warn { background-color: var(--cs-warn); }
+.cs-mix-seg-danger { background-color: var(--cs-danger); }
+
+.cs-matrix-wrap { overflow-x: auto; }
+.cs-matrix-table {
+  border-collapse: collapse;
+  font-family: var(--cs-font-mono);
+  font-size: 12px;
+}
+.cs-matrix-table th,
+.cs-matrix-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--cs-border);
+  text-align: center;
+}
+.cs-matrix-table th { background-color: var(--cs-surface-2); }
+
+.cs-mermaid-stage {
+  min-height: 360px;
+  padding: var(--cs-space-4);
+  border: 1px solid var(--cs-border-strong);
+  border-radius: var(--cs-radius-md);
+  background-color: var(--cs-surface);
+  overflow: auto;
+}
+
+.cs-map-inspector {
+  background-color: var(--cs-surface-elevated);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-lg);
+  padding: var(--cs-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-3);
+  overflow-y: auto;
+}
+
+.cs-map-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.cs-station-node {
+  cursor: pointer;
+}
+
+.cs-station-node:focus-visible {
+  outline: 2px solid var(--cs-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Responsive: tablet (769-1120px) keeps full-width map stage + stacked inspector */
+@media (max-width: 1120px) {
+  .cs-map-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .cs-map-inspector {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .cs-map-shell {
+    grid-template-columns: 1fr;
+  }
+  .cs-map-stage {
+    min-height: 420px;
+  }
+}
+
+/* View 6: Guided Journey (#/p/:job/journey) */
+.cs-journey-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+  gap: var(--cs-space-4);
+  align-items: start;
+}
+
+.cs-journey-stop-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.cs-journey-stop {
+  padding: var(--cs-space-3);
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-border);
+  background-color: var(--cs-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-1);
+}
+
+.cs-journey-stop.is-current {
+  border-color: var(--cs-accent);
+  background-color: var(--cs-accent-tint);
+}
+
+@media (max-width: 900px) {
+  .cs-journey-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* View 7: Function Detail (#/p/:job/fn/:id) */
+.cs-fn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.85fr);
+  gap: var(--cs-space-4);
+  align-items: start;
+}
+
+.cs-anatomy-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cs-anatomy-stage {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: cs-anatomy-in 240ms var(--cs-ease-out) forwards;
+}
+
+.cs-anatomy-stage.d1 { animation-delay: 60ms; }
+.cs-anatomy-stage.d2 { animation-delay: 120ms; }
+.cs-anatomy-stage.d3 { animation-delay: 180ms; }
+
+@keyframes cs-anatomy-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cs-fn-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.cs-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+}
+
+@media (max-width: 900px) {
+  .cs-fn-grid {
+    grid-template-columns: 1fr;
+  }
+}

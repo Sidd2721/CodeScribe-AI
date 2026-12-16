@@ -1,0 +1,11 @@
+{
+  "status": 404,
+  "headers": {
+    "Content-Type": "application/problem+json",
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "X-Request-Id": "6bc4f2bd-39fa-4d21-9d64-3441c3763a3e",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY"
+  },
+  "raw_bytes": 182
+}

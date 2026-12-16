@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Cache-Control": "private, no-cache",
+    "ETag": "\"457a6d266c3af430306b4bf26d76f3306a3dcca55a0f02b10d30067041df6411\"",
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "X-Request-Id": "74d90893-b9b2-42d5-a3dc-3bee14b5abc9",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Disposition": "attachment; filename=c3463781-6ff7-4220-b97f-1ceaeb71c361.json"
+  },
+  "raw_bytes": 9323
+}

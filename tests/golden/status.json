@@ -1,0 +1,13 @@
+{
+  "cache_hit_ratio": 0.0,
+  "cost_estimate_usd": 0,
+  "degraded_share": 0.0,
+  "error_rate": 0.0,
+  "jobs": 0,
+  "latency_ms": {
+    "p50": 0,
+    "p95": 0
+  },
+  "provider_mix": {},
+  "window": "24h"
+}
