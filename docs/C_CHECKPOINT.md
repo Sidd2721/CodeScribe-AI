@@ -1,4 +1,4 @@
-# Agent C Checkpoint
+# Agent C checkpoint — verified current state
 
 **Last updated:** 2026-12-16 (Budget Guard stop at ~5% quota)
 **Branch:** `agent/c-main`

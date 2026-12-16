@@ -113,17 +113,20 @@ class PostgresStore:
         job_id = job["job_id"]
         owner = job.get("owner_user_id")
         mode = job.get("mode", "quick")
-        status = job.get("status", "queued")
-        if status == "done":
-            status = "complete"
+        status = job.get("status", "planned")
         expires = datetime.now(timezone.utc) + timedelta(days=14 if owner else 1)
+        source = job.get("source", {}) or {}
+        source_kind = source.get("kind", "paste") if source.get("kind", "paste") in {"paste", "zip", "github"} else "paste"
+        source_label = source.get("label", "pasted.py")
+        total = len(job.get("pipeline", {})) or job.get("stats", {}).get("symbols", 0)
+        done = job.get("progress_done", total if status in {"done", "done_degraded", "complete"} else 0)
 
         def insert(connection: Any) -> None:
             connection.execute(
                 """
                 INSERT INTO jobs (id, owner_user_id, client_hash, source_kind,
-                    source_label, mode, status, stage, total, done, expires_at, result)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    source_ref, source_label, mode, status, stage, total, done, expires_at, result)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status,
                     stage = EXCLUDED.stage, done = EXCLUDED.done,
                     result = EXCLUDED.result
@@ -132,13 +135,14 @@ class PostgresStore:
                     job_id,
                     owner,
                     job.get("client_hash", "server"),
-                    "paste",
-                    "pasted.py",
+                    source_kind,
+                    source.get("commit_sha"),
+                    source_label,
                     mode,
                     status,
-                    status,
-                    job.get("stats", {}).get("symbols", 0),
-                    job.get("stats", {}).get("symbols", 0),
+                    job.get("stage", status),
+                    total,
+                    done,
                     expires,
                     json.dumps(job),
                 ),
@@ -154,7 +158,8 @@ class PostgresStore:
             ).fetchone()
             if not row:
                 return None
-            return json.loads(row[0])
+            value = row[0]
+            return value if isinstance(value, dict) else json.loads(value)
 
         return self.run(fetch)
 
@@ -167,7 +172,7 @@ class PostgresStore:
                 "SELECT result FROM jobs WHERE owner_user_id = %s ORDER BY created_at DESC LIMIT %s OFFSET %s",
                 (owner_user_id, limit, offset),
             ).fetchall()
-            return [json.loads(row[0]) for row in rows]
+            return [row[0] if isinstance(row[0], dict) else json.loads(row[0]) for row in rows]
 
         return self.run(fetch)
 
@@ -185,6 +190,59 @@ class PostgresStore:
     def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
         self.run(lambda connection: connection.execute("INSERT INTO audit_log (owner_user_id, action, job_id, metadata) VALUES (%s, %s, %s, %s)", (actor, action, target, json.dumps(detail))))
 
+    def record_llm_call(self, event: dict[str, Any]) -> None:
+        self.run(lambda connection: connection.execute(
+            "INSERT INTO llm_calls (ts, provider, model, latency_ms, tokens, cost_usd, outcome, cache_hit, job_id) VALUES (to_timestamp(%s), %s, %s, %s, %s, %s, %s, %s, %s)",
+            (event["ts"], event["provider"], event.get("model"), event["latency_ms"], event["tokens"], event["cost_usd"], event["outcome"], event["cache_hit"], event.get("job_id")),
+        ))
+
+    def metrics_snapshot(self) -> dict[str, Any]:
+        def read(connection: Any) -> dict[str, Any]:
+            calls = connection.execute("SELECT provider, tokens, cost_usd, latency_ms, outcome, cache_hit FROM llm_calls WHERE ts >= now() - interval '24 hours'").fetchall()
+            jobs = connection.execute("SELECT status, done, degraded_count FROM jobs WHERE created_at >= now() - interval '24 hours'").fetchall()
+            provider_mix: dict[str, int] = {}
+            for row in calls:
+                provider_mix[row[0]] = provider_mix.get(row[0], 0) + 1
+            total = len(jobs)
+            degraded = sum(1 for row in jobs if (row[2] or 0) > 0)
+            errors = sum(1 for row in jobs if row[0] in {"failed", "error"})
+            return {"window": "24h", "jobs": total, "cache_hit_ratio": sum(1 for row in calls if row[5]) / len(calls) if calls else 0.0, "provider_mix": provider_mix, "latency_ms": {"p50": 0, "p95": 0}, "degraded_share": degraded / total if total else 0.0, "error_rate": errors / total if total else 0.0, "cost_estimate_usd": float(sum(row[2] or 0 for row in calls))}
+        return self.run(read)
+
+    def consume_rate_limit(self, client_key: str, *, capacity: float = 60.0, refill_per_second: float = 1.0, cost: float = 1.0) -> tuple[bool, int, int, int]:
+        """Consume a token from the Neon-backed bucket in one transaction."""
+        def consume(connection: Any) -> tuple[bool, int, int, int]:
+            connection.execute("INSERT INTO rate_limits (client_key, tokens, updated_at) VALUES (%s, %s, now()) ON CONFLICT (client_key) DO NOTHING", (client_key, capacity))
+            row = connection.execute("SELECT tokens, updated_at FROM rate_limits WHERE client_key = %s FOR UPDATE", (client_key,)).fetchone()
+            if row is None:
+                raise DatabaseUnavailable("rate-limit bucket could not be created")
+            available = min(capacity, float(row[0]) + max(0.0, (datetime.now(timezone.utc) - row[1]).total_seconds()) * refill_per_second)
+            allowed = available >= cost
+            remaining_tokens = available - cost if allowed else available
+            connection.execute("UPDATE rate_limits SET tokens = %s, updated_at = now() WHERE client_key = %s", (remaining_tokens, client_key))
+            remaining = max(0, int(remaining_tokens))
+            reset = int(time.time() + max(0.0, (cost - remaining_tokens) / refill_per_second))
+            return allowed, int(capacity), remaining, reset
+        return self.run(consume)
+
+    def consume_daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> bool:
+        usage_day = day or datetime.now(timezone.utc).date()
+        def consume(connection: Any) -> bool:
+            row = connection.execute("""
+                INSERT INTO user_usage (user_id, day, standard_jobs) VALUES (%s, %s, 1)
+                ON CONFLICT (user_id, day) DO UPDATE SET standard_jobs = user_usage.standard_jobs + 1
+                WHERE user_usage.standard_jobs < %s RETURNING standard_jobs
+            """, (user_id, usage_day, limit)).fetchone()
+            return row is not None
+        return self.run(consume)
+
+    def daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> dict[str, int]:
+        usage_day = day or datetime.now(timezone.utc).date()
+        def read(connection: Any) -> dict[str, int]:
+            row = connection.execute("SELECT standard_jobs FROM user_usage WHERE user_id = %s AND day = %s", (user_id, usage_day)).fetchone()
+            used = int(row[0]) if row else 0
+            return {"standard_jobs_remaining_today": max(0, limit - used), "limit": limit}
+        return self.run(read)
 
 class InMemoryStore:
     """Deterministic local storage used when DATABASE_URL is not configured."""
@@ -192,6 +250,7 @@ class InMemoryStore:
     def __init__(self) -> None:
         self.jobs: dict[str, dict[str, Any]] = {}
         self.audit: list[dict[str, Any]] = []
+        self.llm_calls: list[dict[str, Any]] = []
 
     def health(self) -> str:
         return "ok"
@@ -219,6 +278,18 @@ class InMemoryStore:
 
     def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
         self.audit.append({"actor": actor, "action": action, "target": target, "detail": detail})
+
+    def consume_rate_limit(self, client_key: str, **kwargs: Any) -> tuple[bool, int, int, int]:
+        raise NotImplementedError
+
+    def consume_daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> bool:
+        raise NotImplementedError
+
+    def daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> dict[str, int]:
+        raise NotImplementedError
+
+    def record_llm_call(self, event: dict[str, Any]) -> None:
+        self.llm_calls.append(dict(event))
 
     def close(self) -> None:
         return None
