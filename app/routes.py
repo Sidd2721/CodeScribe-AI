@@ -4,22 +4,55 @@ from __future__ import annotations
 
 import io
 import json
+import hashlib
 from uuid import uuid4
 
-from flask import Blueprint, Response, current_app, jsonify, request, send_file
+from flask import Blueprint, Response, current_app, g, jsonify, request
 
 from app.analysis import analyze_source
 from app.analysis.graph import analyze_graph
 from app.auth import current_user, require_auth
 from app.errors import ProblemError
+from app.idempotency import IdempotencyConflict, IdempotencyStore
 from app.llm.router import build_router
 from app.pipeline.executor import PipelineExecutor
+from app.ratelimit import TokenBucketLimiter
+from app.security import client_fingerprint
 from app.render.export import export_html, export_json, export_markdown
 from app.render.mermaid import render_mermaid
 from app.render.offline import document_symbols, render_overview, render_tree
 
 
 api_bp = Blueprint("api", __name__)
+
+
+@api_bp.before_request
+def _quality_before_request():
+    if request.path.endswith("/health"):
+        return None
+    limiter = current_app.extensions.setdefault("rate_limiter", TokenBucketLimiter())
+    allowed, limit, remaining, reset = limiter.consume(client_fingerprint(request))
+    g.rate_limit = (limit, remaining, reset)
+    if not allowed:
+        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(__import__("time").monotonic())))
+    return None
+
+
+@api_bp.after_request
+def _quality_after_request(response):
+    if hasattr(g, "rate_limit"):
+        limit, remaining, reset = g.rate_limit
+        response.headers["RateLimit-Limit"] = str(limit)
+        response.headers["RateLimit-Remaining"] = str(remaining)
+        response.headers["RateLimit-Reset"] = str(reset)
+    if request.method == "GET" and request.path.startswith("/api/jobs/") and response.status_code == 200:
+        etag = '"' + hashlib.sha256(response.get_data()).hexdigest() + '"'
+        response.headers["ETag"] = etag
+        response.headers["Cache-Control"] = "private, no-cache"
+        if request.headers.get("If-None-Match") == etag:
+            response.status_code = 304
+            response.set_data(b"")
+    return response
 
 
 @api_bp.get("/health")
@@ -94,6 +127,22 @@ def _audit(action: str, actor: str, target: str | None = None, detail: dict | No
 @api_bp.post("/analyze")
 def analyze():
     body = request.get_json(silent=True) or {}
+    idem_key = request.headers.get("Idempotency-Key")
+    idem_scope = None
+    if idem_key:
+        user_for_key = current_user()
+        idem_scope = user_for_key.user_id or client_fingerprint(request)
+        idem = current_app.extensions.setdefault("idempotency", IdempotencyStore())
+        try:
+            replay = idem.begin(idem_scope, idem_key, body)
+        except IdempotencyConflict as exc:
+            raise ProblemError("IDEMPOTENCY_CONFLICT", str(exc)) from exc
+        if replay:
+            if replay.get("complete"):
+                return jsonify(replay["body"]), replay["status_code"]
+            completed = idem.wait(idem_scope, idem_key)
+            if completed:
+                return jsonify(completed["body"]), completed["status_code"]
     source = body.get("source") or {}
     kind = source.get("kind", "paste")
     code = source.get("code", "")
@@ -143,6 +192,8 @@ def analyze():
     _store().save_job(job)
     response = jsonify(_payload(job))
     response.status_code = 200 if mode == "quick" else 202
+    if idem_key and idem_scope:
+        current_app.extensions["idempotency"].complete(idem_scope, idem_key, _payload(job), response.status_code)
     return response
 
 
