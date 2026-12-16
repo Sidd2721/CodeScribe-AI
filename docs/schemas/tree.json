@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["root"],"properties":{"root":{"type":"object","required":["id","kind","name","doc_status","children"],"properties":{"id":{"type":"string"},"kind":{"type":"string"},"name":{"type":"string"},"doc_status":{"type":"string"},"children":{"type":"array"}}}}}

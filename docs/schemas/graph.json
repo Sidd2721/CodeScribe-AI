@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["nodes","edges","cycles"],"properties":{"nodes":{"type":"array"},"edges":{"type":"array"},"cycles":{"type":"array"},"levels":{"type":"object"},"pagerank":{"type":"object"}}}
