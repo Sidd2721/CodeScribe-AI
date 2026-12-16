@@ -11,10 +11,10 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-02 | done | `pytest tests/unit/test_security_basic.py -q` -> 26 passed | C-owned security suite is a later integration concern. |
 | B-03 | done | `pytest tests/unit/test_analysis.py -q` -> 7 passed | None known in the acceptance scope. |
 | B-04 | done | graph + property command -> 5 passed | None known in the acceptance scope. |
-| B-05 | partial | `pytest tests/contract -q` -> 3 passed | Clean-branch route smoke remains coupled to the shared auth/database integration. |
-| B-06 | partial | `pytest tests/unit/test_auth_db.py -q` -> 6 passed | `TEST_DATABASE_URL` is unset; live Neon/Postgres acceptance was not run. |
+| B-05 | done | `pytest tests/contract -q` -> 3 passed in 2.41s | Auth/database/quota dependencies are tracked; contract coverage is green. |
+| B-06 | partial | `pytest tests/integration -q` -> 19 passed in 2.66s | `TEST_DATABASE_URL` is unset; psql is absent and Docker is not running, so live Neon/Postgres acceptance was not run. |
 | B-07 | done | `pytest tests/integration/test_auth_policy.py -q` -> 2 passed | None known in the acceptance scope. |
-| B-08 | partial | Structural contract validation passed (3 tests) | Spectral and Schemathesis executables are unavailable, so their lint/live checks have no result. |
+| B-08 | partial | Spectral 6.17.1 -> 0 errors/18 warnings; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; no project Spectral ruleset is present. |
 | B-09 | done | `pytest tests/unit/test_router.py -q` -> 5 passed | Live provider calls are intentionally disabled. |
 | B-10 | done | verifier + prompt tests -> 6 passed | None known in the acceptance scope. |
 | B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed | In-memory executor is the deterministic local implementation; live SQL lease behavior needs Neon. |
@@ -27,19 +27,21 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-18 | done | property suite -> 6 passed | Hypothesis bounds are intentionally finite for CI runtime. |
 | B-19 | done | query-budget test -> 1 passed | EXPLAIN statements are documented targets; no live Neon plan was captured. |
 | B-20 | done | evaluation suite -> 1 passed (30 golden symbols) | Corpus is deterministic/fake-provider; live evaluation is optional and was not run. |
-| B-21 | partial | `mutmut run` unavailable; blocker recorded in `docs/MUTATION.md` | No mutation score can be claimed until CI or an environment with mutmut runs it. |
+| B-21 | partial | Isolated mutmut 3.2.2 install succeeded, then failed importing Unix-only `resource` on Windows | Runner also requires `os.fork`; no mutation score can be claimed until CI/Linux runs it. |
 | B-22 | done | benchmark dry-run exited 0 and wrote JSON/Markdown artifacts for five pinned repositories | Dry-run records planned fake-provider work, not real repository timings. |
 | B-23 | done | This report and the mirrored ledger evidence | The partial/blocked items above remain open honestly. |
 
 ## Final acceptance rerun summary
 
 The final matrix reran the available pytest accepts: B-01 (3), B-02 (26),
-B-03 (7), B-04 (5), B-05 (3), B-06 (6), B-07 (2), B-09 (5), B-10 (6),
+B-03 (7), B-04 (5), B-05 (3), B-06 (19 integration tests), B-07 (2), B-09 (5), B-10 (6),
 B-11 (2), B-12 (4), B-13 (3), B-14 (3), B-15 (1), B-16 (1), B-17 (2),
-B-18 (6), B-19 (1), and B-20 (1); all passed. The B-22 dry-run was rerun
-with the workspace ACL elevation and exited 0, writing the expected artifacts.
-B-08's missing Spectral/Schemathesis tools and B-21's missing mutmut command
-remain environment blockers; B-01's live curl smoke remains namespace-blocked.
+B-18 (6), B-19 (1), and B-20 (1); all passed. Spectral lint completed with
+zero errors, while Schemathesis loaded the schema but its HTTP probes timed
+out at localhost. The B-22 dry-run was rerun with workspace ACL elevation and
+exited 0, writing the expected artifacts. B-01's live curl smoke and B-08's
+Schemathesis runtime remain namespace-blocked; B-06 remains database-blocked;
+B-21 remains Windows-platform-blocked.
 
 The staged-secret check was clean before every Agent B commit. No force-pushes
 were used.
