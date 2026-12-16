@@ -185,6 +185,25 @@ class PostgresStore:
     def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
         self.run(lambda connection: connection.execute("INSERT INTO audit_log (owner_user_id, action, job_id, metadata) VALUES (%s, %s, %s, %s)", (actor, action, target, json.dumps(detail))))
 
+    def record_llm_call(self, event: dict[str, Any]) -> None:
+        self.run(lambda connection: connection.execute(
+            "INSERT INTO llm_calls (ts, provider, model, latency_ms, tokens, cost_usd, outcome, cache_hit, job_id) VALUES (to_timestamp(%s), %s, %s, %s, %s, %s, %s, %s, %s)",
+            (event["ts"], event["provider"], event.get("model"), event["latency_ms"], event["tokens"], event["cost_usd"], event["outcome"], event["cache_hit"], event.get("job_id")),
+        ))
+
+    def metrics_snapshot(self) -> dict[str, Any]:
+        def read(connection: Any) -> dict[str, Any]:
+            calls = connection.execute("SELECT provider, tokens, cost_usd, latency_ms, outcome, cache_hit FROM llm_calls WHERE ts >= now() - interval '24 hours'").fetchall()
+            jobs = connection.execute("SELECT status, done, degraded_count FROM jobs WHERE created_at >= now() - interval '24 hours'").fetchall()
+            provider_mix: dict[str, int] = {}
+            for row in calls:
+                provider_mix[row[0]] = provider_mix.get(row[0], 0) + 1
+            total = len(jobs)
+            degraded = sum(1 for row in jobs if (row[2] or 0) > 0)
+            errors = sum(1 for row in jobs if row[0] in {"failed", "error"})
+            return {"window": "24h", "jobs": total, "cache_hit_ratio": sum(1 for row in calls if row[5]) / len(calls) if calls else 0.0, "provider_mix": provider_mix, "latency_ms": {"p50": 0, "p95": 0}, "degraded_share": degraded / total if total else 0.0, "error_rate": errors / total if total else 0.0, "cost_estimate_usd": float(sum(row[2] or 0 for row in calls))}
+        return self.run(read)
+
     def consume_rate_limit(self, client_key: str, *, capacity: float = 60.0, refill_per_second: float = 1.0, cost: float = 1.0) -> tuple[bool, int, int, int]:
         """Consume a token from the Neon-backed bucket in one transaction."""
         def consume(connection: Any) -> tuple[bool, int, int, int]:
@@ -220,13 +239,13 @@ class PostgresStore:
             return {"standard_jobs_remaining_today": max(0, limit - used), "limit": limit}
         return self.run(read)
 
-
 class InMemoryStore:
     """Deterministic local storage used when DATABASE_URL is not configured."""
 
     def __init__(self) -> None:
         self.jobs: dict[str, dict[str, Any]] = {}
         self.audit: list[dict[str, Any]] = []
+        self.llm_calls: list[dict[str, Any]] = []
 
     def health(self) -> str:
         return "ok"
@@ -263,6 +282,9 @@ class InMemoryStore:
 
     def daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> dict[str, int]:
         raise NotImplementedError
+
+    def record_llm_call(self, event: dict[str, Any]) -> None:
+        self.llm_calls.append(dict(event))
 
     def close(self) -> None:
         return None
