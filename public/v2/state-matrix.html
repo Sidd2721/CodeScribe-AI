@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>CodeScribe v2 — Component State Matrix</title>
+  <link rel="stylesheet" href="./styles/fonts.css">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <script defer src="./vendor/purify.min.js"></script>
+  <script defer src="./vendor/marked.umd.js"></script>
+  <script defer src="./vendor/mermaid.min.js"></script>
+  <script defer src="./vendor/highlight.min.js"></script>
+  <script type="module" src="./state-matrix.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#matrix-main">Skip to matrix</a>
+  <main id="matrix-main" class="cs-card-body">
+    <header class="cs-card-header">
+      <h1 class="cs-card-title">CodeScribe v2 — 22 Component State Matrix</h1>
+      <button type="button" id="matrix-theme-toggle" class="cs-btn cs-btn-secondary">Toggle Dark / Light</button>
+    </header>
+    <div id="matrix-root"></div>
+  </main>
+</body>
+</html>

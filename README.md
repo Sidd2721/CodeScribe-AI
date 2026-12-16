@@ -168,3 +168,12 @@ bash scripts/verify_all.sh
 ## Scaling at 10x and 100x
 - **10x**: Tune `ADVANCE_CONCURRENCY`, Neon pooled connection limits, and add read replicas for `/api/jobs/*/tree` and `/symbols`.
 - **100x**: Move `advance` workers off 60s serverless functions onto dedicated worker containers, add Redis/Upstash for rate limiting and hot cache reads, and partition `llm_calls` / `audit_log` by month.
+
+## UX Overhaul v2 (Dark Launch — `ux/redesign`)
+- **Activation**: Available via `?ui=v2` or `/v2/` (`public/ui-flags.json` defaults to `"legacy"` so existing routes and all 5 legacy Playwright E2E tests remain untouched).
+- **Architecture & Specs**: See [DESIGN.md](DESIGN.md), [docs/ux/ia.md](docs/ux/ia.md), [docs/ux/representations.md](docs/ux/representations.md), [docs/ux/motion-spec.md](docs/ux/motion-spec.md), and [docs/ux/release-report.md](docs/ux/release-report.md).
+- **Current-State Evidence**:
+  - `node scripts/check-imports.mjs`: **67 files, 134 import edges, 0 violations**.
+  - `node --test tests/v2/unit/*.test.mjs`: **13/13 unit tests passing** (adapters + pure map engine).
+  - `pytest tests/e2e -q`: **5/5 legacy Playwright E2E tests passing**.
+  - Zero backend changes (`git diff --stat -- app api migrations` empty; OpenAPI SHA-256 unchanged).
