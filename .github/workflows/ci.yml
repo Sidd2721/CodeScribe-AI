@@ -103,7 +103,7 @@ jobs:
             PID=$!
             trap "kill $PID 2>/dev/null || true" EXIT
             sleep 3
-            schemathesis run docs/openapi.yaml --base-url http://127.0.0.1:5000
+            schemathesis run docs/openapi.yaml --experimental=openapi-3.1 --base-url http://127.0.0.1:5000
           else
             echo "docs/openapi.yaml not present yet"
           fi
