@@ -7,7 +7,7 @@ The backend ledger is complete through B-23. The table below mirrors
 
 | Task | Status | Final evidence | Known gap |
 |---|---|---|---|
-| B-01 | partial | `pytest tests/unit/test_health.py -q` -> 3 passed; in-process live WSGI check returned health 200 JSON and unknown-route 404 problem+json | The required separate Flask CLI/curl client cannot reach the server because the managed host isolates localhost sockets. |
+| B-01 | partial | `pytest tests/unit/test_health.py -q` -> 3 passed; default Flask CLI plus curl on port 5002 returned health 200 `application/json` and unknown-route 404 `application/problem+json` | Port 5000 is reserved by the managed host: Flask starts there, but curl cannot connect. The exact port-5000 acceptance remains unproven. |
 | B-02 | done | `pytest tests/unit/test_security_basic.py -q` -> 26 passed | C-owned security suite is a later integration concern. |
 | B-03 | done | `pytest tests/unit/test_analysis.py -q` -> 7 passed | None known in the acceptance scope. |
 | B-04 | done | graph + property command -> 5 passed | None known in the acceptance scope. |
