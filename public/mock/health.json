@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "db": "ok",
+  "ai_enabled": true,
+  "auth_mode": "clerk",
+  "providers": {
+    "gemini": "up",
+    "groq": "up",
+    "cerebras": "no_key",
+    "openrouter": "no_key"
+  }
+}
