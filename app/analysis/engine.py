@@ -468,3 +468,22 @@ def analyze_file(path: str, source: str | bytes) -> AnalysisResult:
 
 def analyze_source(source: str | bytes, path: str = "source.py") -> AnalysisResult:
     return analyze_file(path, source)
+
+
+def analyze_repository(root: str | os.PathLike[str]) -> AnalysisResult:
+    """Read Python files beneath ``root`` and analyze them as one project."""
+
+    root_path = os.fspath(root)
+    files: dict[str, bytes] = {}
+    for directory, _, names in os.walk(root_path):
+        for name in names:
+            if not name.endswith(".py"):
+                continue
+            absolute = os.path.join(directory, name)
+            relative = os.path.relpath(absolute, root_path).replace(os.sep, "/")
+            try:
+                with open(absolute, "rb") as handle:
+                    files[relative] = handle.read()
+            except (OSError, ValueError):
+                files[relative] = b"\x00"
+    return analyze_files(files)
