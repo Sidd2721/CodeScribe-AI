@@ -9,11 +9,13 @@ from uuid import uuid4
 
 from flask import Blueprint, Response, current_app, g, jsonify, request
 
-from app.analysis import analyze_source
+from app.analysis import analyze_files, analyze_source
 from app.analysis.graph import analyze_graph
 from app.auth import current_user, require_auth
 from app.errors import ProblemError
 from app.idempotency import IdempotencyConflict, IdempotencyStore
+from app.ingest.github import ingest_github_url
+from app.ingest.zip_upload import ingest_zip_bytes
 from app.llm.router import build_router
 from app.pipeline.executor import PipelineExecutor
 from app.ratelimit import TokenBucketLimiter
@@ -126,7 +128,8 @@ def _audit(action: str, actor: str, target: str | None = None, detail: dict | No
 
 @api_bp.post("/analyze")
 def analyze():
-    body = request.get_json(silent=True) or {}
+    is_multipart = bool(request.files)
+    body = request.get_json(silent=True) or {} if not is_multipart else {}
     idem_key = request.headers.get("Idempotency-Key")
     idem_scope = None
     if idem_key:
@@ -144,23 +147,46 @@ def analyze():
             if completed:
                 return jsonify(completed["body"]), completed["status_code"]
     source = body.get("source") or {}
-    kind = source.get("kind", "paste")
+    kind = "zip" if is_multipart else source.get("kind", "paste")
     code = source.get("code", "")
-    mode = body.get("mode", "quick")
+    mode = request.form.get("mode", "quick") if is_multipart else body.get("mode", "quick")
     settings = current_app.config["CODESCRIBE"]
-    if kind != "paste":
-        raise ProblemError("UNSUPPORTED_SOURCE", "Quick mode currently accepts pasted Python source.")
-    if not isinstance(code, str) or not code.strip():
-        raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
     user = current_user()
+    source_files: dict[str, bytes | str] | None = None
+    commit_sha = None
+    if kind == "github":
+        if not user.signed_in:
+            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to import a repository.")
+        try:
+            ingested = ingest_github_url(source.get("url", ""), settings)
+        except ValueError as exc:
+            raise ProblemError(str(exc), "The repository could not be imported.") from exc
+        source_files = dict(ingested.files)
+        commit_sha = ingested.commit_sha
+    elif kind == "zip":
+        if not user.signed_in:
+            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to upload a zip archive.")
+        upload = request.files.get("file")
+        if upload is None:
+            raise ProblemError("EMPTY_INPUT", "Upload a zip archive.")
+        try:
+            source_files = dict(ingest_zip_bytes(upload.read(settings.max_upload_bytes + 1), settings))
+        except ValueError as exc:
+            code_value = str(exc)
+            raise ProblemError(code_value if code_value in {"INPUT_TOO_LARGE", "UNSUPPORTED_SOURCE"} else "UNSUPPORTED_SOURCE", "The zip archive could not be imported.") from exc
+    elif kind != "paste":
+        raise ProblemError("UNSUPPORTED_SOURCE", "The requested source kind is unsupported.")
+    if source_files is None and (not isinstance(code, str) or not code.strip()):
+        raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
     if mode != "quick" and not user.signed_in:
         raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to use standard analysis mode.")
+    source_bytes = len(code.encode("utf-8")) if source_files is None else sum(len(value) for value in source_files.values() if isinstance(value, bytes))
     max_bytes = settings.max_paste_bytes if user.signed_in else settings.anon_max_paste_bytes
-    if len(code.encode("utf-8")) > max_bytes:
+    if source_files is None and source_bytes > max_bytes:
         raise ProblemError("INPUT_TOO_LARGE", "The pasted source exceeds the configured limit.")
     if mode not in {"quick", "standard"}:
         raise ProblemError("UNSUPPORTED_SOURCE", "The requested mode is unsupported.")
-    analysis = analyze_source(code, "pasted.py")
+    analysis = analyze_source(code, "pasted.py") if source_files is None else analyze_files(source_files)
     if analysis.file_errors and not analysis.symbols:
         error = analysis.file_errors[0]
         raise ProblemError(error.get("code", "SYNTAX_ERROR"), "The pasted source could not be parsed.", file="pasted.py", line=error.get("line"))
@@ -180,7 +206,7 @@ def analyze():
         "stats": {
             "files": sum(1 for item in analysis.files if item.get("python")),
             "symbols": len(analysis.symbols),
-            "bytes": len(code.encode("utf-8")),
+            "bytes": source_bytes,
         },
         "warnings": warnings,
         "analysis": analysis.to_dict(),
@@ -188,6 +214,7 @@ def analyze():
         "docs": docs,
         "tree": render_tree(analysis.symbols),
         "overview": render_overview(analysis.symbols),
+        "source": {"kind": kind, "label": source.get("url", "pasted.py"), "commit_sha": commit_sha},
     }
     _store().save_job(job)
     response = jsonify(_payload(job))

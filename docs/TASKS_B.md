@@ -38,8 +38,9 @@ Tier tags: T0 ship-blocking, T1 quality, T2 evidence.
 [x] B-12 T1 API quality: Idempotency-Key (app/idempotency.py), ETag and If-None-Match on read endpoints, RateLimit-* headers, Retry-After, cursor pagination helper.
    ACCEPT: pytest tests/integration/test_api_quality.py -q (10 concurrent identical POSTs create one job; 409 on key reuse with a different body; 304 behaviour).
    EVIDENCE: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_api_quality.py -q` -> `4 passed in 3.71s`.
-[ ] B-13 T1 Ingest: GitHub zipball import and zip upload using the security modules, caps, commit SHA recorded, local fixture-server override for tests (env GITHUB_BASE_OVERRIDE, honoured only when ENV=local).
+[x] B-13 T1 Ingest: GitHub zipball import and zip upload using the security modules, caps, commit SHA recorded, local fixture-server override for tests (env GITHUB_BASE_OVERRIDE, honoured only when ENV=local).
    ACCEPT: pytest tests/integration/test_ingest_github_zip.py -q.
+   EVIDENCE: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_ingest_github_zip.py -q` -> `3 passed in 3.35s`; route/contract/auth regression -> `8 passed in 3.76s`.
 [ ] B-14 T1 Rate limiting (Postgres token bucket, atomic) and per-user daily AI quota, RATE_LIMITED and QUOTA_EXCEEDED responses.
    ACCEPT: pytest tests/integration/test_ratelimit.py -q (concurrency, retry_after correct, spoofed X-Forwarded-For does not bypass).
 [ ] B-15 T1 Exports: Markdown bundle (README, module pages, API reference, .mmd diagrams), JSON, escaped HTML (T3 if time).
