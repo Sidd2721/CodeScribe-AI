@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-16T14:29:18.208576+00:00",
+  "dry_run": true,
+  "results": [
+    {
+      "name": "flask",
+      "commit_sha": "49943b5",
+      "status": "planned",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    },
+    {
+      "name": "requests",
+      "commit_sha": "6e83187",
+      "status": "planned",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    },
+    {
+      "name": "pytest",
+      "commit_sha": "a403109",
+      "status": "planned",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    },
+    {
+      "name": "click",
+      "commit_sha": "cf19179",
+      "status": "planned",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    },
+    {
+      "name": "cython",
+      "commit_sha": "c4f06c5",
+      "status": "planned",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    }
+  ]
+}
