@@ -1,33 +1,53 @@
-# Agent C Checkpoint
+# Agent C checkpoint — verified current state
 
-## Current Status
-- Active branch: `agent/c-main`
-- Worktree: `C:\Users\avadu\OneDrive\Desktop\codescribe-ai-c`
-- Completed: C-01, C-03, C-04, C-05, C-08, C-10, C-14.
-- Partial: C-02 (awaiting Vercel + Neon env), C-06 (quick-mode verified; B-11..B-16 pending), C-09 (CI pushed, awaiting runner), C-11 (`tests/e2e/test_browser_smoke.py` written, needs `playwright`), C-12 (`loadtest/k6_load.js` written, needs `k6`), C-16 (`docs/ACCEPTANCE_REPORT.md` written; `v1.0` tag deferred until B-11..B-23 & live deploy).
+This checkpoint is maintained against the shared `agent/b-backend` checkout.
 
-## Agent B Completeness Audit (C-10)
-- Done (`[x]`): B-02, B-03, B-04, B-07, B-09, B-10.
-- Partial (`[~]`): B-01 (local curl isolated), B-05 (done in-memory), B-06 (`TEST_DATABASE_URL` unset), B-08 (`docs/openapi.yaml` structural check passed; spectral/schemathesis in CI).
-- Not Started (`[ ]`): B-11 (T1 pipeline), B-12 (T1 API quality), B-13 (T1 GitHub/zip ingest), B-14 (T1 rate limit), B-15 (T1 zip export), B-16 (T1 `/api/status`), B-17 (T1 fault injection), B-18 (T1 property), B-19 (T2 query budget), B-20 (T2 eval), B-21 (T2 mutmut), B-22 (T2 bench), B-23 (T1 `docs/B_REPORT.md`).
+## Status
 
-## Mock Mode Checklist (C-04)
-- [x] Analyze screen: Paste / GitHub URL / Zip tabs, Quick/Standard mode selector, privacy notice, sample code loader
-- [x] Progress card: stage, progress bar, cache hits, degraded count, provider breakdown
-- [x] Workspace: searchable tree, keyboard Up/Down nav, doc panel (DOMPurify-sanitized Markdown), grounding badge, verifier issues, evidence strip, export buttons (MD/JSON/HTML)
-- [x] Diagrams: architecture / callflow / class selector, Mermaid `securityLevel: strict`, raw source toggle
-- [x] Insights: coverage before/after, central symbols, entry points, cycles, dead-code candidates, complexity hotspots
-- [x] History & Privacy: job list, open/delete, Export My Data, Erase My Data
-- [x] Status: `/api/health` and `/api/status` 24h metrics
-- [x] Header: auth badge, sign-in/sign-out, light/dark theme toggle
-- [x] Error states: all 16 RFC 9457 error codes wired via `ApiProblemError` + mock simulator
-- [x] Schema validation of `public/mock/*.json` against `docs/schemas/` (`scripts/validate_mocks.py` 8/8 OK)
+- Done: C-01, C-03, C-04, C-05, C-08, C-14.
+- Partial: C-02, C-06, C-09, C-10, C-11, C-12, C-13, C-16.
+- Not done/deferred: C-07 live deployment, C-15 optional integrations.
 
-## Next 3 Steps
-1. C-08: Build `tests/security/` (40+ SSRF URLs, archive attacks, secret redaction, prompt injection, XSS corpus, headers, ownership) + `docs/SECURITY.md`.
-2. C-09: Add `.github/workflows/ci.yml` (SHA-pinned actions, least-privilege, all jobs) + `.github/dependabot.yml`.
-3. C-11 / C-14 / C-16: Add e2e tests, architecture/ADR/SLO/runbook docs, and `docs/ACCEPTANCE_REPORT.md`.
+The backend audit is available at [B_REPORT.md](B_REPORT.md). Its final local
+evidence is 56 unit, 19 integration, 3 contract, 6 property, 63 security, and
+1 eval test passing; Ruff, mock validation, local smoke, and the benchmark
+dry-run also pass.
 
-## Open Risks
-- Neon `DATABASE_URL` and Clerk / Vercel credentials are not yet configured in `.env`; live deployment (C-02/C-07) will need human-supplied env vars or Vercel dashboard linking if not already linked.
-- `agent/b-backend` is currently working on B-03 in `codescribe-ai-target`; we will merge B's branch at C-05 (and whenever B's ledger shows new ticks).
+## C task evidence
+
+| Task | Current evidence | Remaining condition |
+|---|---|---|
+| C-01 | Repo structure, env example, Makefile, architecture rules and docs exist | None known |
+| C-02 | `api/index.py`, `vercel.json`, and local Flask smoke exist | Vercel preview and live `/api/health` with Neon must be run |
+| C-03 | Clerk JWT/security tests pass; current ClerkJS loader is integrated | Browser sign-in needs a live configured origin |
+| C-04 | Mock UI and 8/8 fixture validation pass | Manual visual/browser walk remains external-tool work |
+| C-05 | `scripts/smoke_local.py` passes; CI workflow is present | Run the complete CI matrix on GitHub |
+| C-06 | Real API modules attach fresh tokens, poll advance, render problem JSON; local smoke passes | Browser verification against a running server remains |
+| C-07 | Not claimed | Requires Vercel authorization/env configuration and a live URL |
+| C-08 | `pytest tests/security -q` -> 63 passed; threat model exists | None known for covered corpus |
+| C-09 | SHA-pinned workflow, Dependabot, Spectral/Schemathesis steps committed | Green hosted workflow run is still required |
+| C-10 | B self-audit exists and all backend T1 work is either evidenced or explicitly partial | B-01/B-05/B-06/B-08/B-11 remain partial in B_REPORT |
+| C-11 | Playwright test file exists | Playwright/browser package unavailable locally |
+| C-12 | k6 open-model script exists | k6 binary and measured capacity run unavailable locally |
+| C-13 | Eval gate, benchmark dry-run and `docs/COST.md` exist | Real network benchmark/live cost measurements are not claimed |
+| C-14 | README, C4 architecture, 9 ADRs, SLO, runbook, structure and acceptance docs exist | Keep docs synchronized with deployment evidence |
+| C-15 | Optional | Clerk webhook, OpenTelemetry and Scorecard remain intentionally deferred |
+| C-16 | Acceptance docs are updated honestly | Live deploy, CI, and final release tag remain |
+
+## Mock-mode checklist
+
+- [x] Paste/GitHub/zip source tabs and quick/standard controls.
+- [x] Progress, tree, symbol docs, grounding badge, evidence and diagrams.
+- [x] Insights, history, export, status, theme toggle and keyboard navigation.
+- [x] Error simulator and RFC 9457 problem rendering.
+- [x] `scripts/validate_mocks.py` validates 8/8 fixtures.
+
+## Open risks
+
+- Live Vercel deployment is not claimed because no Vercel authorization or
+  production deployment action was supplied in the repository workflow.
+- Local optional tool installation is constrained by package-index/network
+  access; CI must run mypy, import-linter, pip-audit, Spectral, Schemathesis,
+  mutmut, Playwright and k6.
+- The current production database boundary is wired and migrated, but the
+  normalized Postgres pipeline queue still needs its full integration test.

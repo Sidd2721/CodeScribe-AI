@@ -60,3 +60,26 @@ Generated honestly from observed tool outputs on branch `agent/c-main` (merged `
 | AC-90 | T0 | PARTIAL | `api/index.py` & `vercel.json` ready; live Vercel + Neon env vars needed |
 | AC-91 | T0 | PASS | `secret-scan` clean, `.env.example` complete |
 | AC-92 | T2 | PASS | `README.md`, `docs/ARCHITECTURE.md`, 9 ADRs, `SECURITY.md`, `SLO.md`, `RUNBOOK.md`, `CURRENT_STATE.md`, `STRUCTURE.md`, `THIRD_PARTY.md`, `ACCEPTANCE_REPORT.md` |
+
+## 2026-12-16 shared-checkout update
+
+The earlier matrix above was written before the backend branch was integrated.
+The authoritative current evidence is now:
+
+- `pytest tests/unit -q`: 56 passed.
+- `pytest tests/integration -q`: 19 passed.
+- `pytest tests/contract -q`: 3 passed.
+- `pytest tests/property -q`: 6 passed.
+- `pytest tests/security -q`: 63 passed.
+- `pytest tests/eval -q`: 1 passed with 30 golden symbols.
+- `ruff check --no-cache app tests scripts bench`: all checks passed.
+- `scripts/validate_mocks.py`: 8/8 passed.
+- `scripts/smoke_local.py`: `SMOKE_LOCAL PASSED`.
+- `bench/run.py --dry-run`: exit 0 and wrote benchmark artifacts.
+- Neon migration/read smoke: `neon-migration-ok`.
+
+Live Vercel deployment, a hosted CI green run, live browser/k6 measurements,
+and local mutmut/mypy/import-linter/Spectral/Schemathesis execution remain
+unclaimed because the required external authorization or tools were not
+available in this environment. See [B_REPORT.md](B_REPORT.md) and
+[C_CHECKPOINT.md](C_CHECKPOINT.md).
