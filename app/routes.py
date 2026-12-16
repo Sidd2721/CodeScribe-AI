@@ -256,7 +256,13 @@ def advance(job_id: str):
     settings = current_app.config["CODESCRIBE"]
     executor = current_app.extensions.get("pipeline_executor")
     if executor is None:
-        executor = PipelineExecutor(router=build_router(settings), metrics=current_app.extensions.get("codescribe_metrics"), fault_inject=settings.fault_inject)
+        executor = PipelineExecutor(
+            router=build_router(settings),
+            metrics=current_app.extensions.get("codescribe_metrics"),
+            fault_inject=settings.fault_inject,
+            store=_store(),
+            lease_seconds=settings.lease_seconds,
+        )
         current_app.extensions["pipeline_executor"] = executor
     try:
         value = executor.advance(job, budget_seconds=settings.advance_budget_seconds, max_attempts=settings.max_attempts, overload_max_leased=settings.overload_max_leased)
@@ -264,6 +270,10 @@ def advance(job_id: str):
         if str(exc) == "OVERLOADED":
             raise ProblemError("OVERLOADED", "The executor is temporarily full.", retry_after_seconds=1) from exc
         raise
+    finally:
+        # Persist the result even when a fault injection simulates a worker
+        # crash; the leased symbol is then eligible for a later retry.
+        _store().save_job(job)
     metrics = current_app.extensions.get("codescribe_metrics")
     if metrics is not None and value.get("done"):
         metrics.record_job(status=value.get("status", "done"), latency_ms=0, degraded=bool(value.get("degraded_count")))

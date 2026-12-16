@@ -118,8 +118,16 @@ class PostgresStore:
         source = job.get("source", {}) or {}
         source_kind = source.get("kind", "paste") if source.get("kind", "paste") in {"paste", "zip", "github"} else "paste"
         source_label = source.get("label", "pasted.py")
-        total = len(job.get("pipeline", {})) or job.get("stats", {}).get("symbols", 0)
+        pipeline = job.get("pipeline", {})
+        total = len(pipeline) or sum(
+            1
+            for item in job.get("analysis", {}).get("symbols", [])
+            if item.get("kind") not in {"module", "constant"}
+        )
         done = job.get("progress_done", total if status in {"done", "done_degraded", "complete"} else 0)
+        stage = job.get("stage")
+        if stage not in {"created", "ingest", "analyze", "graph", "generate", "verify", "assemble"}:
+            stage = "assemble" if status in {"done", "done_degraded", "complete"} else "created"
 
         def insert(connection: Any) -> None:
             connection.execute(
@@ -129,6 +137,9 @@ class PostgresStore:
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status,
                     stage = EXCLUDED.stage, done = EXCLUDED.done,
+                    total = EXCLUDED.total,
+                    cache_hits = EXCLUDED.cache_hits,
+                    degraded_count = EXCLUDED.degraded_count,
                     result = EXCLUDED.result
                 """,
                 (
@@ -140,13 +151,97 @@ class PostgresStore:
                     source_label,
                     mode,
                     status,
-                    job.get("stage", status),
+                    stage,
                     total,
                     done,
                     expires,
                     json.dumps(job),
                 ),
             )
+            symbols = job.get("analysis", {}).get("symbols", [])
+            states = pipeline
+            for symbol in symbols:
+                symbol_id = symbol.get("id")
+                if not symbol_id:
+                    continue
+                state = states.get(symbol_id, {})
+                connection.execute(
+                    """
+                    INSERT INTO symbols (
+                        id, job_id, kind, qualified_name, file, start_line,
+                        end_line, facts, doc, level, rank, src_hash, status,
+                        locked_until, attempts, last_error, cache_key,
+                        grounding_score
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                            %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (job_id, id) DO UPDATE SET
+                        kind = EXCLUDED.kind,
+                        qualified_name = EXCLUDED.qualified_name,
+                        file = EXCLUDED.file,
+                        start_line = EXCLUDED.start_line,
+                        end_line = EXCLUDED.end_line,
+                        facts = EXCLUDED.facts,
+                        doc = EXCLUDED.doc,
+                        level = EXCLUDED.level,
+                        rank = EXCLUDED.rank,
+                        src_hash = EXCLUDED.src_hash,
+                        status = EXCLUDED.status,
+                        locked_until = CASE
+                            WHEN EXCLUDED.status = 'leased' THEN symbols.locked_until
+                            ELSE EXCLUDED.locked_until
+                        END,
+                        attempts = EXCLUDED.attempts,
+                        last_error = EXCLUDED.last_error,
+                        cache_key = EXCLUDED.cache_key,
+                        grounding_score = EXCLUDED.grounding_score
+                    """,
+                    (
+                        symbol_id,
+                        job_id,
+                        symbol.get("kind", "function"),
+                        symbol.get("qualified_name", symbol_id),
+                        symbol.get("file", ""),
+                        symbol.get("start_line", 1),
+                        symbol.get("end_line", symbol.get("start_line", 1)),
+                        json.dumps(symbol.get("facts", {})),
+                        json.dumps(job.get("docs", {}).get(symbol_id))
+                        if job.get("docs", {}).get(symbol_id) is not None
+                        else None,
+                        symbol.get("level", job.get("graph", {}).get("levels", {}).get(symbol_id, 0)),
+                        symbol.get("rank", job.get("graph", {}).get("pagerank", {}).get(symbol_id, 0.0)),
+                        symbol.get("source_hash"),
+                        state.get(
+                            "status",
+                            "done"
+                            if status in {"done", "done_degraded"}
+                            or symbol.get("kind") in {"module", "constant"}
+                            else "pending",
+                        ),
+                        None,
+                        state.get("attempts", 0),
+                        state.get("last_error"),
+                        state.get("cache_key"),
+                        state.get("grounding_score"),
+                    ),
+                )
+            connection.execute("DELETE FROM edges WHERE job_id = %s", (job_id,))
+            for edge in job.get("analysis", {}).get("edges", []):
+                connection.execute(
+                    """
+                    INSERT INTO edges (job_id, source, target, type, confidence)
+                    VALUES (%s, %s, %s, %s, %s)
+                    ON CONFLICT (job_id, source, target, type) DO UPDATE
+                    SET confidence = EXCLUDED.confidence
+                    """,
+                    (
+                        job_id,
+                        edge.get("source", ""),
+                        edge.get("target", ""),
+                        edge.get("type", "calls"),
+                        edge.get("confidence", "unresolved"),
+                    ),
+                )
 
         self.run(insert)
 
@@ -165,6 +260,96 @@ class PostgresStore:
 
     def delete_job(self, job_id: str) -> None:
         self.run(lambda connection: connection.execute("DELETE FROM jobs WHERE id = %s", (job_id,)))
+
+    def cleanup_expired(self) -> int:
+        """Delete expired jobs and their dependent normalized records."""
+        def cleanup(connection: Any) -> int:
+            cursor = connection.execute("DELETE FROM jobs WHERE expires_at <= now()")
+            return int(cursor.rowcount or 0)
+
+        return self.run(cleanup)
+
+    def active_leases(self) -> int:
+        def count(connection: Any) -> int:
+            row = connection.execute(
+                "SELECT count(*) FROM symbols WHERE status = 'leased' AND locked_until > now()"
+            ).fetchone()
+            return int(row[0] if row else 0)
+
+        return self.run(count)
+
+    def claim_next_symbol(self, job_id: str, lease_seconds: int) -> dict[str, Any] | None:
+        """Claim the next dependency level using a transactional SKIP LOCKED lease."""
+        def claim(connection: Any) -> dict[str, Any] | None:
+            row = connection.execute(
+                """
+                WITH next_level AS (
+                    SELECT min(level) AS level
+                    FROM symbols
+                    WHERE job_id = %s
+                      AND status IN ('pending', 'leased')
+                ), candidate AS (
+                    SELECT id
+                    FROM symbols, next_level
+                    WHERE job_id = %s
+                      AND symbols.level = next_level.level
+                      AND (status = 'pending'
+                           OR (status = 'leased' AND locked_until <= now()))
+                    ORDER BY id
+                    FOR UPDATE SKIP LOCKED
+                    LIMIT 1
+                )
+                UPDATE symbols AS symbol
+                SET status = 'leased',
+                    locked_until = now() + (%s * interval '1 second'),
+                    attempts = symbol.attempts + 1
+                FROM candidate
+                WHERE symbol.job_id = %s AND symbol.id = candidate.id
+                RETURNING symbol.id, symbol.attempts
+                """,
+                (job_id, job_id, lease_seconds, job_id),
+            ).fetchone()
+            if row is None:
+                return None
+            return {"id": row[0], "attempts": int(row[1])}
+
+        return self.run(claim)
+
+    def update_symbol(
+        self,
+        job_id: str,
+        symbol_id: str,
+        *,
+        status: str,
+        doc: dict[str, Any] | None = None,
+        attempts: int | None = None,
+        last_error: str | None = None,
+        cache_key: str | None = None,
+        grounding_score: float | None = None,
+    ) -> None:
+        """Persist one worker result and release its lease atomically."""
+        self.run(
+            lambda connection: connection.execute(
+                """
+                UPDATE symbols
+                SET status = %s, doc = COALESCE(%s, doc), locked_until = NULL,
+                    attempts = COALESCE(%s, attempts), last_error = %s,
+                    cache_key = COALESCE(%s, cache_key),
+                    grounding_score = COALESCE(%s, grounding_score)
+                WHERE job_id = %s AND id = %s
+                """,
+                (
+                    status,
+                    json.dumps(doc) if doc is not None else None,
+                    attempts,
+                    last_error,
+                    cache_key,
+                    grounding_score,
+                    job_id,
+                    symbol_id,
+                ),
+            )
+        )
 
     def list_jobs(self, owner_user_id: str, limit: int, offset: int) -> list[dict[str, Any]]:
         def fetch(connection: Any) -> list[dict[str, Any]]:
