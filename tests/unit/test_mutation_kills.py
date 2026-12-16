@@ -285,3 +285,19 @@ class Combo(A, B):
     assert any(e["source"] == "pkg/sub/worker.py::module" and e["target"] == "pkg/base.py::module" for e in res.edges)
     assert any(e["source"] == "pkg/sub/worker.py::Combo.method" and e["type"] == "instantiates" for e in res.edges)
 
+
+def test_symbol_detail_accepts_vercel_percent_encoded_symbol_id() -> None:
+    from app import create_app
+    from app.config import Settings
+
+    app = create_app(Settings())
+    app.config.update(TESTING=True)
+    client = app.test_client()
+    res = client.post("/api/analyze", json={"source": {"kind": "paste", "code": "def add(x: int) -> int:\n    return x\n"}, "mode": "quick"})
+    assert res.status_code == 200
+    job_id = res.get_json()["job_id"]
+    # Simulate Vercel rewrite passing %3A%3A literally inside symbol_id
+    resp = client.get(f"/api/jobs/{job_id}/symbols/pasted.py%253A%253Aadd")
+    assert resp.status_code == 200
+    assert resp.get_json()["id"] == "pasted.py::add"
+

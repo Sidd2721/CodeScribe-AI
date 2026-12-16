@@ -331,17 +331,21 @@ def get_tree(job_id: str):
 
 @api_bp.get("/jobs/<job_id>/symbols/<path:symbol_id>")
 def get_symbol(job_id: str, symbol_id: str):
+    from urllib.parse import unquote
+
     job = _job(job_id)
-    symbol = next((item for item in job["analysis"]["symbols"] if item["id"] == symbol_id), None)
+    candidates = (symbol_id, unquote(symbol_id))
+    symbol = next((item for item in job["analysis"]["symbols"] if item["id"] in candidates), None)
     if symbol is None:
         raise ProblemError("NOT_FOUND", "The requested symbol was not found.")
+    resolved_id = symbol["id"]
     value = dict(symbol)
-    value["doc"] = job["docs"].get(symbol_id)
+    value["doc"] = job["docs"].get(resolved_id)
     value["doc_tier"] = "offline"
     value["grounding"] = {"score": 1.0, "badge": "green", "issues": []}
     value["provenance"] = {"provider": "offline", "model": None, "cache_hit": False, "prompt_version": None, "commit": None}
-    value["calls"] = [{"target": edge["target"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["source"] == symbol_id and edge["type"] == "calls"]
-    value["called_by"] = [{"source": edge["source"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["target"] == symbol_id and edge["type"] == "calls"]
+    value["calls"] = [{"target": edge["target"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["source"] == resolved_id and edge["type"] == "calls"]
+    value["called_by"] = [{"source": edge["source"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["target"] == resolved_id and edge["type"] == "calls"]
     return jsonify(value)
 
 
