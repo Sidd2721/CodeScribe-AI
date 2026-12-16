@@ -19,6 +19,16 @@ T = TypeVar("T")
 MIGRATIONS = Path(__file__).resolve().parent.parent / "migrations"
 
 
+def _job_summary(job: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "job_id": job["job_id"],
+        "status": job["status"],
+        "mode": job["mode"],
+        "stats": job.get("stats", {}),
+        "warnings": job.get("warnings", []),
+    }
+
+
 class DatabaseUnavailable(RuntimeError):
     """Raised when the configured database cannot be reached."""
 
@@ -151,6 +161,30 @@ class PostgresStore:
     def delete_job(self, job_id: str) -> None:
         self.run(lambda connection: connection.execute("DELETE FROM jobs WHERE id = %s", (job_id,)))
 
+    def list_jobs(self, owner_user_id: str, limit: int, offset: int) -> list[dict[str, Any]]:
+        def fetch(connection: Any) -> list[dict[str, Any]]:
+            rows = connection.execute(
+                "SELECT result FROM jobs WHERE owner_user_id = %s ORDER BY created_at DESC LIMIT %s OFFSET %s",
+                (owner_user_id, limit, offset),
+            ).fetchall()
+            return [json.loads(row[0]) for row in rows]
+
+        return self.run(fetch)
+
+    def export_user_data(self, owner_user_id: str) -> dict[str, Any]:
+        return {"jobs": self.list_jobs(owner_user_id, 1000, 0), "audit": []}
+
+    def erase_user_data(self, owner_user_id: str) -> None:
+        def erase(connection: Any) -> None:
+            connection.execute("DELETE FROM jobs WHERE owner_user_id = %s", (owner_user_id,))
+            connection.execute("DELETE FROM user_usage WHERE user_id = %s", (owner_user_id,))
+            connection.execute("INSERT INTO audit_log (owner_user_id, action, metadata) VALUES (%s, %s, %s)", (owner_user_id, "erase_data", json.dumps({"retained": "minimal audit record"})))
+
+        self.run(erase)
+
+    def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
+        self.run(lambda connection: connection.execute("INSERT INTO audit_log (owner_user_id, action, job_id, metadata) VALUES (%s, %s, %s, %s)", (actor, action, target, json.dumps(detail))))
+
 
 class InMemoryStore:
     """Deterministic local storage used when DATABASE_URL is not configured."""
@@ -170,6 +204,21 @@ class InMemoryStore:
 
     def delete_job(self, job_id: str) -> None:
         self.jobs.pop(job_id, None)
+
+    def list_jobs(self, owner_user_id: str, limit: int, offset: int) -> list[dict[str, Any]]:
+        jobs = [job for job in self.jobs.values() if job.get("owner_user_id") == owner_user_id]
+        return [_job_summary(job) for job in sorted(jobs, key=lambda item: item["job_id"], reverse=True)[offset : offset + limit]]
+
+    def export_user_data(self, owner_user_id: str) -> dict[str, Any]:
+        return {"jobs": self.list_jobs(owner_user_id, 1000, 0), "audit": [item for item in self.audit if item.get("actor") == owner_user_id]}
+
+    def erase_user_data(self, owner_user_id: str) -> None:
+        for job_id in [job_id for job_id, job in self.jobs.items() if job.get("owner_user_id") == owner_user_id]:
+            del self.jobs[job_id]
+        self.audit.append({"actor": owner_user_id, "action": "erase_data", "target": None, "detail": {"retained": "minimal audit record"}})
+
+    def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
+        self.audit.append({"actor": actor, "action": action, "target": target, "detail": detail})
 
     def close(self) -> None:
         return None
