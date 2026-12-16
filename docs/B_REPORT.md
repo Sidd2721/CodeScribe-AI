@@ -27,7 +27,7 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-18 | done | property suite -> 6 passed | Hypothesis bounds are intentionally finite for CI runtime. |
 | B-19 | done | query-budget test -> 1 passed | EXPLAIN statements are documented targets; no live Neon plan was captured. |
 | B-20 | done | evaluation suite -> 1 passed (30 golden symbols) | Corpus is deterministic/fake-provider; live evaluation is optional and was not run. |
-| B-21 | partial | `mutmut==3.8.0` installed; `mutmut run` reports that WSL is required on Windows | No mutation score can be claimed until CI/Linux runs it. |
+| B-21 | partial | Isolated Linux Docker run with `mutmut==3.8.0` generated 1,672 mutants: 665 killed / 1,263 tested = 52.65%; 598 survived, 409 had no tests, and no timeouts were reported | The 70% target was not reached; native Windows execution requires WSL, and an expanded selection hit a mutmut/pytest teardown incompatibility before statistics completed. |
 | B-22 | done | benchmark dry-run exited 0 and wrote JSON/Markdown artifacts for five pinned repositories | Dry-run records planned fake-provider work, not real repository timings. |
 | B-23 | done | This report and the mirrored ledger evidence | The partial/blocked items above remain open honestly. |
 
@@ -43,8 +43,8 @@ error-severity results under the root `.spectral.yaml`, and live Schemathesis
 reported 17/17 zero-5xx checks over the equivalent port-5002 HTTP harness.
 The B-22 dry-run was rerun with workspace ACL
 elevation and exited 0, writing the expected artifacts. B-01's live curl smoke
-and B-21 remains Windows-platform-blocked. Port 5000 itself is reserved by
-the managed host, so the B-08 live run used port 5002.
+and B-21 remains partial at a measured 52.65% mutation score. Port 5000
+itself is reserved by the managed host, so the B-08 live run used port 5002.
 
 The staged-secret check was clean before every Agent B commit. No force-pushes
 were used.
