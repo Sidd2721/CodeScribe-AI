@@ -7,3 +7,8 @@
   1. `GET /api/jobs/{id}/export?format=md` currently returns `text/markdown` (`filename={job_id}.md`) rather than a `.zip` bundle (expected in B-15).
   2. `GET /api/jobs/{id}` currently returns `{job_id, status, mode, stats, warnings}` without `stage`, `progress`, `done`, `next_poll_ms`, `created_at`, `expires_at`, `source`, `owner` (expected in B-11).
   3. `POST /api/jobs/{id}/advance`, `GET /api/jobs`, `GET /api/status`, `GET /api/me/export`, `DELETE /api/me/data` are not yet implemented (expected in B-07, B-11, B-16).
+
+## 2026-12-16 (C-08 security review of `app/security/`)
+- Minor findings in `app/security/` (non-critical, since `safe_extract_zip` never writes to disk and HTTP fragments are not sent over the wire):
+  1. `app/security/github.py`: `parse_github_url("https://github.com/owner/repo#fragment")` is currently accepted; consider rejecting `parsed.fragment` alongside `parsed.query`.
+  2. `app/security/zipfiles.py`: `_safe_name("C:\\evil.py")` is accepted because `PurePosixPath("C:/evil.py").is_absolute()` is `False`; consider rejecting Windows drive-letter prefixes (`^[A-Za-z]:`).
