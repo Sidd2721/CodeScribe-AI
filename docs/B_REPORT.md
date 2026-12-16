@@ -12,7 +12,7 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-03 | done | `pytest tests/unit/test_analysis.py -q` -> 7 passed | None known in the acceptance scope. |
 | B-04 | done | graph + property command -> 5 passed | None known in the acceptance scope. |
 | B-05 | done | `pytest tests/contract -q` -> 3 passed in 2.41s | Auth/database/quota dependencies are tracked; contract coverage is green. |
-| B-06 | partial | `pytest tests/integration -q` -> 19 passed; supplemental Neon smoke -> `neon-standard-smoke ok 3 1 3` | The exact `TEST_DATABASE_URL` integration harness is not configured; the smoke used `DATABASE_URL` and does not replace that acceptance. |
+| B-06 | done | `pytest tests/integration -q` with disposable Neon `codescribe_test` via `TEST_DATABASE_URL` -> 20 passed; supplemental Neon smoke -> `neon-standard-smoke ok 3 1 3` | The test database is disposable project infrastructure and must be retained or recreated for future live reruns. |
 | B-07 | done | `pytest tests/integration/test_auth_policy.py -q` -> 2 passed | None known in the acceptance scope. |
 | B-08 | partial | Spectral 6.17.1 with root `.spectral.yaml` -> no error-severity results; contract suite -> 3 passed; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; zero-5xx runtime coverage remains unproven. |
 | B-09 | done | `pytest tests/unit/test_router.py -q` -> 5 passed | Live provider calls are intentionally disabled. |
@@ -27,23 +27,23 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-18 | done | property suite -> 6 passed | Hypothesis bounds are intentionally finite for CI runtime. |
 | B-19 | done | query-budget test -> 1 passed | EXPLAIN statements are documented targets; no live Neon plan was captured. |
 | B-20 | done | evaluation suite -> 1 passed (30 golden symbols) | Corpus is deterministic/fake-provider; live evaluation is optional and was not run. |
-| B-21 | partial | Isolated mutmut 3.2.2 install succeeded, then failed importing Unix-only `resource` on Windows | Runner also requires `os.fork`; no mutation score can be claimed until CI/Linux runs it. |
+| B-21 | partial | `mutmut==3.8.0` installed; `mutmut run` reports that WSL is required on Windows | No mutation score can be claimed until CI/Linux runs it. |
 | B-22 | done | benchmark dry-run exited 0 and wrote JSON/Markdown artifacts for five pinned repositories | Dry-run records planned fake-provider work, not real repository timings. |
 | B-23 | done | This report and the mirrored ledger evidence | The partial/blocked items above remain open honestly. |
 
 ## Final acceptance rerun summary
 
 The final matrix reran the available pytest accepts: B-01 (3), B-02 (26),
-B-03 (7), B-04 (5), B-05 (3), B-06 (19 integration tests), B-07 (2), B-09 (5), B-10 (6),
+B-03 (7), B-04 (5), B-05 (3), B-06 (20 integration tests against `TEST_DATABASE_URL`), B-07 (2), B-09 (5), B-10 (6),
 B-11 (2), B-12 (4), B-13 (3), B-14 (3), B-15 (1), B-16 (1), B-17 (2),
 B-18 (6), B-19 (1), and B-20 (1); all passed. The supplemental Neon smoke
-returned `neon-standard-smoke ok 3 1 3`, but it did not use the missing
-`TEST_DATABASE_URL` harness. Spectral lint completed with no
+returned `neon-standard-smoke ok 3 1 3`, and the Postgres integration
+acceptance used the disposable `TEST_DATABASE_URL` database. Spectral lint completed with no
 error-severity results under the root `.spectral.yaml`, while Schemathesis loaded the schema but its HTTP
 probes timed out at localhost. The B-22 dry-run was rerun with workspace ACL
 elevation and exited 0, writing the expected artifacts. B-01's live curl smoke
 and B-08's Schemathesis runtime remain namespace-blocked; B-06's exact test
-database harness remains unavailable; B-21 remains Windows-platform-blocked.
+B-21 remains Windows-platform-blocked.
 
 The staged-secret check was clean before every Agent B commit. No force-pushes
 were used.
