@@ -2,22 +2,57 @@
 
 from __future__ import annotations
 
-import io
-import json
+import hashlib
 from uuid import uuid4
 
-from flask import Blueprint, Response, current_app, jsonify, request, send_file
+from flask import Blueprint, Response, current_app, g, jsonify, request
 
-from app.analysis import analyze_source
+from app.analysis import analyze_files, analyze_source
 from app.analysis.graph import analyze_graph
 from app.auth import current_user, require_auth
 from app.errors import ProblemError
+from app.idempotency import IdempotencyConflict, IdempotencyStore
+from app.ingest.github import ingest_github_url
+from app.ingest.zip_upload import ingest_zip_bytes
+from app.llm.router import build_router
+from app.pipeline.executor import PipelineExecutor
+from app.ratelimit import TokenBucketLimiter
+from app.security import client_fingerprint
 from app.render.export import export_html, export_json, export_markdown
 from app.render.mermaid import render_mermaid
 from app.render.offline import document_symbols, render_overview, render_tree
 
 
 api_bp = Blueprint("api", __name__)
+
+
+@api_bp.before_request
+def _quality_before_request():
+    if request.path.endswith("/health"):
+        return None
+    limiter = current_app.extensions.setdefault("rate_limiter", TokenBucketLimiter())
+    allowed, limit, remaining, reset = limiter.consume(client_fingerprint(request))
+    g.rate_limit = (limit, remaining, reset)
+    if not allowed:
+        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(__import__("time").monotonic())))
+    return None
+
+
+@api_bp.after_request
+def _quality_after_request(response):
+    if hasattr(g, "rate_limit"):
+        limit, remaining, reset = g.rate_limit
+        response.headers["RateLimit-Limit"] = str(limit)
+        response.headers["RateLimit-Remaining"] = str(remaining)
+        response.headers["RateLimit-Reset"] = str(reset)
+    if request.method == "GET" and request.path.startswith("/api/jobs/") and response.status_code == 200:
+        etag = '"' + hashlib.sha256(response.get_data()).hexdigest() + '"'
+        response.headers["ETag"] = etag
+        response.headers["Cache-Control"] = "private, no-cache"
+        if request.headers.get("If-None-Match") == etag:
+            response.status_code = 304
+            response.set_data(b"")
+    return response
 
 
 @api_bp.get("/health")
@@ -65,12 +100,19 @@ def _job(job_id: str) -> dict:
 
 
 def _payload(job: dict) -> dict:
+    pipeline = job.get("pipeline", {})
+    total = len(pipeline) or sum(1 for item in job.get("analysis", {}).get("symbols", []) if item.get("kind") not in {"module", "constant"})
+    done = job.get("progress_done", total if job.get("status") in {"done", "done_degraded"} else 0)
     return {
         "job_id": job["job_id"],
         "status": job["status"],
         "mode": job["mode"],
         "stats": job["stats"],
         "warnings": job["warnings"],
+        "stage": job.get("stage", "assemble" if job.get("status") == "done" else "ingest"),
+        "progress": {"done": done, "total": total},
+        "done": done >= total if total else True,
+        "next_poll_ms": None if done >= total else 500,
     }
 
 
@@ -84,25 +126,65 @@ def _audit(action: str, actor: str, target: str | None = None, detail: dict | No
 
 @api_bp.post("/analyze")
 def analyze():
-    body = request.get_json(silent=True) or {}
+    is_multipart = bool(request.files)
+    body = request.get_json(silent=True) or {} if not is_multipart else {}
+    idem_key = request.headers.get("Idempotency-Key")
+    idem_scope = None
+    if idem_key:
+        user_for_key = current_user()
+        idem_scope = user_for_key.user_id or client_fingerprint(request)
+        idem = current_app.extensions.setdefault("idempotency", IdempotencyStore())
+        try:
+            replay = idem.begin(idem_scope, idem_key, body)
+        except IdempotencyConflict as exc:
+            raise ProblemError("IDEMPOTENCY_CONFLICT", str(exc)) from exc
+        if replay:
+            if replay.get("complete"):
+                return jsonify(replay["body"]), replay["status_code"]
+            completed = idem.wait(idem_scope, idem_key)
+            if completed:
+                return jsonify(completed["body"]), completed["status_code"]
     source = body.get("source") or {}
-    kind = source.get("kind", "paste")
+    kind = "zip" if is_multipart else source.get("kind", "paste")
     code = source.get("code", "")
-    mode = body.get("mode", "quick")
+    mode = request.form.get("mode", "quick") if is_multipart else body.get("mode", "quick")
     settings = current_app.config["CODESCRIBE"]
-    if kind != "paste":
-        raise ProblemError("UNSUPPORTED_SOURCE", "Quick mode currently accepts pasted Python source.")
-    if not isinstance(code, str) or not code.strip():
-        raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
     user = current_user()
+    source_files: dict[str, bytes | str] | None = None
+    commit_sha = None
+    if kind == "github":
+        if not user.signed_in:
+            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to import a repository.")
+        try:
+            ingested = ingest_github_url(source.get("url", ""), settings)
+        except ValueError as exc:
+            raise ProblemError(str(exc), "The repository could not be imported.") from exc
+        source_files = dict(ingested.files)
+        commit_sha = ingested.commit_sha
+    elif kind == "zip":
+        if not user.signed_in:
+            raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to upload a zip archive.")
+        upload = request.files.get("file")
+        if upload is None:
+            raise ProblemError("EMPTY_INPUT", "Upload a zip archive.")
+        try:
+            source_files = dict(ingest_zip_bytes(upload.read(settings.max_upload_bytes + 1), settings))
+        except ValueError as exc:
+            code_value = str(exc)
+            raise ProblemError(code_value if code_value in {"INPUT_TOO_LARGE", "UNSUPPORTED_SOURCE"} else "UNSUPPORTED_SOURCE", "The zip archive could not be imported.") from exc
+    elif kind != "paste":
+        raise ProblemError("UNSUPPORTED_SOURCE", "The requested source kind is unsupported.")
+    if source_files is None and (not isinstance(code, str) or not code.strip()):
+        raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
     if mode != "quick" and not user.signed_in:
         raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to use standard analysis mode.")
+    source_bytes = len(code.encode("utf-8")) if source_files is None else sum(len(value) for value in source_files.values() if isinstance(value, bytes))
     max_bytes = settings.max_paste_bytes if user.signed_in else settings.anon_max_paste_bytes
-    if len(code.encode("utf-8")) > max_bytes:
+    if source_files is None and source_bytes > max_bytes:
         raise ProblemError("INPUT_TOO_LARGE", "The pasted source exceeds the configured limit.")
     if mode not in {"quick", "standard"}:
         raise ProblemError("UNSUPPORTED_SOURCE", "The requested mode is unsupported.")
-    analysis = analyze_source(code, "pasted.py")
+    analysis = analyze_source(code, "pasted.py") if source_files is None else analyze_files(source_files)
     if analysis.file_errors and not analysis.symbols:
         error = analysis.file_errors[0]
         raise ProblemError(error.get("code", "SYNTAX_ERROR"), "The pasted source could not be parsed.", file="pasted.py", line=error.get("line"))
@@ -122,7 +204,7 @@ def analyze():
         "stats": {
             "files": sum(1 for item in analysis.files if item.get("python")),
             "symbols": len(analysis.symbols),
-            "bytes": len(code.encode("utf-8")),
+            "bytes": source_bytes,
         },
         "warnings": warnings,
         "analysis": analysis.to_dict(),
@@ -130,16 +212,36 @@ def analyze():
         "docs": docs,
         "tree": render_tree(analysis.symbols),
         "overview": render_overview(analysis.symbols),
+        "source": {"kind": kind, "label": source.get("url", "pasted.py"), "commit_sha": commit_sha},
     }
     _store().save_job(job)
     response = jsonify(_payload(job))
     response.status_code = 200 if mode == "quick" else 202
+    if idem_key and idem_scope:
+        current_app.extensions["idempotency"].complete(idem_scope, idem_key, _payload(job), response.status_code)
     return response
 
 
 @api_bp.get("/jobs/<job_id>")
 def get_job(job_id: str):
     return jsonify(_payload(_job(job_id)))
+
+
+@api_bp.post("/jobs/<job_id>/advance")
+def advance(job_id: str):
+    job = _job(job_id)
+    settings = current_app.config["CODESCRIBE"]
+    executor = current_app.extensions.get("pipeline_executor")
+    if executor is None:
+        executor = PipelineExecutor(router=build_router(settings))
+        current_app.extensions["pipeline_executor"] = executor
+    try:
+        value = executor.advance(job, budget_seconds=settings.advance_budget_seconds, max_attempts=settings.max_attempts, overload_max_leased=settings.overload_max_leased)
+    except RuntimeError as exc:
+        if str(exc) == "OVERLOADED":
+            raise ProblemError("OVERLOADED", "The executor is temporarily full.", retry_after_seconds=1) from exc
+        raise
+    return jsonify(value)
 
 
 @api_bp.get("/jobs")
@@ -247,7 +349,7 @@ def get_export(job_id: str):
 
 @api_bp.delete("/jobs/<job_id>")
 def delete_job(job_id: str):
-    job = _job(job_id)
+    _job(job_id)
     user = current_user()
     _store().delete_job(job_id)
     _audit("delete_job", user.user_id or "anonymous", job_id)

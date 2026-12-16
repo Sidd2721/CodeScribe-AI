@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
+from flask import send_from_directory
+
+PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
+
 try:
     from app import create_app
 except ImportError:

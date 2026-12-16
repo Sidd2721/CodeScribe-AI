@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import posixpath
+import re
 import stat
 import zipfile
 from collections.abc import Mapping
@@ -27,7 +28,7 @@ def _limit(limits: Any, name: str, default: int) -> int:
 
 def _safe_name(name: str) -> str:
     normalized = name.replace("\\", "/")
-    if not normalized or normalized.endswith("/") or "\x00" in normalized:
+    if not normalized or normalized.endswith("/") or "\x00" in normalized or re.match(r"^[A-Za-z]:", normalized):
         raise ZipRejected("directories and invalid paths are not accepted")
     path = PurePosixPath(normalized)
     if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
