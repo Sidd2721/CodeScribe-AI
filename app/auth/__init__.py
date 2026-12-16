@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import base64
+import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import wraps
-import logging
-from typing import Any, Callable, TypeVar
+from typing import Any, TypeVar
 
+import httpx
 from flask import current_app, g, request
 
 from app.config import Settings
@@ -62,7 +64,7 @@ def _frontend_api_domain(publishable_key: str | None) -> str | None:
     padding = "=" * (-len(encoded) % 4)
     try:
         decoded = base64.b64decode(encoded + padding).decode("utf-8")
-    except Exception:
+    except (ValueError, UnicodeDecodeError):
         return None
     domain = decoded.rstrip("$").strip()
     return domain or None
@@ -90,7 +92,7 @@ def _verify_with_jwks_fallback(
             algorithms=["RS256"],
             options={"verify_aud": False},
         )
-    except Exception:
+    except (jwt.PyJWTError, OSError, ValueError):
         logger.warning("clerk_jwks_fallback_failed")
         return UserCtx(user_id=None, signed_in=False)
 
@@ -129,7 +131,12 @@ def _verify_clerk_request(settings: Settings) -> UserCtx:
         authorized_parties=authorized_parties,
         accepts_token=["session_token"],
     )
-    request_state = authenticate_request(request, options)
+    clerk_req = httpx.Request(
+        request.method,
+        request.url,
+        headers=dict(request.headers),
+    )
+    request_state = authenticate_request(clerk_req, options)
     if not request_state.is_signed_in or not request_state.payload:
         return UserCtx(user_id=None, signed_in=False)
 

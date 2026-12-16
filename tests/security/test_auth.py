@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
 import jwt
 import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 
 from app import create_app
 from app.auth import current_user, require_auth
@@ -39,7 +39,7 @@ def _mint_token(
     exp_delta: timedelta = timedelta(minutes=5),
     nbf_delta: timedelta = timedelta(seconds=-10),
 ) -> str:
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     payload: dict[str, object] = {
         "sub": sub,
         "iat": int(now.timestamp()),

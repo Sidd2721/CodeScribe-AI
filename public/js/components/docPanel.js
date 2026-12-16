@@ -221,7 +221,17 @@ export function renderDocPanel(container, { symbol, overview, onSelectSymbol }) 
     const retBox = el('div', { style: 'display:flex;flex-direction:column;gap:var(--sp-1);' });
     retBox.appendChild(el('h2', { style: 'margin:0;font-size:14px;font-weight:500;' }, 'Returns'));
     const retVal = el('div', { className: 'secondary' });
-    renderSafeMarkdown(retVal, doc.returns || `\`${symbol.returns_annotation}\``);
+    let retMd = '';
+    if (typeof doc.returns === 'string') {
+      retMd = doc.returns;
+    } else if (doc.returns && typeof doc.returns === 'object') {
+      const rType = doc.returns.type ? `\`${doc.returns.type}\`` : '';
+      const rDesc = doc.returns.description || '';
+      retMd = [rType, rDesc].filter(Boolean).join(' — ');
+    } else if (symbol.returns_annotation) {
+      retMd = `\`${symbol.returns_annotation}\``;
+    }
+    renderSafeMarkdown(retVal, retMd || 'None');
     retBox.appendChild(retVal);
     section.appendChild(retBox);
   }
@@ -232,11 +242,33 @@ export function renderDocPanel(container, { symbol, overview, onSelectSymbol }) 
     const ul = el('ul', { style: 'margin:0;padding-left:var(--sp-4);color:var(--text-2);' });
     for (const r of doc.raises) {
       const li = el('li');
-      renderSafeMarkdown(li, r);
+      const rMd = typeof r === 'string'
+        ? r
+        : (r && typeof r === 'object' ? [`\`${r.type || 'Exception'}\``, r.description || ''].filter(Boolean).join(': ') : String(r));
+      renderSafeMarkdown(li, rMd);
       ul.appendChild(li);
     }
     raisesBox.appendChild(ul);
     section.appendChild(raisesBox);
+  }
+
+  // Notes & Interpretation notes (supports string or string[] from offline.py)
+  const notesList = Array.isArray(doc.notes) ? doc.notes : (doc.notes ? [doc.notes] : []);
+  const interpList = Array.isArray(doc.interpretation_notes)
+    ? doc.interpretation_notes
+    : (doc.interpretation_notes ? [doc.interpretation_notes] : []);
+  const allNotes = [...notesList, ...interpList].filter(Boolean);
+  if (allNotes.length > 0) {
+    const notesBox = el('div', { style: 'display:flex;flex-direction:column;gap:var(--sp-1);' });
+    notesBox.appendChild(el('h2', { style: 'margin:0;font-size:14px;font-weight:500;' }, 'Notes'));
+    const ul = el('ul', { style: 'margin:0;padding-left:var(--sp-4);color:var(--text-2);' });
+    for (const n of allNotes) {
+      const li = el('li');
+      renderSafeMarkdown(li, String(n));
+      ul.appendChild(li);
+    }
+    notesBox.appendChild(ul);
+    section.appendChild(notesBox);
   }
 
   // Example with copy button
