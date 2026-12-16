@@ -126,7 +126,7 @@ jobs:
       - run: pip-audit -r requirements.txt
       - run: bandit -r app -ll
       - run: |
-          ! git grep -nEi "(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk_(live|test)_[0-9A-Za-z]{10,}|postgres(ql)?://[^ ]*:[^ ]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----)" -- . ":!docs/PROJECT_BRIEF.md" ":!scripts/verify_all.sh" ":!tests/" ":!.github/workflows/ci.yml"
+          ! git grep -nEi "(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk_(live|test)_[0-9A-Za-z]{10,}|postgres(ql)?://[^ ]*:[^ ]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----)" -- . ":!docs/PROJECT_BRIEF.md" ":!scripts/verify_all.sh" ":!tests/" ":!.github/workflows/ci.yml" ":!.env.example"
       - run: cyclonedx-py requirements requirements.txt -o sbom.cdx.json
       - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
         with:

@@ -50,6 +50,7 @@ class PostgresStore:
         self.min_size = min_size
         self.max_size = max_size
         self._pool: Any = None
+        self._migrated: bool = False
 
     def _ensure_pool(self) -> Any:
         if self._pool is None:
@@ -83,8 +84,13 @@ class PostgresStore:
         except Exception as exc:
             try:
                 from psycopg import OperationalError
+                from psycopg.errors import UndefinedTable
             except ImportError:
                 raise
+            if not self._migrated and isinstance(exc, UndefinedTable):
+                self._migrated = True
+                self.migrate()
+                return self.run(operation, retry=retry)
             if not retry or not isinstance(exc, OperationalError):
                 raise
             self.close()
