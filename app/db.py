@@ -185,6 +185,41 @@ class PostgresStore:
     def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
         self.run(lambda connection: connection.execute("INSERT INTO audit_log (owner_user_id, action, job_id, metadata) VALUES (%s, %s, %s, %s)", (actor, action, target, json.dumps(detail))))
 
+    def consume_rate_limit(self, client_key: str, *, capacity: float = 60.0, refill_per_second: float = 1.0, cost: float = 1.0) -> tuple[bool, int, int, int]:
+        """Consume a token from the Neon-backed bucket in one transaction."""
+        def consume(connection: Any) -> tuple[bool, int, int, int]:
+            connection.execute("INSERT INTO rate_limits (client_key, tokens, updated_at) VALUES (%s, %s, now()) ON CONFLICT (client_key) DO NOTHING", (client_key, capacity))
+            row = connection.execute("SELECT tokens, updated_at FROM rate_limits WHERE client_key = %s FOR UPDATE", (client_key,)).fetchone()
+            if row is None:
+                raise DatabaseUnavailable("rate-limit bucket could not be created")
+            available = min(capacity, float(row[0]) + max(0.0, (datetime.now(timezone.utc) - row[1]).total_seconds()) * refill_per_second)
+            allowed = available >= cost
+            remaining_tokens = available - cost if allowed else available
+            connection.execute("UPDATE rate_limits SET tokens = %s, updated_at = now() WHERE client_key = %s", (remaining_tokens, client_key))
+            remaining = max(0, int(remaining_tokens))
+            reset = int(time.time() + max(0.0, (cost - remaining_tokens) / refill_per_second))
+            return allowed, int(capacity), remaining, reset
+        return self.run(consume)
+
+    def consume_daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> bool:
+        usage_day = day or datetime.now(timezone.utc).date()
+        def consume(connection: Any) -> bool:
+            row = connection.execute("""
+                INSERT INTO user_usage (user_id, day, standard_jobs) VALUES (%s, %s, 1)
+                ON CONFLICT (user_id, day) DO UPDATE SET standard_jobs = user_usage.standard_jobs + 1
+                WHERE user_usage.standard_jobs < %s RETURNING standard_jobs
+            """, (user_id, usage_day, limit)).fetchone()
+            return row is not None
+        return self.run(consume)
+
+    def daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> dict[str, int]:
+        usage_day = day or datetime.now(timezone.utc).date()
+        def read(connection: Any) -> dict[str, int]:
+            row = connection.execute("SELECT standard_jobs FROM user_usage WHERE user_id = %s AND day = %s", (user_id, usage_day)).fetchone()
+            used = int(row[0]) if row else 0
+            return {"standard_jobs_remaining_today": max(0, limit - used), "limit": limit}
+        return self.run(read)
+
 
 class InMemoryStore:
     """Deterministic local storage used when DATABASE_URL is not configured."""
@@ -219,6 +254,15 @@ class InMemoryStore:
 
     def record_audit(self, actor: str, action: str, target: str | None, detail: dict[str, Any]) -> None:
         self.audit.append({"actor": actor, "action": action, "target": target, "detail": detail})
+
+    def consume_rate_limit(self, client_key: str, **kwargs: Any) -> tuple[bool, int, int, int]:
+        raise NotImplementedError
+
+    def consume_daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> bool:
+        raise NotImplementedError
+
+    def daily_quota(self, user_id: str, limit: int, *, day: Any = None) -> dict[str, int]:
+        raise NotImplementedError
 
     def close(self) -> None:
         return None
