@@ -1,0 +1,17 @@
+{
+  "window": "24h",
+  "jobs": 148,
+  "cache_hit_ratio": 0.412,
+  "provider_mix": {
+    "gemini": 612,
+    "groq": 204,
+    "offline": 18
+  },
+  "latency_ms": {
+    "p50": 380,
+    "p95": 1420
+  },
+  "degraded_share": 0.027,
+  "error_rate": 0.008,
+  "cost_estimate_usd": 0.47
+}

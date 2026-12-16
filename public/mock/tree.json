@@ -1,0 +1,171 @@
+{
+  "root": {
+    "id": "taskflow",
+    "kind": "project",
+    "name": "taskflow",
+    "doc_status": "ready",
+    "children": [
+      {
+        "id": "taskflow/__init__.py",
+        "kind": "module",
+        "name": "__init__.py",
+        "qualified_name": "taskflow.__init__",
+        "path": "taskflow/__init__.py",
+        "doc_status": "ready",
+        "children": [
+          {
+            "id": "taskflow/__init__.py::create_app",
+            "kind": "function",
+            "name": "create_app",
+            "qualified_name": "taskflow.create_app",
+            "path": "taskflow/__init__.py",
+            "doc_status": "ready",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "taskflow/config.py",
+        "kind": "module",
+        "name": "config.py",
+        "qualified_name": "taskflow.config",
+        "path": "taskflow/config.py",
+        "doc_status": "ready",
+        "children": [
+          {
+            "id": "taskflow/config.py::Settings",
+            "kind": "class",
+            "name": "Settings",
+            "qualified_name": "taskflow.config.Settings",
+            "path": "taskflow/config.py",
+            "doc_status": "ready",
+            "children": []
+          },
+          {
+            "id": "taskflow/config.py::load_settings",
+            "kind": "function",
+            "name": "load_settings",
+            "qualified_name": "taskflow.config.load_settings",
+            "path": "taskflow/config.py",
+            "doc_status": "ready",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "taskflow/limiter.py",
+        "kind": "module",
+        "name": "limiter.py",
+        "qualified_name": "taskflow.limiter",
+        "path": "taskflow/limiter.py",
+        "doc_status": "ready",
+        "children": [
+          {
+            "id": "taskflow/limiter.py::TokenBucket",
+            "kind": "class",
+            "name": "TokenBucket",
+            "qualified_name": "taskflow.limiter.TokenBucket",
+            "path": "taskflow/limiter.py",
+            "doc_status": "ready",
+            "children": [
+              {
+                "id": "taskflow/limiter.py::TokenBucket.consume",
+                "kind": "method",
+                "name": "consume",
+                "qualified_name": "taskflow.limiter.TokenBucket.consume",
+                "path": "taskflow/limiter.py",
+                "doc_status": "ready",
+                "children": []
+              },
+              {
+                "id": "taskflow/limiter.py::TokenBucket.refill",
+                "kind": "method",
+                "name": "refill",
+                "qualified_name": "taskflow.limiter.TokenBucket.refill",
+                "path": "taskflow/limiter.py",
+                "doc_status": "degraded",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "taskflow/storage.py",
+        "kind": "module",
+        "name": "storage.py",
+        "qualified_name": "taskflow.storage",
+        "path": "taskflow/storage.py",
+        "doc_status": "ready",
+        "children": [
+          {
+            "id": "taskflow/storage.py::JobStore",
+            "kind": "class",
+            "name": "JobStore",
+            "qualified_name": "taskflow.storage.JobStore",
+            "path": "taskflow/storage.py",
+            "doc_status": "ready",
+            "children": [
+              {
+                "id": "taskflow/storage.py::JobStore.save",
+                "kind": "method",
+                "name": "save",
+                "qualified_name": "taskflow.storage.JobStore.save",
+                "path": "taskflow/storage.py",
+                "doc_status": "ready",
+                "children": []
+              },
+              {
+                "id": "taskflow/storage.py::JobStore.load",
+                "kind": "method",
+                "name": "load",
+                "qualified_name": "taskflow.storage.JobStore.load",
+                "path": "taskflow/storage.py",
+                "doc_status": "ready",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "taskflow/worker.py",
+        "kind": "module",
+        "name": "worker.py",
+        "qualified_name": "taskflow.worker",
+        "path": "taskflow/worker.py",
+        "doc_status": "ready",
+        "children": [
+          {
+            "id": "taskflow/worker.py::Worker",
+            "kind": "class",
+            "name": "Worker",
+            "qualified_name": "taskflow.worker.Worker",
+            "path": "taskflow/worker.py",
+            "doc_status": "ready",
+            "children": [
+              {
+                "id": "taskflow/worker.py::Worker.dispatch",
+                "kind": "method",
+                "name": "dispatch",
+                "qualified_name": "taskflow.worker.Worker.dispatch",
+                "path": "taskflow/worker.py",
+                "doc_status": "ready",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "taskflow/worker.py::legacy_cleanup",
+            "kind": "function",
+            "name": "legacy_cleanup",
+            "qualified_name": "taskflow.worker.legacy_cleanup",
+            "path": "taskflow/worker.py",
+            "doc_status": "degraded",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

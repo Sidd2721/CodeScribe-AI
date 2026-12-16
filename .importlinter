@@ -1,0 +1,30 @@
+[importlinter]
+root_package = app
+
+[importlinter:contract:analysis-and-render-pure]
+name = app.analysis and app.render must not import flask, psycopg, httpx, or app.db
+type = forbidden
+source_modules =
+    app.analysis
+    app.render
+forbidden_modules =
+    flask
+    psycopg
+    httpx
+    app.db
+
+[importlinter:contract:security-no-db]
+name = app.security must not import app.db
+type = forbidden
+source_modules =
+    app.security
+forbidden_modules =
+    app.db
+
+[importlinter:contract:llm-no-flask]
+name = app.llm must not import flask
+type = forbidden
+source_modules =
+    app.llm
+forbidden_modules =
+    flask

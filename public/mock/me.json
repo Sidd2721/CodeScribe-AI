@@ -1,0 +1,8 @@
+{
+  "signed_in": true,
+  "user_id": "user_mock_01",
+  "quota": {
+    "standard_jobs_remaining_today": 4,
+    "limit": 5
+  }
+}

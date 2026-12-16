@@ -1,0 +1,16 @@
+{
+  "auth_mode": "dev",
+  "clerk_publishable_key": "",
+  "limits": {
+    "anon_max_paste_bytes": 50000,
+    "max_paste_bytes": 200000,
+    "max_upload_bytes": 4000000,
+    "max_repo_bytes": 8000000,
+    "max_files": 400,
+    "max_file_bytes": 300000,
+    "max_symbols": 1500,
+    "user_daily_standard_jobs": 5,
+    "anon_daily_quick_jobs": 20
+  },
+  "ai_enabled": true
+}

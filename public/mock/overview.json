@@ -1,0 +1,49 @@
+{
+  "title": "taskflow",
+  "summary": "A lightweight Python task queue with token-bucket rate limiting, file-backed job persistence, and environment-driven configuration.",
+  "components": [
+    {
+      "name": "Configuration",
+      "description": "Loads runtime settings and validates concurrency and rate-limit bounds from environment variables.",
+      "symbols": [
+        "taskflow/config.py::Settings",
+        "taskflow/config.py::load_settings"
+      ]
+    },
+    {
+      "name": "Rate Limiter",
+      "description": "Implements a monotonic-clock token bucket for throttling task dispatch.",
+      "symbols": [
+        "taskflow/limiter.py::TokenBucket",
+        "taskflow/limiter.py::TokenBucket.consume",
+        "taskflow/limiter.py::TokenBucket.refill"
+      ]
+    },
+    {
+      "name": "Storage & Worker",
+      "description": "Persists job payloads and dispatches tasks through the rate-limited worker loop.",
+      "symbols": [
+        "taskflow/storage.py::JobStore",
+        "taskflow/storage.py::JobStore.save",
+        "taskflow/storage.py::JobStore.load",
+        "taskflow/worker.py::Worker",
+        "taskflow/worker.py::Worker.dispatch",
+        "taskflow/__init__.py::create_app"
+      ]
+    }
+  ],
+  "reading_order": [
+    "taskflow/config.py::Settings",
+    "taskflow/config.py::load_settings",
+    "taskflow/limiter.py::TokenBucket",
+    "taskflow/storage.py::JobStore",
+    "taskflow/worker.py::Worker.dispatch",
+    "taskflow/__init__.py::create_app"
+  ],
+  "labels": {
+    "inferred_sections": [
+      "summary",
+      "components"
+    ]
+  }
+}

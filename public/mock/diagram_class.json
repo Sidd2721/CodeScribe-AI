@@ -1,0 +1,12 @@
+{
+  "type": "class",
+  "mermaid": "classDiagram\n  class Settings {\n    +int max_concurrency\n    +float rate_per_sec\n    +str db_url\n  }\n  class TokenBucket {\n    +float capacity\n    +float tokens\n    +consume(cost: float) bool\n    +refill(now: float) None\n  }\n  class JobStore {\n    +save(job_id: str, payload: dict) None\n    +load(job_id: str) dict\n  }\n  class Worker {\n    +dispatch(task_id: str, payload: dict) str\n  }\n  Worker --> TokenBucket : uses\n  Worker --> JobStore : persists",
+  "truncated": false,
+  "hidden_nodes": 0,
+  "node_map": {
+    "Settings": "taskflow/config.py::Settings",
+    "TokenBucket": "taskflow/limiter.py::TokenBucket",
+    "JobStore": "taskflow/storage.py::JobStore",
+    "Worker": "taskflow/worker.py::Worker"
+  }
+}

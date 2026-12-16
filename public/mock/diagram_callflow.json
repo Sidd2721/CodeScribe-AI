@@ -1,0 +1,12 @@
+{
+  "type": "callflow",
+  "mermaid": "flowchart LR\n  n5[\"Worker.dispatch\"]\n  n6[\"TokenBucket.consume\"]\n  n7[\"TokenBucket.refill\"]\n  n8[\"JobStore.save\"]\n  n5 --> n6\n  n6 --> n7\n  n5 -.-> n8\n  n6 -.-> n5",
+  "truncated": true,
+  "hidden_nodes": 4,
+  "node_map": {
+    "n5": "taskflow/worker.py::Worker.dispatch",
+    "n6": "taskflow/limiter.py::TokenBucket.consume",
+    "n7": "taskflow/limiter.py::TokenBucket.refill",
+    "n8": "taskflow/storage.py::JobStore.save"
+  }
+}
