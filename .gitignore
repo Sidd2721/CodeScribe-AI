@@ -1,12 +1,24 @@
+# Environment & secrets
 .env
 .env.*
 !.env.example
 logs/
 *.log
 ref/
+
+# Python caches & virtualenvs
 __pycache__/
 .pytest_cache/
 .venv/
+venv/
+
+# Mutation & coverage artifacts
 mutants/
 .mutmut-cache
+.coverage
+htmlcov/
+coverage.xml
+
+# Node & Vercel
 node_modules/
+.vercel/
