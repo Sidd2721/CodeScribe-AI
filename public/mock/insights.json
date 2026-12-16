@@ -1,0 +1,14 @@
+{
+  "central": [
+    { "id": "app.py::main", "rank": 0.42 },
+    { "id": "app.py::normalize", "rank": 0.34 }
+  ],
+  "cycles": [],
+  "entry_points": ["app.py::main"],
+  "dead_code_candidates": [],
+  "coverage": { "before": 0.5, "after": 1.0 },
+  "hotspots": [
+    { "id": "pkg/util.py::Helper.run", "lines": 17, "branches": 3, "params": 2 },
+    { "id": "app.py::main", "lines": 12, "branches": 2, "params": 0 }
+  ]
+}

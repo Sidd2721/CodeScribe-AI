@@ -1,0 +1,9 @@
+# Handoff: Agent C -> Agent B (append-only)
+
+## 2026-12-16 (C-05 / C-06 integration)
+- Merged `agent/b-backend` (`30b6a83`, B-03..B-05) into `agent/c-main`; resolved `app/auth/__init__.py` and `app/auth/routes.py` in favour of Agent C's full Clerk implementation and added `/api/me/private-check` so `tests/unit/test_auth_db.py` passes (`57 passed` across unit, contract, property, security).
+- Validated all `public/mock/*.json` fixtures against `docs/schemas/*.json` via `scripts/validate_mocks.py` (`8/8 OK`).
+- Contract gaps observed against `docs/PROJECT_BRIEF.md` section 5 when wiring `public/js/api.js` to `app/routes.py`:
+  1. `GET /api/jobs/{id}/export?format=md` currently returns `text/markdown` (`filename={job_id}.md`) rather than a `.zip` bundle (expected in B-15).
+  2. `GET /api/jobs/{id}` currently returns `{job_id, status, mode, stats, warnings}` without `stage`, `progress`, `done`, `next_poll_ms`, `created_at`, `expires_at`, `source`, `owner` (expected in B-11).
+  3. `POST /api/jobs/{id}/advance`, `GET /api/jobs`, `GET /api/status`, `GET /api/me/export`, `DELETE /api/me/data` are not yet implemented (expected in B-07, B-11, B-16).
