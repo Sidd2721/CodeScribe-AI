@@ -1,0 +1,29 @@
+{
+  "central": [
+    {"id": "taskflow/worker.py::Worker.dispatch", "rank": 0.184},
+    {"id": "taskflow/limiter.py::TokenBucket.consume", "rank": 0.165},
+    {"id": "taskflow/worker.py::Worker", "rank": 0.151},
+    {"id": "taskflow/config.py::Settings", "rank": 0.142},
+    {"id": "taskflow/storage.py::JobStore.save", "rank": 0.134}
+  ],
+  "cycles": [
+    ["taskflow/worker.py::Worker.dispatch", "taskflow/limiter.py::TokenBucket.consume"]
+  ],
+  "entry_points": [
+    "taskflow/__init__.py::create_app",
+    "taskflow/worker.py::Worker.dispatch"
+  ],
+  "dead_code_candidates": [
+    "taskflow/worker.py::legacy_cleanup"
+  ],
+  "coverage": {
+    "before": 0.33,
+    "after": 1.0
+  },
+  "hotspots": [
+    {"id": "taskflow/worker.py::Worker.dispatch", "lines": 48, "branches": 9, "params": 3},
+    {"id": "taskflow/limiter.py::TokenBucket.consume", "lines": 34, "branches": 6, "params": 2},
+    {"id": "taskflow/storage.py::JobStore.save", "lines": 27, "branches": 4, "params": 3},
+    {"id": "taskflow/config.py::load_settings", "lines": 22, "branches": 5, "params": 1}
+  ]
+}

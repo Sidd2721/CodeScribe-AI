@@ -1,8 +1,11 @@
 .env
 .env.*
+!.env.example
 logs/
+*.log
 ref/
 __pycache__/
+.pytest_cache/
 .venv/
 mutants/
 .mutmut-cache

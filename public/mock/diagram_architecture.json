@@ -1,0 +1,16 @@
+{
+  "type": "architecture",
+  "mermaid": "flowchart TD\n  n1[\"create_app\"]\n  n2[\"load_settings\"]\n  n3[\"Settings\"]\n  n4[\"Worker\"]\n  n5[\"Worker.dispatch\"]\n  n6[\"TokenBucket.consume\"]\n  n7[\"TokenBucket.refill\"]\n  n8[\"JobStore.save\"]\n  n1 --> n2\n  n2 --> n3\n  n1 --> n4\n  n4 --> n5\n  n5 --> n6\n  n6 --> n7\n  n5 -.-> n8\n  n6 -.-> n5\n  click n1 call mermaidNodeClick(\"n1\")\n  click n2 call mermaidNodeClick(\"n2\")\n  click n3 call mermaidNodeClick(\"n3\")\n  click n4 call mermaidNodeClick(\"n4\")\n  click n5 call mermaidNodeClick(\"n5\")\n  click n6 call mermaidNodeClick(\"n6\")\n  click n7 call mermaidNodeClick(\"n7\")\n  click n8 call mermaidNodeClick(\"n8\")",
+  "truncated": false,
+  "hidden_nodes": 0,
+  "node_map": {
+    "n1": "taskflow/__init__.py::create_app",
+    "n2": "taskflow/config.py::load_settings",
+    "n3": "taskflow/config.py::Settings",
+    "n4": "taskflow/worker.py::Worker",
+    "n5": "taskflow/worker.py::Worker.dispatch",
+    "n6": "taskflow/limiter.py::TokenBucket.consume",
+    "n7": "taskflow/limiter.py::TokenBucket.refill",
+    "n8": "taskflow/storage.py::JobStore.save"
+  }
+}

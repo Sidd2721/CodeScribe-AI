@@ -1,0 +1,126 @@
+{
+  "RATE_LIMITED": {
+    "type": "/errors/RATE_LIMITED",
+    "title": "Rate limit exceeded",
+    "status": 429,
+    "detail": "Too many requests from this client. Retry after the cooldown period.",
+    "code": "RATE_LIMITED",
+    "request_id": "req_mock_429_rl",
+    "retry_after_seconds": 30
+  },
+  "QUOTA_EXCEEDED": {
+    "type": "/errors/QUOTA_EXCEEDED",
+    "title": "Daily AI quota exceeded",
+    "status": 429,
+    "detail": "Daily limit of 5 standard AI jobs reached. Switch to Quick mode or retry tomorrow.",
+    "code": "QUOTA_EXCEEDED",
+    "request_id": "req_mock_429_qe"
+  },
+  "SYNTAX_ERROR": {
+    "type": "/errors/SYNTAX_ERROR",
+    "title": "Python syntax error",
+    "status": 400,
+    "detail": "Unable to parse Python source due to a syntax error.",
+    "code": "SYNTAX_ERROR",
+    "request_id": "req_mock_400_syn",
+    "file": "taskflow/worker.py",
+    "line": 42
+  },
+  "EMPTY_INPUT": {
+    "type": "/errors/EMPTY_INPUT",
+    "title": "Empty input",
+    "status": 400,
+    "detail": "Provide Python source code, a public GitHub URL, or a zip archive.",
+    "code": "EMPTY_INPUT",
+    "request_id": "req_mock_400_empty"
+  },
+  "INVALID_URL": {
+    "type": "/errors/INVALID_URL",
+    "title": "Invalid GitHub URL",
+    "status": 400,
+    "detail": "URL must be a public https://github.com/owner/repo address.",
+    "code": "INVALID_URL",
+    "request_id": "req_mock_400_url"
+  },
+  "UNSUPPORTED_SOURCE": {
+    "type": "/errors/UNSUPPORTED_SOURCE",
+    "title": "Unsupported source kind",
+    "status": 400,
+    "detail": "Source kind must be one of paste, github, or zip.",
+    "code": "UNSUPPORTED_SOURCE",
+    "request_id": "req_mock_400_src"
+  },
+  "INPUT_TOO_LARGE": {
+    "type": "/errors/INPUT_TOO_LARGE",
+    "title": "Input exceeds size limit",
+    "status": 413,
+    "detail": "Submitted input exceeds the maximum allowed byte size.",
+    "code": "INPUT_TOO_LARGE",
+    "request_id": "req_mock_413_big"
+  },
+  "NO_PYTHON_FILES": {
+    "type": "/errors/NO_PYTHON_FILES",
+    "title": "No Python files found",
+    "status": 422,
+    "detail": "The submitted repository or archive contains no parseable .py files.",
+    "code": "NO_PYTHON_FILES",
+    "request_id": "req_mock_422_nopy"
+  },
+  "UNAUTHENTICATED": {
+    "type": "/errors/UNAUTHENTICATED",
+    "title": "Authentication required",
+    "status": 401,
+    "detail": "Sign in to access this resource.",
+    "code": "UNAUTHENTICATED",
+    "request_id": "req_mock_401_unauth"
+  },
+  "AUTH_REQUIRED_FOR_MODE": {
+    "type": "/errors/AUTH_REQUIRED_FOR_MODE",
+    "title": "Sign in required for AI mode",
+    "status": 401,
+    "detail": "Anonymous users can run Quick mode with pasted code. Sign in for AI mode, GitHub import, and zip upload.",
+    "code": "AUTH_REQUIRED_FOR_MODE",
+    "request_id": "req_mock_401_mode"
+  },
+  "NOT_FOUND": {
+    "type": "/errors/NOT_FOUND",
+    "title": "Resource not found",
+    "status": 404,
+    "detail": "The requested job or symbol does not exist or has expired.",
+    "code": "NOT_FOUND",
+    "request_id": "req_mock_404_nf"
+  },
+  "PRIVATE_OR_MISSING_REPO": {
+    "type": "/errors/PRIVATE_OR_MISSING_REPO",
+    "title": "Repository unavailable",
+    "status": 404,
+    "detail": "The GitHub repository is private, missing, or inaccessible.",
+    "code": "PRIVATE_OR_MISSING_REPO",
+    "request_id": "req_mock_404_repo"
+  },
+  "UPSTREAM_FETCH_FAILED": {
+    "type": "/errors/UPSTREAM_FETCH_FAILED",
+    "title": "Upstream fetch failed",
+    "status": 502,
+    "detail": "Failed to retrieve archive from GitHub.",
+    "code": "UPSTREAM_FETCH_FAILED",
+    "request_id": "req_mock_502_up"
+  },
+  "OVERLOADED": {
+    "type": "/errors/OVERLOADED",
+    "title": "Service temporarily overloaded",
+    "status": 503,
+    "detail": "Worker queue is at capacity. Retry shortly.",
+    "code": "OVERLOADED",
+    "request_id": "req_mock_503_ov",
+    "retry_after_seconds": 15
+  },
+  "INTERNAL": {
+    "type": "/errors/INTERNAL",
+    "title": "Internal error",
+    "status": 500,
+    "detail": "An unexpected error occurred while processing the request.",
+    "code": "INTERNAL",
+    "request_id": "req_mock_500_int"
+  }
+}

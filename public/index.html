@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://*.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com; connect-src 'self' https://*.clerk.accounts.dev https://*.protect.clerk.com https://clerk-telemetry.com https://*.clerk-telemetry.com; img-src 'self' data: https://img.clerk.com; style-src 'self' 'unsafe-inline'; frame-src https://challenges.cloudflare.com https://*.protect.clerk.com; worker-src 'self' blob:; base-uri 'self'; object-src 'none'">
+  <title>CodeScribe — Python Repository Documentation</title>
+  <link rel="stylesheet" href="./css/app.css">
+  <!-- Pinned >14d-old CDN libraries (see public/LIBS.md) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.12.0/lib/common.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to main content</a>
+
+  <div id="mock-ribbon" class="mock-ribbon" hidden>
+    <span class="mock-ribbon-label">Mock mode</span>
+    <span id="mock-scenario-label" class="mock-ribbon-scenario">scenario: default</span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand" href="#/" aria-label="CodeScribe home">
+          <svg class="brand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <polyline points="16 6 22 12 16 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+          <span class="brand-name">CodeScribe</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a class="nav-link" href="#/" data-route="/">Analyze</a>
+          <a class="nav-link" href="#/history" data-route="/history">History</a>
+          <a class="nav-link" href="#/status" data-route="/status">Status</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          data-testid="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="signin-button"
+          class="btn btn-primary btn-sm"
+          data-testid="signin-button"
+          hidden
+        >
+          Sign in
+        </button>
+
+        <div id="user-menu" class="user-menu" data-testid="user-menu" hidden>
+          <button
+            type="button"
+            id="user-menu-trigger"
+            class="btn btn-ghost btn-sm user-menu-trigger"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
+            <span class="user-label" id="user-label">Account</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="user-menu-dropdown" class="user-menu-dropdown" role="menu" hidden>
+            <a class="dropdown-item" href="#/account" role="menuitem">Account and data</a>
+            <a class="dropdown-item" href="#/history" role="menuitem">Job history</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" id="signout-button" class="dropdown-item" role="menuitem">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-banners">
+    <div id="unreachable-banner" class="banner banner-warning" role="status" aria-live="polite" hidden>
+      <div class="banner-body">
+        <span class="banner-title">Backend unreachable</span>
+        <span class="banner-text">Unable to reach the API server. Check your connection or retry.</span>
+      </div>
+      <button type="button" id="unreachable-retry" class="btn btn-sm">Retry</button>
+    </div>
+
+    <div id="slow-notice" class="banner banner-info" role="status" aria-live="polite" hidden>
+      <div class="banner-body">
+        <span class="banner-title">Waking up</span>
+        <span class="banner-text">The server is taking longer than usual to respond.</span>
+      </div>
+    </div>
+
+    <div id="error-banner" class="banner banner-error" data-testid="error-banner" role="alert" aria-live="polite" hidden>
+      <div class="banner-body">
+        <span id="error-banner-title" class="banner-title">Request failed</span>
+        <span id="error-banner-detail" class="banner-text"></span>
+      </div>
+      <div class="banner-actions">
+        <button type="button" id="retry-button" class="btn btn-sm" data-testid="retry-button" hidden>Retry</button>
+        <button type="button" id="error-dismiss" class="btn btn-ghost btn-sm" aria-label="Dismiss error">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <div class="shell-loading">
+      <span class="mono muted">Loading CodeScribe...</span>
+    </div>
+  </main>
+</body>
+</html>

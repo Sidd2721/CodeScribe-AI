@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    {"id": "taskflow/config.py::Settings", "kind": "class", "name": "Settings", "rank": 0.142, "level": 0},
+    {"id": "taskflow/config.py::load_settings", "kind": "function", "name": "load_settings", "rank": 0.118, "level": 1},
+    {"id": "taskflow/storage.py::JobStore", "kind": "class", "name": "JobStore", "rank": 0.125, "level": 0},
+    {"id": "taskflow/storage.py::JobStore.save", "kind": "method", "name": "JobStore.save", "rank": 0.134, "level": 0},
+    {"id": "taskflow/storage.py::JobStore.load", "kind": "method", "name": "JobStore.load", "rank": 0.088, "level": 0},
+    {"id": "taskflow/limiter.py::TokenBucket", "kind": "class", "name": "TokenBucket", "rank": 0.109, "level": 1},
+    {"id": "taskflow/limiter.py::TokenBucket.refill", "kind": "method", "name": "TokenBucket.refill", "rank": 0.072, "level": 0},
+    {"id": "taskflow/limiter.py::TokenBucket.consume", "kind": "method", "name": "TokenBucket.consume", "rank": 0.165, "level": 1},
+    {"id": "taskflow/worker.py::Worker", "kind": "class", "name": "Worker", "rank": 0.151, "level": 2},
+    {"id": "taskflow/worker.py::Worker.dispatch", "kind": "method", "name": "Worker.dispatch", "rank": 0.184, "level": 2},
+    {"id": "taskflow/__init__.py::create_app", "kind": "function", "name": "create_app", "rank": 0.095, "level": 3},
+    {"id": "taskflow/worker.py::legacy_cleanup", "kind": "function", "name": "legacy_cleanup", "rank": 0.021, "level": 0}
+  ],
+  "edges": [
+    {"source": "taskflow/__init__.py::create_app", "target": "taskflow/config.py::load_settings", "type": "calls", "confidence": "resolved"},
+    {"source": "taskflow/__init__.py::create_app", "target": "taskflow/worker.py::Worker", "type": "instantiates", "confidence": "resolved"},
+    {"source": "taskflow/config.py::load_settings", "target": "taskflow/config.py::Settings", "type": "instantiates", "confidence": "resolved"},
+    {"source": "taskflow/worker.py::Worker", "target": "taskflow/limiter.py::TokenBucket", "type": "instantiates", "confidence": "resolved"},
+    {"source": "taskflow/worker.py::Worker", "target": "taskflow/storage.py::JobStore", "type": "instantiates", "confidence": "resolved"},
+    {"source": "taskflow/worker.py::Worker.dispatch", "target": "taskflow/limiter.py::TokenBucket.consume", "type": "calls", "confidence": "resolved"},
+    {"source": "taskflow/worker.py::Worker.dispatch", "target": "taskflow/storage.py::JobStore.save", "type": "calls", "confidence": "ambiguous"},
+    {"source": "taskflow/limiter.py::TokenBucket.consume", "target": "taskflow/limiter.py::TokenBucket.refill", "type": "calls", "confidence": "resolved"},
+    {"source": "taskflow/limiter.py::TokenBucket.consume", "target": "taskflow/worker.py::Worker.dispatch", "type": "calls", "confidence": "ambiguous"}
+  ],
+  "cycles": [
+    ["taskflow/worker.py::Worker.dispatch", "taskflow/limiter.py::TokenBucket.consume"]
+  ]
+}
