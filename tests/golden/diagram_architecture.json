@@ -1,0 +1,11 @@
+{
+  "hidden_nodes": 0,
+  "mermaid": "flowchart TD\n    n1[\"RateConfig\"]\n    n2[\"compute_wait_seconds\"]\n    n3[\"module\"]",
+  "node_map": {
+    "n1": "pasted.py::RateConfig",
+    "n2": "pasted.py::compute_wait_seconds",
+    "n3": "pasted.py::module"
+  },
+  "truncated": false,
+  "type": "architecture"
+}

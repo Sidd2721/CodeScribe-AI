@@ -1,0 +1,41 @@
+{
+  "central": [
+    {
+      "id": "pasted.py::module",
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "pasted.py::RateConfig",
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "pasted.py::compute_wait_seconds",
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "external:dataclass",
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "external:ValueError",
+      "rank": 0.16666666666666666
+    },
+    {
+      "id": "external:dataclasses",
+      "rank": 0.16666666666666666
+    }
+  ],
+  "coverage": {
+    "coverage": 0.3333333333333333,
+    "documented": 1,
+    "total": 3
+  },
+  "cycles": [],
+  "dead_code_candidates": [
+    "pasted.py::RateConfig",
+    "pasted.py::compute_wait_seconds",
+    "pasted.py::module"
+  ],
+  "entry_points": [],
+  "hotspots": []
+}

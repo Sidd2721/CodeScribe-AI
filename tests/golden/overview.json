@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "description": "Python module pasted.py.",
+      "name": "pasted.py",
+      "symbols": [
+        "pasted.py::module",
+        "pasted.py::RateConfig",
+        "pasted.py::compute_wait_seconds"
+      ]
+    }
+  ],
+  "labels": {
+    "inferred_sections": [
+      "Modules",
+      "Symbols"
+    ]
+  },
+  "reading_order": [],
+  "summary": "Offline overview of 1 Python module(s) and 3 symbol(s).",
+  "title": "CodeScribe project"
+}

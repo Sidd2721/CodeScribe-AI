@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Cache-Control": "private, no-cache",
+    "ETag": "\"8655269fa8dd1af21463ea5611b170dd2414b682e974380424209ff4db90475c\"",
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "X-Request-Id": "2d4d4bd9-9dfc-4305-b53b-e7bfb3b47dfd",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY"
+  },
+  "raw_bytes": 264
+}

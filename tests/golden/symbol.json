@@ -1,0 +1,130 @@
+{
+  "called_by": [],
+  "calls": [
+    {
+      "confidence": "external",
+      "target": "external:ValueError"
+    }
+  ],
+  "decorators": [],
+  "doc": {
+    "description": "Offline documentation generated from the function facts for compute_wait_seconds.",
+    "example": null,
+    "interpretation_notes": [
+      "This description is limited to deterministic source facts."
+    ],
+    "notes": [
+      "Generated without an AI provider."
+    ],
+    "parameters": [
+      {
+        "description": "Declared parameter.",
+        "name": "tokens",
+        "type": "float"
+      },
+      {
+        "description": "Declared parameter.",
+        "name": "cost",
+        "type": "float"
+      },
+      {
+        "description": "Declared parameter.",
+        "name": "rate",
+        "type": "float"
+      }
+    ],
+    "raises": [
+      {
+        "description": "Raised by the analyzed source.",
+        "type": "ValueError('rate must be positive')"
+      }
+    ],
+    "returns": {
+      "type": "float"
+    },
+    "side_effects": [],
+    "summary": "Function compute_wait_seconds."
+  },
+  "doc_tier": "offline",
+  "end_line": 15,
+  "existing_docstring": "Return seconds to wait before cost tokens are available.",
+  "facts": {
+    "complexity": 3,
+    "decorators": [],
+    "existing_docstring": "Return seconds to wait before cost tokens are available.",
+    "is_async": false,
+    "local_names": [
+      "ValueError",
+      "cost",
+      "float",
+      "rate",
+      "tokens"
+    ],
+    "parameters": [
+      {
+        "annotation": "float",
+        "default": null,
+        "kind": "positional_or_keyword",
+        "name": "tokens"
+      },
+      {
+        "annotation": "float",
+        "default": null,
+        "kind": "positional_or_keyword",
+        "name": "cost"
+      },
+      {
+        "annotation": "float",
+        "default": null,
+        "kind": "positional_or_keyword",
+        "name": "rate"
+      }
+    ],
+    "raises": [
+      "ValueError('rate must be positive')"
+    ],
+    "returns_annotation": "float"
+  },
+  "file": "pasted.py",
+  "grounding": {
+    "badge": "green",
+    "issues": [],
+    "score": 1.0
+  },
+  "id": "pasted.py::compute_wait_seconds",
+  "is_entry_point": false,
+  "kind": "function",
+  "name": "compute_wait_seconds",
+  "params": [
+    {
+      "annotation": "float",
+      "default": null,
+      "kind": "positional_or_keyword",
+      "name": "tokens"
+    },
+    {
+      "annotation": "float",
+      "default": null,
+      "kind": "positional_or_keyword",
+      "name": "cost"
+    },
+    {
+      "annotation": "float",
+      "default": null,
+      "kind": "positional_or_keyword",
+      "name": "rate"
+    }
+  ],
+  "provenance": {
+    "cache_hit": false,
+    "commit": null,
+    "model": null,
+    "prompt_version": null,
+    "provider": "offline"
+  },
+  "qualified_name": "compute_wait_seconds",
+  "returns_annotation": "float",
+  "signature": "def compute_wait_seconds(tokens: float, cost: float, rate: float) -> float",
+  "source_hash": "0f3c1a8043eceb2817aaa2c8a4282d671ba1dd94eba6e535793c2c81fe3af442",
+  "start_line": 9
+}

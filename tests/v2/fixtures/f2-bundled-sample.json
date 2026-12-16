@@ -1,0 +1,1201 @@
+{
+  "job": {
+    "job_id": "7f3c9a12-4b8e-4d21-9c6a-1e8f5b2d4a01",
+    "status": "done",
+    "stage": "assemble",
+    "progress": {
+      "done": 12,
+      "total": 12
+    },
+    "cache_hits": 3,
+    "providers": {
+      "gemini": 7,
+      "groq": 2
+    },
+    "degraded_count": 0,
+    "done": true,
+    "next_poll_ms": 0,
+    "created_at": "2026-12-16T13:10:00Z",
+    "expires_at": "2026-12-30T13:10:00Z",
+    "source": {
+      "kind": "github",
+      "label": "acme/taskflow"
+    },
+    "mode": "standard",
+    "owner": "me",
+    "warnings": [
+      {
+        "code": "SECRETS_REDACTED",
+        "count": 2
+      }
+    ]
+  },
+  "tree": {
+    "root": {
+      "id": "taskflow",
+      "kind": "project",
+      "name": "taskflow",
+      "doc_status": "ready",
+      "children": [
+        {
+          "id": "taskflow/__init__.py",
+          "kind": "module",
+          "name": "__init__.py",
+          "qualified_name": "taskflow.__init__",
+          "path": "taskflow/__init__.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "taskflow/__init__.py::create_app",
+              "kind": "function",
+              "name": "create_app",
+              "qualified_name": "taskflow.create_app",
+              "path": "taskflow/__init__.py",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "taskflow/config.py",
+          "kind": "module",
+          "name": "config.py",
+          "qualified_name": "taskflow.config",
+          "path": "taskflow/config.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "taskflow/config.py::Settings",
+              "kind": "class",
+              "name": "Settings",
+              "qualified_name": "taskflow.config.Settings",
+              "path": "taskflow/config.py",
+              "doc_status": "ready",
+              "children": []
+            },
+            {
+              "id": "taskflow/config.py::load_settings",
+              "kind": "function",
+              "name": "load_settings",
+              "qualified_name": "taskflow.config.load_settings",
+              "path": "taskflow/config.py",
+              "doc_status": "ready",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "taskflow/limiter.py",
+          "kind": "module",
+          "name": "limiter.py",
+          "qualified_name": "taskflow.limiter",
+          "path": "taskflow/limiter.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "taskflow/limiter.py::TokenBucket",
+              "kind": "class",
+              "name": "TokenBucket",
+              "qualified_name": "taskflow.limiter.TokenBucket",
+              "path": "taskflow/limiter.py",
+              "doc_status": "ready",
+              "children": [
+                {
+                  "id": "taskflow/limiter.py::TokenBucket.consume",
+                  "kind": "method",
+                  "name": "consume",
+                  "qualified_name": "taskflow.limiter.TokenBucket.consume",
+                  "path": "taskflow/limiter.py",
+                  "doc_status": "ready",
+                  "children": []
+                },
+                {
+                  "id": "taskflow/limiter.py::TokenBucket.refill",
+                  "kind": "method",
+                  "name": "refill",
+                  "qualified_name": "taskflow.limiter.TokenBucket.refill",
+                  "path": "taskflow/limiter.py",
+                  "doc_status": "degraded",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taskflow/storage.py",
+          "kind": "module",
+          "name": "storage.py",
+          "qualified_name": "taskflow.storage",
+          "path": "taskflow/storage.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "taskflow/storage.py::JobStore",
+              "kind": "class",
+              "name": "JobStore",
+              "qualified_name": "taskflow.storage.JobStore",
+              "path": "taskflow/storage.py",
+              "doc_status": "ready",
+              "children": [
+                {
+                  "id": "taskflow/storage.py::JobStore.save",
+                  "kind": "method",
+                  "name": "save",
+                  "qualified_name": "taskflow.storage.JobStore.save",
+                  "path": "taskflow/storage.py",
+                  "doc_status": "ready",
+                  "children": []
+                },
+                {
+                  "id": "taskflow/storage.py::JobStore.load",
+                  "kind": "method",
+                  "name": "load",
+                  "qualified_name": "taskflow.storage.JobStore.load",
+                  "path": "taskflow/storage.py",
+                  "doc_status": "ready",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taskflow/worker.py",
+          "kind": "module",
+          "name": "worker.py",
+          "qualified_name": "taskflow.worker",
+          "path": "taskflow/worker.py",
+          "doc_status": "ready",
+          "children": [
+            {
+              "id": "taskflow/worker.py::Worker",
+              "kind": "class",
+              "name": "Worker",
+              "qualified_name": "taskflow.worker.Worker",
+              "path": "taskflow/worker.py",
+              "doc_status": "ready",
+              "children": [
+                {
+                  "id": "taskflow/worker.py::Worker.dispatch",
+                  "kind": "method",
+                  "name": "dispatch",
+                  "qualified_name": "taskflow.worker.Worker.dispatch",
+                  "path": "taskflow/worker.py",
+                  "doc_status": "ready",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "taskflow/worker.py::legacy_cleanup",
+              "kind": "function",
+              "name": "legacy_cleanup",
+              "qualified_name": "taskflow.worker.legacy_cleanup",
+              "path": "taskflow/worker.py",
+              "doc_status": "degraded",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "taskflow/config.py::Settings",
+        "kind": "class",
+        "name": "Settings",
+        "rank": 0.142,
+        "level": 0
+      },
+      {
+        "id": "taskflow/config.py::load_settings",
+        "kind": "function",
+        "name": "load_settings",
+        "rank": 0.118,
+        "level": 1
+      },
+      {
+        "id": "taskflow/storage.py::JobStore",
+        "kind": "class",
+        "name": "JobStore",
+        "rank": 0.125,
+        "level": 0
+      },
+      {
+        "id": "taskflow/storage.py::JobStore.save",
+        "kind": "method",
+        "name": "JobStore.save",
+        "rank": 0.134,
+        "level": 0
+      },
+      {
+        "id": "taskflow/storage.py::JobStore.load",
+        "kind": "method",
+        "name": "JobStore.load",
+        "rank": 0.088,
+        "level": 0
+      },
+      {
+        "id": "taskflow/limiter.py::TokenBucket",
+        "kind": "class",
+        "name": "TokenBucket",
+        "rank": 0.109,
+        "level": 1
+      },
+      {
+        "id": "taskflow/limiter.py::TokenBucket.refill",
+        "kind": "method",
+        "name": "TokenBucket.refill",
+        "rank": 0.072,
+        "level": 0
+      },
+      {
+        "id": "taskflow/limiter.py::TokenBucket.consume",
+        "kind": "method",
+        "name": "TokenBucket.consume",
+        "rank": 0.165,
+        "level": 1
+      },
+      {
+        "id": "taskflow/worker.py::Worker",
+        "kind": "class",
+        "name": "Worker",
+        "rank": 0.151,
+        "level": 2
+      },
+      {
+        "id": "taskflow/worker.py::Worker.dispatch",
+        "kind": "method",
+        "name": "Worker.dispatch",
+        "rank": 0.184,
+        "level": 2
+      },
+      {
+        "id": "taskflow/__init__.py::create_app",
+        "kind": "function",
+        "name": "create_app",
+        "rank": 0.095,
+        "level": 3
+      },
+      {
+        "id": "taskflow/worker.py::legacy_cleanup",
+        "kind": "function",
+        "name": "legacy_cleanup",
+        "rank": 0.021,
+        "level": 0
+      }
+    ],
+    "edges": [
+      {
+        "source": "taskflow/__init__.py::create_app",
+        "target": "taskflow/config.py::load_settings",
+        "type": "calls",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/__init__.py::create_app",
+        "target": "taskflow/worker.py::Worker",
+        "type": "instantiates",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/config.py::load_settings",
+        "target": "taskflow/config.py::Settings",
+        "type": "instantiates",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/worker.py::Worker",
+        "target": "taskflow/limiter.py::TokenBucket",
+        "type": "instantiates",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/worker.py::Worker",
+        "target": "taskflow/storage.py::JobStore",
+        "type": "instantiates",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/worker.py::Worker.dispatch",
+        "target": "taskflow/limiter.py::TokenBucket.consume",
+        "type": "calls",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/worker.py::Worker.dispatch",
+        "target": "taskflow/storage.py::JobStore.save",
+        "type": "calls",
+        "confidence": "ambiguous"
+      },
+      {
+        "source": "taskflow/limiter.py::TokenBucket.consume",
+        "target": "taskflow/limiter.py::TokenBucket.refill",
+        "type": "calls",
+        "confidence": "resolved"
+      },
+      {
+        "source": "taskflow/limiter.py::TokenBucket.consume",
+        "target": "taskflow/worker.py::Worker.dispatch",
+        "type": "calls",
+        "confidence": "ambiguous"
+      }
+    ],
+    "cycles": [
+      [
+        "taskflow/worker.py::Worker.dispatch",
+        "taskflow/limiter.py::TokenBucket.consume"
+      ]
+    ]
+  },
+  "symbols": {
+    "taskflow/__init__.py::create_app": {
+      "id": "taskflow/__init__.py::create_app",
+      "kind": "function",
+      "qualified_name": "taskflow.create_app",
+      "file": "taskflow/__init__.py",
+      "start_line": 12,
+      "end_line": 34,
+      "signature": "def create_app(env: str = 'production') -> Worker",
+      "params": [
+        {
+          "name": "env",
+          "annotation": "str",
+          "default": "'production'",
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "Worker",
+      "decorators": [],
+      "existing_docstring": "Initialize application settings and return a configured Worker.",
+      "doc": {
+        "summary": "Constructs and returns a configured Worker instance for the target environment.",
+        "description": "Loads runtime configuration via `load_settings`, initializes a `JobStore` and `TokenBucket`, and wires them into a `Worker` instance ready to dispatch tasks.",
+        "parameters": [
+          {
+            "name": "env",
+            "type": "str",
+            "description": "Target runtime environment name, defaulting to `'production'`."
+          }
+        ],
+        "returns": "A configured `Worker` bound to the loaded `Settings`.",
+        "raises": [
+          "ValueError: Raised by `load_settings` if required environment variables are missing."
+        ],
+        "side_effects": [
+          "Reads process environment variables."
+        ],
+        "notes": "Entry point for CLI and WSGI runners.",
+        "example": "from taskflow import create_app\n\nworker = create_app(env=\"staging\")\nworker.dispatch(\"job-42\", {\"kind\": \"index\"})",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.96,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": true,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "taskflow/config.py::load_settings",
+          "confidence": "resolved"
+        },
+        {
+          "target": "taskflow/worker.py::Worker",
+          "confidence": "resolved"
+        }
+      ],
+      "called_by": [],
+      "rank": 0.095,
+      "is_entry_point": true
+    },
+    "taskflow/config.py::Settings": {
+      "id": "taskflow/config.py::Settings",
+      "kind": "class",
+      "qualified_name": "taskflow.config.Settings",
+      "file": "taskflow/config.py",
+      "start_line": 8,
+      "end_line": 24,
+      "signature": "class Settings",
+      "params": [],
+      "returns_annotation": null,
+      "decorators": [
+        "dataclass(frozen=True)"
+      ],
+      "existing_docstring": "Immutable runtime configuration for taskflow.",
+      "doc": {
+        "summary": "Immutable dataclass holding concurrency, rate-limit, and storage settings.",
+        "description": "Defines the validated configuration fields consumed by `Worker`, `TokenBucket`, and `JobStore`.",
+        "parameters": [],
+        "returns": null,
+        "raises": [],
+        "side_effects": [],
+        "notes": "Frozen dataclass; instantiate via `load_settings`.",
+        "example": "settings = Settings(max_concurrency=4, rate_per_sec=10.0, db_url=\"sqlite:///jobs.db\")",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.94,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": true,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [],
+      "called_by": [
+        {
+          "source": "taskflow/config.py::load_settings",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.142,
+      "is_entry_point": false
+    },
+    "taskflow/config.py::load_settings": {
+      "id": "taskflow/config.py::load_settings",
+      "kind": "function",
+      "qualified_name": "taskflow.config.load_settings",
+      "file": "taskflow/config.py",
+      "start_line": 27,
+      "end_line": 49,
+      "signature": "def load_settings(env: str = 'production') -> Settings",
+      "params": [
+        {
+          "name": "env",
+          "annotation": "str",
+          "default": "'production'",
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "Settings",
+      "decorators": [],
+      "existing_docstring": null,
+      "doc": {
+        "summary": "Reads environment variables and constructs a validated `Settings` object.",
+        "description": "Parses `TASKFLOW_MAX_CONCURRENCY`, `TASKFLOW_RATE_PER_SEC`, and `TASKFLOW_DB_URL` from `os.environ`, applying defaults when non-production.",
+        "parameters": [
+          {
+            "name": "env",
+            "type": "str",
+            "description": "Environment profile used to select fallback defaults."
+          }
+        ],
+        "returns": "Validated `Settings` instance.",
+        "raises": [
+          "ValueError: If `TASKFLOW_DB_URL` is empty in production or numeric bounds are invalid."
+        ],
+        "side_effects": [
+          "Reads `os.environ`."
+        ],
+        "notes": null,
+        "example": "settings = load_settings(\"local\")",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.91,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "groq",
+        "model": "llama-3.3-70b-versatile",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "taskflow/config.py::Settings",
+          "confidence": "resolved"
+        },
+        {
+          "target": "os.getenv",
+          "confidence": "external"
+        }
+      ],
+      "called_by": [
+        {
+          "source": "taskflow/__init__.py::create_app",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.118,
+      "is_entry_point": false
+    },
+    "taskflow/limiter.py::TokenBucket": {
+      "id": "taskflow/limiter.py::TokenBucket",
+      "kind": "class",
+      "qualified_name": "taskflow.limiter.TokenBucket",
+      "file": "taskflow/limiter.py",
+      "start_line": 6,
+      "end_line": 58,
+      "signature": "class TokenBucket(capacity: float, rate_per_sec: float)",
+      "params": [
+        {
+          "name": "capacity",
+          "annotation": "float",
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "rate_per_sec",
+          "annotation": "float",
+          "default": null,
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": null,
+      "decorators": [],
+      "existing_docstring": "Monotonic-clock token bucket rate limiter.",
+      "doc": {
+        "summary": "Tracks available burst capacity and refills tokens at a steady per-second rate.",
+        "description": "Uses `time.monotonic()` to avoid wall-clock skew when computing elapsed token accumulation.",
+        "parameters": [
+          {
+            "name": "capacity",
+            "type": "float",
+            "description": "Maximum burst tokens stored in the bucket."
+          },
+          {
+            "name": "rate_per_sec",
+            "type": "float",
+            "description": "Sustained token refill rate per second."
+          }
+        ],
+        "returns": null,
+        "raises": [
+          "ValueError: If capacity or rate_per_sec is non-positive."
+        ],
+        "side_effects": [],
+        "notes": "Not thread-safe without external locking.",
+        "example": "bucket = TokenBucket(capacity=10.0, rate_per_sec=2.0)\nif bucket.consume(1.0):\n    run_task()",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.89,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [],
+      "called_by": [
+        {
+          "source": "taskflow/worker.py::Worker",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.109,
+      "is_entry_point": false
+    },
+    "taskflow/limiter.py::TokenBucket.consume": {
+      "id": "taskflow/limiter.py::TokenBucket.consume",
+      "kind": "method",
+      "qualified_name": "taskflow.limiter.TokenBucket.consume",
+      "file": "taskflow/limiter.py",
+      "start_line": 24,
+      "end_line": 44,
+      "signature": "def consume(self, cost: float = 1.0) -> bool",
+      "params": [
+        {
+          "name": "self",
+          "annotation": null,
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "cost",
+          "annotation": "float",
+          "default": "1.0",
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "bool",
+      "decorators": [],
+      "existing_docstring": "Attempt to deduct cost tokens from the bucket.",
+      "doc": {
+        "summary": "Refills the bucket up to the current timestamp and deducts `cost` tokens if available.",
+        "description": "Calls `self.refill(now)` first, then checks whether `self.tokens >= cost`. If sufficient tokens exist, deducts `cost` and returns `True`; otherwise triggers a deferred retry callback on `Worker.dispatch` and returns `False`.",
+        "parameters": [
+          {
+            "name": "cost",
+            "type": "float",
+            "description": "Token cost required for the operation."
+          }
+        ],
+        "returns": "`True` when tokens were deducted; `False` when rate limited.",
+        "raises": [],
+        "side_effects": [
+          "Mutates `self.tokens` and `self.updated_at`."
+        ],
+        "notes": "Forms a call cycle with `Worker.dispatch` via retry scheduling.",
+        "example": "allowed = bucket.consume(cost=2.0)",
+        "interpretation_notes": "Callee link to Worker.dispatch is ambiguous due to dynamic callback registration."
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.76,
+        "badge": "amber",
+        "issues": [
+          "Dynamic callback to Worker.dispatch could not be statically resolved with full confidence."
+        ]
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "taskflow/limiter.py::TokenBucket.refill",
+          "confidence": "resolved"
+        },
+        {
+          "target": "taskflow/worker.py::Worker.dispatch",
+          "confidence": "ambiguous"
+        },
+        {
+          "target": "time.monotonic",
+          "confidence": "external"
+        }
+      ],
+      "called_by": [
+        {
+          "source": "taskflow/worker.py::Worker.dispatch",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.165,
+      "is_entry_point": false
+    },
+    "taskflow/limiter.py::TokenBucket.refill": {
+      "id": "taskflow/limiter.py::TokenBucket.refill",
+      "kind": "method",
+      "qualified_name": "taskflow.limiter.TokenBucket.refill",
+      "file": "taskflow/limiter.py",
+      "start_line": 46,
+      "end_line": 58,
+      "signature": "def refill(self, now: float) -> None",
+      "params": [
+        {
+          "name": "self",
+          "annotation": null,
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "now",
+          "annotation": "float",
+          "default": null,
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "None",
+      "decorators": [],
+      "existing_docstring": null,
+      "doc": {
+        "summary": "Offline summary: method `refill(self, now: float) -> None` in `taskflow/limiter.py`.",
+        "description": "Generated deterministically from AST facts because AI explanation was unavailable or failed verification.",
+        "parameters": [
+          {
+            "name": "now",
+            "type": "float",
+            "description": "Parameter `now`."
+          }
+        ],
+        "returns": "None",
+        "raises": [],
+        "side_effects": [],
+        "notes": "Offline tier fallback.",
+        "example": null,
+        "interpretation_notes": "Generated from static AST facts only."
+      },
+      "doc_tier": "offline",
+      "grounding": {
+        "score": 0.55,
+        "badge": "red",
+        "issues": [
+          "Offline fallback: LLM provider timed out after 3 attempts."
+        ]
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": "ast-facts-v1",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [],
+      "called_by": [
+        {
+          "source": "taskflow/limiter.py::TokenBucket.consume",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.072,
+      "is_entry_point": false
+    },
+    "taskflow/storage.py::JobStore": {
+      "id": "taskflow/storage.py::JobStore",
+      "kind": "class",
+      "qualified_name": "taskflow.storage.JobStore",
+      "file": "taskflow/storage.py",
+      "start_line": 9,
+      "end_line": 54,
+      "signature": "class JobStore(db_url: str)",
+      "params": [
+        {
+          "name": "db_url",
+          "annotation": "str",
+          "default": null,
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": null,
+      "decorators": [],
+      "existing_docstring": "Persists task payloads to local JSON or SQLite storage.",
+      "doc": {
+        "summary": "Provides save and load operations for serialized task payloads.",
+        "description": "Manages connection lifecycle and atomic writes for task state snapshots.",
+        "parameters": [
+          {
+            "name": "db_url",
+            "type": "str",
+            "description": "Connection string or file path for job storage."
+          }
+        ],
+        "returns": null,
+        "raises": [],
+        "side_effects": [
+          "Writes to local storage."
+        ],
+        "notes": null,
+        "example": "store = JobStore(\"sqlite:///jobs.db\")",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.92,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": true,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [],
+      "called_by": [
+        {
+          "source": "taskflow/worker.py::Worker",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.125,
+      "is_entry_point": false
+    },
+    "taskflow/storage.py::JobStore.save": {
+      "id": "taskflow/storage.py::JobStore.save",
+      "kind": "method",
+      "qualified_name": "taskflow.storage.JobStore.save",
+      "file": "taskflow/storage.py",
+      "start_line": 22,
+      "end_line": 39,
+      "signature": "def save(self, job_id: str, payload: dict) -> None",
+      "params": [
+        {
+          "name": "self",
+          "annotation": null,
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "job_id",
+          "annotation": "str",
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "payload",
+          "annotation": "dict",
+          "default": null,
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "None",
+      "decorators": [],
+      "existing_docstring": null,
+      "doc": {
+        "summary": "Serializes and writes a job payload under `job_id`.",
+        "description": "Encodes `payload` as JSON and upserts the record in the backing store.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "type": "str",
+            "description": "Unique job identifier."
+          },
+          {
+            "name": "payload",
+            "type": "dict",
+            "description": "JSON-serializable task payload."
+          }
+        ],
+        "returns": "None",
+        "raises": [
+          "TypeError: If `payload` contains non-JSON-serializable objects."
+        ],
+        "side_effects": [
+          "Persists record to storage."
+        ],
+        "notes": null,
+        "example": "store.save(\"job-1\", {\"status\": \"queued\"})",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.9,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "groq",
+        "model": "llama-3.3-70b-versatile",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "json.dumps",
+          "confidence": "external"
+        }
+      ],
+      "called_by": [
+        {
+          "source": "taskflow/worker.py::Worker.dispatch",
+          "confidence": "ambiguous"
+        }
+      ],
+      "rank": 0.134,
+      "is_entry_point": false
+    },
+    "taskflow/storage.py::JobStore.load": {
+      "id": "taskflow/storage.py::JobStore.load",
+      "kind": "method",
+      "qualified_name": "taskflow.storage.JobStore.load",
+      "file": "taskflow/storage.py",
+      "start_line": 41,
+      "end_line": 54,
+      "signature": "def load(self, job_id: str) -> dict",
+      "params": [
+        {
+          "name": "self",
+          "annotation": null,
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "job_id",
+          "annotation": "str",
+          "default": null,
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "dict",
+      "decorators": [],
+      "existing_docstring": null,
+      "doc": {
+        "summary": "Loads and deserializes a stored job payload by `job_id`.",
+        "description": "Queries the backing store for `job_id` and returns the parsed dictionary.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "type": "str",
+            "description": "Unique job identifier."
+          }
+        ],
+        "returns": "Deserialized payload dictionary.",
+        "raises": [
+          "KeyError: If `job_id` is not found in storage."
+        ],
+        "side_effects": [],
+        "notes": null,
+        "example": "data = store.load(\"job-1\")",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.93,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": true,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "json.loads",
+          "confidence": "external"
+        }
+      ],
+      "called_by": [],
+      "rank": 0.088,
+      "is_entry_point": false
+    },
+    "taskflow/worker.py::Worker": {
+      "id": "taskflow/worker.py::Worker",
+      "kind": "class",
+      "qualified_name": "taskflow.worker.Worker",
+      "file": "taskflow/worker.py",
+      "start_line": 10,
+      "end_line": 72,
+      "signature": "class Worker(settings: Settings)",
+      "params": [
+        {
+          "name": "settings",
+          "annotation": "Settings",
+          "default": null,
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": null,
+      "decorators": [],
+      "existing_docstring": "Coordinates rate-limited task execution and persistence.",
+      "doc": {
+        "summary": "Orchestrates task dispatch using a `TokenBucket` limiter and `JobStore` persistence.",
+        "description": "Initializes rate limiting and storage backends from `Settings` and exposes `dispatch` for callers.",
+        "parameters": [
+          {
+            "name": "settings",
+            "type": "Settings",
+            "description": "Validated application settings."
+          }
+        ],
+        "returns": null,
+        "raises": [],
+        "side_effects": [],
+        "notes": null,
+        "example": "worker = Worker(load_settings())",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.95,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "taskflow/limiter.py::TokenBucket",
+          "confidence": "resolved"
+        },
+        {
+          "target": "taskflow/storage.py::JobStore",
+          "confidence": "resolved"
+        }
+      ],
+      "called_by": [
+        {
+          "source": "taskflow/__init__.py::create_app",
+          "confidence": "resolved"
+        }
+      ],
+      "rank": 0.151,
+      "is_entry_point": false
+    },
+    "taskflow/worker.py::Worker.dispatch": {
+      "id": "taskflow/worker.py::Worker.dispatch",
+      "kind": "method",
+      "qualified_name": "taskflow.worker.Worker.dispatch",
+      "file": "taskflow/worker.py",
+      "start_line": 24,
+      "end_line": 72,
+      "signature": "def dispatch(self, task_id: str, payload: dict, priority: int = 0) -> str",
+      "params": [
+        {
+          "name": "self",
+          "annotation": null,
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "task_id",
+          "annotation": "str",
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "payload",
+          "annotation": "dict",
+          "default": null,
+          "kind": "positional_or_keyword"
+        },
+        {
+          "name": "priority",
+          "annotation": "int",
+          "default": "0",
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "str",
+      "decorators": [],
+      "existing_docstring": "Validate, rate-limit, and persist a task for execution.",
+      "doc": {
+        "summary": "Validates and rate-limits an incoming task before persisting it to `JobStore`.",
+        "description": "Acquires a token via `TokenBucket.consume`. When permitted, persists the task via `JobStore.save` and returns `'queued'`. Otherwise returns `'throttled'`.",
+        "parameters": [
+          {
+            "name": "task_id",
+            "type": "str",
+            "description": "Unique identifier for the dispatched task."
+          },
+          {
+            "name": "payload",
+            "type": "dict",
+            "description": "Arbitrary task data dictionary."
+          },
+          {
+            "name": "priority",
+            "type": "int",
+            "description": "Optional dispatch priority, defaulting to `0`."
+          }
+        ],
+        "returns": "Status string: `'queued'` or `'throttled'`.",
+        "raises": [
+          "ValueError: If `task_id` is empty."
+        ],
+        "side_effects": [
+          "Consumes rate-limit tokens and writes to `JobStore`."
+        ],
+        "notes": "Central hotspot in the call graph.",
+        "example": "status = worker.dispatch(\"task-99\", {\"action\": \"sync\"}, priority=1)",
+        "interpretation_notes": null
+      },
+      "doc_tier": "ai",
+      "grounding": {
+        "score": 0.97,
+        "badge": "green",
+        "issues": []
+      },
+      "provenance": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [
+        {
+          "target": "taskflow/limiter.py::TokenBucket.consume",
+          "confidence": "resolved"
+        },
+        {
+          "target": "taskflow/storage.py::JobStore.save",
+          "confidence": "ambiguous"
+        }
+      ],
+      "called_by": [
+        {
+          "source": "taskflow/limiter.py::TokenBucket.consume",
+          "confidence": "ambiguous"
+        }
+      ],
+      "rank": 0.184,
+      "is_entry_point": true
+    },
+    "taskflow/worker.py::legacy_cleanup": {
+      "id": "taskflow/worker.py::legacy_cleanup",
+      "kind": "function",
+      "qualified_name": "taskflow.worker.legacy_cleanup",
+      "file": "taskflow/worker.py",
+      "start_line": 75,
+      "end_line": 90,
+      "signature": "def legacy_cleanup(days: int = 30) -> int",
+      "params": [
+        {
+          "name": "days",
+          "annotation": "int",
+          "default": "30",
+          "kind": "positional_or_keyword"
+        }
+      ],
+      "returns_annotation": "int",
+      "decorators": [],
+      "existing_docstring": null,
+      "doc": {
+        "summary": "Offline summary: function `legacy_cleanup(days: int = 30) -> int` in `taskflow/worker.py`.",
+        "description": "Generated deterministically from AST facts because AI explanation was unavailable.",
+        "parameters": [
+          {
+            "name": "days",
+            "type": "int",
+            "description": "Parameter `days`."
+          }
+        ],
+        "returns": "int",
+        "raises": [],
+        "side_effects": [],
+        "notes": "No static callers detected; may still be invoked dynamically.",
+        "example": null,
+        "interpretation_notes": "Generated from static AST facts only."
+      },
+      "doc_tier": "offline",
+      "grounding": {
+        "score": 0.5,
+        "badge": "red",
+        "issues": [
+          "Offline fallback: quota or provider limit reached."
+        ]
+      },
+      "provenance": {
+        "provider": "offline",
+        "model": "ast-facts-v1",
+        "cache_hit": false,
+        "prompt_version": "v1",
+        "commit": "a1b2c3d"
+      },
+      "calls": [],
+      "called_by": [],
+      "rank": 0.021,
+      "is_entry_point": false
+    }
+  }
+}
