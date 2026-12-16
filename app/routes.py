@@ -19,7 +19,7 @@ from app.llm.router import build_router
 from app.pipeline.executor import PipelineExecutor
 from app.ratelimit import TokenBucketLimiter
 from app.security import client_fingerprint
-from app.render.export import export_html, export_json, export_markdown
+from app.render.export import export_json
 from app.render.mermaid import render_mermaid
 from app.render.offline import document_symbols, render_overview, render_tree
 
@@ -31,8 +31,14 @@ api_bp = Blueprint("api", __name__)
 def _quality_before_request():
     if request.path.endswith("/health"):
         return None
-    limiter = current_app.extensions.setdefault("rate_limiter", TokenBucketLimiter())
-    allowed, limit, remaining, reset = limiter.consume(client_fingerprint(request))
+    settings = current_app.config["CODESCRIBE"]
+    key = client_fingerprint(request, settings.ip_hash_salt)
+    store = current_app.extensions.get("codescribe_store")
+    if store is not None and store.__class__.__name__ == "PostgresStore":
+        allowed, limit, remaining, reset = store.consume_rate_limit(key)
+    else:
+        limiter = current_app.extensions.setdefault("rate_limiter", TokenBucketLimiter())
+        allowed, limit, remaining, reset = limiter.consume(key)
     g.rate_limit = (limit, remaining, reset)
     if not allowed:
         raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(time.monotonic())))
@@ -81,6 +87,14 @@ def health():
     )
 
 
+@api_bp.get("/status")
+def status():
+    metrics = current_app.extensions.get("codescribe_metrics")
+    if metrics is None:
+        return jsonify({"window": "24h", "jobs": 0, "cache_hit_ratio": 0.0, "provider_mix": {}, "latency_ms": {"p50": 0, "p95": 0}, "degraded_share": 0.0, "error_rate": 0.0, "cost_estimate_usd": 0.0})
+    return jsonify(metrics.snapshot())
+
+
 def _store():
     store = current_app.extensions.get("codescribe_store")
     if store is None or not (hasattr(store, "jobs") or hasattr(store, "get_job")):
@@ -127,6 +141,7 @@ def _audit(action: str, actor: str, target: str | None = None, detail: dict | No
 
 @api_bp.post("/analyze")
 def analyze():
+    started = time.perf_counter()
     is_multipart = bool(request.files)
     body = request.get_json(silent=True) or {} if not is_multipart else {}
     idem_key = request.headers.get("Idempotency-Key")
@@ -193,6 +208,10 @@ def analyze():
         quota = current_app.extensions.get("codescribe_quota")
         if quota is not None and not quota.consume_standard_job(user):
             raise ProblemError("QUOTA_EXCEEDED", "The daily standard-job quota has been reached.")
+    elif not user.signed_in:
+        quota = current_app.extensions.get("codescribe_quota")
+        if quota is not None and not quota.consume_anonymous_quick_job(client_fingerprint(request, settings.ip_hash_salt)):
+            raise ProblemError("QUOTA_EXCEEDED", "The daily anonymous quick-job quota has been reached.")
     graph = analyze_graph(analysis.edges, analysis.symbols)
     docs = document_symbols(analysis.symbols)
     job_id = str(uuid4())
@@ -216,6 +235,9 @@ def analyze():
         "source": {"kind": kind, "label": source.get("url", "pasted.py"), "commit_sha": commit_sha},
     }
     _store().save_job(job)
+    metrics = current_app.extensions.get("codescribe_metrics")
+    if metrics is not None:
+        metrics.record_job(status=job["status"], latency_ms=round((time.perf_counter() - started) * 1000), degraded=bool(warnings))
     response = jsonify(_payload(job))
     response.status_code = 200 if mode == "quick" else 202
     if idem_key and idem_scope:
@@ -234,7 +256,7 @@ def advance(job_id: str):
     settings = current_app.config["CODESCRIBE"]
     executor = current_app.extensions.get("pipeline_executor")
     if executor is None:
-        executor = PipelineExecutor(router=build_router(settings))
+        executor = PipelineExecutor(router=build_router(settings), metrics=current_app.extensions.get("codescribe_metrics"), fault_inject=settings.fault_inject)
         current_app.extensions["pipeline_executor"] = executor
     try:
         value = executor.advance(job, budget_seconds=settings.advance_budget_seconds, max_attempts=settings.max_attempts, overload_max_leased=settings.overload_max_leased)
@@ -242,6 +264,9 @@ def advance(job_id: str):
         if str(exc) == "OVERLOADED":
             raise ProblemError("OVERLOADED", "The executor is temporarily full.", retry_after_seconds=1) from exc
         raise
+    metrics = current_app.extensions.get("codescribe_metrics")
+    if metrics is not None and value.get("done"):
+        metrics.record_job(status=value.get("status", "done"), latency_ms=0, degraded=bool(value.get("degraded_count")))
     return jsonify(value)
 
 
@@ -338,13 +363,19 @@ def get_overview(job_id: str):
 def get_export(job_id: str):
     job = _job(job_id)
     value = {"overview": job["overview"], "symbols": job["analysis"]["symbols"], "graph": job["graph"], "docs": job["docs"]}
+    value["diagrams"] = [
+        render_mermaid(job["analysis"]["symbols"], job["analysis"]["edges"], diagram_type)
+        for diagram_type in ("architecture", "callflow", "class")
+    ]
     format_name = request.args.get("format", "json")
     if format_name == "json":
         return Response(export_json(value), mimetype="application/json", headers={"Content-Disposition": f"attachment; filename={job_id}.json"})
     if format_name == "md":
-        return Response(export_markdown(value), mimetype="text/markdown", headers={"Content-Disposition": f"attachment; filename={job_id}.md"})
+        from app.render.export import export_bundle
+        return Response(export_bundle(value), mimetype="application/zip", headers={"Content-Disposition": f"attachment; filename={job_id}-docs.zip"})
     if format_name == "html":
-        return Response(export_html(value), mimetype="text/html", headers={"Content-Disposition": f"attachment; filename={job_id}.html"})
+        from app.render.export import export_bundle
+        return Response(export_bundle(value, html_mode=True), mimetype="application/zip", headers={"Content-Disposition": f"attachment; filename={job_id}-html.zip"})
     raise ProblemError("UNSUPPORTED_SOURCE", "The requested export format is unsupported.")
 
 

@@ -1,0 +1,7 @@
+[
+  {"name": "flask", "url": "https://github.com/pallets/flask", "commit_sha": "49943b5", "license": "BSD-3-Clause"},
+  {"name": "requests", "url": "https://github.com/psf/requests", "commit_sha": "6e83187", "license": "Apache-2.0"},
+  {"name": "pytest", "url": "https://github.com/pytest-dev/pytest", "commit_sha": "a403109", "license": "MIT"},
+  {"name": "click", "url": "https://github.com/pallets/click", "commit_sha": "cf19179", "license": "BSD-3-Clause"},
+  {"name": "cython", "url": "https://github.com/cython/cython", "commit_sha": "c4f06c5", "license": "Apache-2.0"}
+]

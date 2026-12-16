@@ -9,6 +9,7 @@ cannot process a symbol twice.
 from __future__ import annotations
 
 import hashlib
+import json
 import threading
 import time
 from collections.abc import Callable
@@ -16,15 +17,19 @@ from typing import Any
 
 from app.llm.prompts import PROMPT_VERSION, build_prompt, empty_doc, parse_doc_output
 from app.llm.router import Router
+from app.llm.providers import ProviderError
 from app.llm.verifier import verify_or_offline
 from app.pipeline.cache import DocumentCache, cache_key
 
 
 class PipelineExecutor:
-    def __init__(self, *, router: Router | None = None, cache: DocumentCache | None = None, now: Callable[[], float] = time.monotonic) -> None:
+    def __init__(self, *, router: Router | None = None, cache: DocumentCache | None = None, now: Callable[[], float] = time.monotonic, metrics: Any = None, fault_inject: str | None = None) -> None:
         self.router = router
         self.cache = cache or DocumentCache()
         self.now = now
+        self.metrics = metrics
+        self.fault_inject = fault_inject
+        self._fault_symbols = 0
         self._locks: dict[str, threading.RLock] = {}
         self._locks_guard = threading.Lock()
         self._leased = 0
@@ -60,6 +65,10 @@ class PipelineExecutor:
         return min(symbol_id for level, symbol_id in pending if level == minimum)
 
     def _process(self, job: dict[str, Any], symbol_id: str, state: dict[str, Any]) -> None:
+        if self.fault_inject == "db_slow":
+            time.sleep(0.05)
+        if self.fault_inject == "provider_429":
+            raise ProviderError("fault-injected provider rate limit", status_code=429, retryable=False)
         symbol = next(item for item in job["analysis"]["symbols"] if item["id"] == symbol_id)
         dependency_hashes = [job["docs"].get(edge["target"], {}).get("summary", "") for edge in job["analysis"]["edges"] if edge["source"] == symbol_id]
         key = cache_key(symbol.get("source_hash", ""), [hashlib.sha256(value.encode()).hexdigest() for value in dependency_hashes], PROMPT_VERSION)
@@ -73,9 +82,13 @@ class PipelineExecutor:
         facts.update({"file": symbol.get("file"), "qualified_name": symbol.get("qualified_name"), "parameters": symbol.get("params", [])})
         prompt = build_prompt(facts, "")
         if self.router is None:
-            text = empty_doc()["summary"]
+            from app.llm.providers import ProviderResponse
+            response = ProviderResponse(json.dumps(empty_doc()), "offline", "offline", 0)
         else:
-            text = self.router.generate(prompt).text
+            response = self.router.generate(prompt)
+        if self.metrics is not None:
+            self.metrics.record_llm_call(response, job_id=str(job.get("job_id")))
+        text = response.text
         doc, _ = parse_doc_output(text, fallback=lambda: empty_doc("invalid provider output"))
         doc, verification = verify_or_offline(doc, facts)
         if verification.badge == "red":
@@ -92,6 +105,11 @@ class PipelineExecutor:
             started = self.now()
             processed = 0
             while self.now() - started < budget_seconds:
+                if self.fault_inject == "crash_after_n_symbols":
+                    threshold = int(job.get("fault_after_symbols", 1))
+                    if processed >= threshold:
+                        job["status"] = "generating"
+                        raise RuntimeError("FAULT_INJECT crash_after_n_symbols")
                 symbol_id = self._candidate(job)
                 if symbol_id is None:
                     break
@@ -116,6 +134,7 @@ class PipelineExecutor:
                         state["status"] = "pending"
                 finally:
                     self._leased -= 1
+                self._fault_symbols += 1
                 if state["status"] in {"done", "failed"}:
                     job["progress_done"] += 1
                     processed += 1
@@ -140,6 +159,6 @@ class PipelineExecutor:
             }
 
 
-def advance_job(job: dict[str, Any], *, router: Router | None = None, budget_seconds: float = 40.0, max_attempts: int = 3, overload_max_leased: int = 40, executor: PipelineExecutor | None = None) -> dict[str, Any]:
-    worker = executor or PipelineExecutor(router=router)
+def advance_job(job: dict[str, Any], *, router: Router | None = None, budget_seconds: float = 40.0, max_attempts: int = 3, overload_max_leased: int = 40, executor: PipelineExecutor | None = None, fault_inject: str | None = None) -> dict[str, Any]:
+    worker = executor or PipelineExecutor(router=router, fault_inject=fault_inject)
     return worker.advance(job, budget_seconds=budget_seconds, max_attempts=max_attempts, overload_max_leased=overload_max_leased)
