@@ -48,8 +48,8 @@ Tier tags: T0 ship-blocking, T1 quality, T2 evidence.
    ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_export.py -q` -> `1 passed in 3.07s`; JSON downloads, Markdown/HTML are deterministic zip bundles, module/API/diagram files are present, and HTML escapes markup.
 [x] B-16 T1 GET /api/status metrics, llm_calls logging with tokens and estimated cost, cost_estimate_usd.
    ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_status.py -q` -> `1 passed in 2.78s`; status reports jobs/provider mix/latency/error/cost fields, metrics records tokenized provider calls, and Postgres writes `llm_calls` rows.
-[ ] B-17 T1 Fault injection (FAULT_INJECT crash_after_n_symbols, provider_429, db_slow) and the crash test: kill mid-job, resume, each symbol documented exactly once, zero duplicate provider calls.
-   ACCEPT: pytest tests/integration/test_crash_resume.py -q.
+[x] B-17 T1 Fault injection (FAULT_INJECT crash_after_n_symbols, provider_429, db_slow) and the crash test: kill mid-job, resume, each symbol documented exactly once, zero duplicate provider calls.
+  ACCEPT: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_crash_resume.py -q` -> `2 passed in 2.57s`; crash-after-one resumes without duplicate provider calls, provider 429 parks degraded docs, and db-slow injection is available.
 [ ] B-18 T1 Property and robustness tests: random text and random generated Python never crash analyze_files; cache key stability; Python 2 syntax, null bytes, deep nesting, huge lines handled.
    ACCEPT: pytest tests/property -q.
 [ ] B-19 T2 Query-count budget tests (tree, symbols, graph, advance) and EXPLAIN notes for the main queries in docs/PERFORMANCE.md; add indexes where justified.

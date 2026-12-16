@@ -19,7 +19,7 @@ from app.llm.router import build_router
 from app.pipeline.executor import PipelineExecutor
 from app.ratelimit import TokenBucketLimiter
 from app.security import client_fingerprint
-from app.render.export import export_html, export_json, export_markdown
+from app.render.export import export_json
 from app.render.mermaid import render_mermaid
 from app.render.offline import document_symbols, render_overview, render_tree
 
@@ -256,7 +256,7 @@ def advance(job_id: str):
     settings = current_app.config["CODESCRIBE"]
     executor = current_app.extensions.get("pipeline_executor")
     if executor is None:
-        executor = PipelineExecutor(router=build_router(settings))
+        executor = PipelineExecutor(router=build_router(settings), metrics=current_app.extensions.get("codescribe_metrics"), fault_inject=settings.fault_inject)
         current_app.extensions["pipeline_executor"] = executor
     try:
         value = executor.advance(job, budget_seconds=settings.advance_budget_seconds, max_attempts=settings.max_attempts, overload_max_leased=settings.overload_max_leased)
