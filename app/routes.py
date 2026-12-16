@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import io
-import json
 import hashlib
 from uuid import uuid4
 
@@ -351,7 +349,7 @@ def get_export(job_id: str):
 
 @api_bp.delete("/jobs/<job_id>")
 def delete_job(job_id: str):
-    job = _job(job_id)
+    _job(job_id)
     user = current_user()
     _store().delete_job(job_id)
     _audit("delete_job", user.user_id or "anonymous", job_id)
