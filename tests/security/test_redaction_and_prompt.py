@@ -18,9 +18,11 @@ def _synthetic_secrets() -> list[tuple[str, str]]:
         ("postgres", "postgres://" + "dbuser:SuperSecretPass99@db.example.com:5432/appdb"),
         (
             "pem",
-            "-----BEGIN RSA "
-            "PRIVATE KEY-----\nMIIBOgIBAAJBALe3TestKeyMaterial\n-----END RSA "
-            "PRIVATE KEY-----",
+            (
+                "-----BEGIN RSA "
+                "PRIVATE KEY-----\nMIIBOgIBAAJBALe3TestKeyMaterial\n-----END RSA "
+                "PRIVATE KEY-----"
+            ),
         ),
         ("high_entropy_assignment", "api_key = " + "X9kL2mP8qR4vW7zN3bC6yT1fJ5hG0dS"),
     ]
