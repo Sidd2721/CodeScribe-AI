@@ -23,6 +23,18 @@
 - **C-14 Documentation foundations**:
   - Created `docs/ARCHITECTURE.md`, `docs/RUNBOOK.md`, `docs/SLO.md`, `docs/STRUCTURE.md`, and 9 ADRs in `docs/adr/001..009`.
 
+## Mock Mode Checklist (C-04)
+- [x] Analyze screen: Paste / GitHub URL / Zip tabs, Quick/Standard mode selector, privacy notice, sample code loader
+- [x] Progress card: stage, progress bar, cache hits, degraded count, provider breakdown
+- [x] Workspace: searchable tree, keyboard Up/Down nav, doc panel (DOMPurify-sanitized Markdown), grounding badge, verifier issues, evidence strip, export buttons (MD/JSON/HTML)
+- [x] Diagrams: architecture / callflow / class selector, Mermaid `securityLevel: strict`, raw source toggle
+- [x] Insights: coverage before/after, central symbols, entry points, cycles, dead-code candidates, complexity hotspots
+- [x] History & Privacy: job list, open/delete, Export My Data, Erase My Data
+- [x] Status: `/api/health` and `/api/status` 24h metrics
+- [x] Header: auth badge, sign-in/sign-out, light/dark theme toggle
+- [x] Error states: all 16 RFC 9457 error codes wired via `ApiProblemError` + mock simulator
+- [ ] Schema validation of `public/mock/*.json` against `docs/schemas/` (deferred until B-05 is merged)
+
 ## Next 3 Steps
 1. Merge Agent B's latest commits (`B-06..B-08`: `app/db/`, `app/quota.py`, `app/routes.py`, `docs/openapi.yaml`) and re-run `bash scripts/verify_all.sh` and `scripts/smoke.sh`.
 2. Resolve remaining lint/typecheck/pip-audit items (`Flask==3.1.0` -> `3.1.3` or `3.1.1+` per `pip-audit`, B-side ruff/mypy items in `docs/HANDOFF_C_TO_B.md`).
