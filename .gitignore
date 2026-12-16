@@ -1,0 +1,9 @@
+.env
+.env.*
+logs/
+ref/
+__pycache__/
+.venv/
+mutants/
+.mutmut-cache
+node_modules/
