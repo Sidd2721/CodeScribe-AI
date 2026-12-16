@@ -7,8 +7,7 @@ from typing import Any
 
 import httpx
 import jwt
-from clerk_backend_api import Clerk
-from clerk_backend_api.jwks_helpers.authenticaterequest import AuthenticateRequestOptions
+from clerk_backend_api.security import AuthenticateRequestOptions, authenticate_request
 
 from app.errors import ProblemError
 
@@ -42,22 +41,25 @@ def _verify_with_sdk(
     authorized_parties: list[str] | None,
     secret_key: str | None,
 ) -> str:
-    sdk = Clerk(bearer_auth=secret_key or "")
     req_headers = dict(headers)
     req_headers["Authorization"] = f"Bearer {token}"
     httpx_req = httpx.Request(request_method, request_url, headers=req_headers)
     options = AuthenticateRequestOptions(
+        secret_key=secret_key or None,
         jwt_key=_normalize_pem(jwt_key),
         authorized_parties=authorized_parties,
+        accepts_token=["session_token"],
     )
-    state = sdk.authenticate_request(httpx_req, options)
-    if not state.is_signed_in or not state.token:
+    state = authenticate_request(httpx_req, options)
+    if not state.is_signed_in:
         raise ProblemError("UNAUTHENTICATED", "Invalid or expired session token.")
 
-    claims: dict[str, Any] = jwt.decode(
-        state.token,
-        options={"verify_signature": False, "verify_exp": False},
-    )
+    claims: dict[str, Any] = getattr(state, "payload", None) or {}
+    if not claims and getattr(state, "token", None):
+        claims = jwt.decode(
+            state.token,
+            options={"verify_signature": False, "verify_exp": False},
+        )
     sub = claims.get("sub")
     if not isinstance(sub, str) or not sub:
         raise ProblemError("UNAUTHENTICATED", "Session token missing subject.")
