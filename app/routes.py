@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import time
 from uuid import uuid4
 
 from flask import Blueprint, Response, current_app, g, jsonify, request
@@ -30,11 +31,17 @@ api_bp = Blueprint("api", __name__)
 def _quality_before_request():
     if request.path.endswith("/health"):
         return None
-    limiter = current_app.extensions.setdefault("rate_limiter", TokenBucketLimiter())
-    allowed, limit, remaining, reset = limiter.consume(client_fingerprint(request))
+    settings = current_app.config["CODESCRIBE"]
+    key = client_fingerprint(request, settings.ip_hash_salt)
+    store = current_app.extensions.get("codescribe_store")
+    if store is not None and store.__class__.__name__ == "PostgresStore":
+        allowed, limit, remaining, reset = store.consume_rate_limit(key)
+    else:
+        limiter = current_app.extensions.setdefault("rate_limiter", TokenBucketLimiter())
+        allowed, limit, remaining, reset = limiter.consume(key)
     g.rate_limit = (limit, remaining, reset)
     if not allowed:
-        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(__import__("time").monotonic())))
+        raise ProblemError("RATE_LIMITED", "Too many requests.", retry_after_seconds=max(1, reset - int(time.time())))
     return None
 
 
@@ -192,6 +199,10 @@ def analyze():
         quota = current_app.extensions.get("codescribe_quota")
         if quota is not None and not quota.consume_standard_job(user):
             raise ProblemError("QUOTA_EXCEEDED", "The daily standard-job quota has been reached.")
+    elif not user.signed_in:
+        quota = current_app.extensions.get("codescribe_quota")
+        if quota is not None and not quota.consume_anonymous_quick_job(client_fingerprint(request, settings.ip_hash_salt)):
+            raise ProblemError("QUOTA_EXCEEDED", "The daily anonymous quick-job quota has been reached.")
     graph = analyze_graph(analysis.edges, analysis.symbols)
     docs = document_symbols(analysis.symbols)
     job_id = str(uuid4())
