@@ -6,41 +6,29 @@ from pathlib import Path
 
 from flask import send_from_directory
 
+from app import create_app
+
 PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
+app = create_app()
 
-try:
-    from app import create_app
 
-    app = create_app()
-except ImportError:
-    import os
-    from flask import Flask, jsonify
+class _VercelPathMiddleware:
+    """Remove Vercel's function filename before Flask performs routing."""
 
-    app = Flask(__name__)
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
 
-    @app.get("/api/health")
-    def _fallback_health():
-        db_status = "down"
-        dsn = os.environ.get("DATABASE_URL")
-        if dsn:
-            try:
-                import psycopg
+    def __call__(self, environ, start_response):
+        prefix = "/api/index.py"
+        path = environ.get("PATH_INFO", "")
+        if path == prefix:
+            environ["PATH_INFO"] = "/"
+        elif path.startswith(f"{prefix}/"):
+            environ["PATH_INFO"] = path[len(prefix) :]
+        return self.wsgi_app(environ, start_response)
 
-                with psycopg.connect(dsn, connect_timeout=3) as conn:
-                    with conn.cursor() as cur:
-                        cur.execute("SELECT 1")
-                db_status = "ok"
-            except Exception:
-                db_status = "down"
-        return jsonify(
-            {
-                "status": "ok",
-                "db": db_status,
-                "ai_enabled": os.environ.get("ENABLE_AI", "true").lower() == "true",
-                "auth_mode": os.environ.get("AUTH_MODE", "dev"),
-                "providers": {},
-            }
-        )
+
+app.wsgi_app = _VercelPathMiddleware(app.wsgi_app)
 
 
 @app.get("/")

@@ -104,3 +104,17 @@ symbol rows, one edge, and three completed symbols, then deleted the job.
 - `bandit -r app -ll`: no issues identified.
 - `pip-audit -r requirements.txt`: no known vulnerabilities found.
 - `spectral lint docs/openapi.yaml`: no error-severity results.
+
+## 2026-12-16 Hosted CI superseding evidence
+
+The earlier matrix above contains historical pre-integration entries and must
+not be used for the current release decision. The authoritative hosted run is
+[GitHub Actions run 49837443719](https://github.com/Sidd2721/CodeScribe-AI/actions/runs/49837443719),
+which completed successfully with all six jobs green: lint/type checking,
+unit/contract/property/security, Postgres integration, architecture,
+OpenAPI/Spectral/Schemathesis, and security/SBOM.
+
+The API fuzz job used the API-prefixed target (`/api`) and completed its
+OpenAPI 3.1 Schemathesis check without server errors. Remaining release gaps
+are live Vercel production deployment and smoke evidence, Linux/WSL mutation
+execution, k6 measurements, and the optional T3 integrations.
