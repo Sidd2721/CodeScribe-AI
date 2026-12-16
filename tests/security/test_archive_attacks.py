@@ -45,10 +45,6 @@ def test_zip_slip_and_absolute_paths_rejected(malicious_name: str) -> None:
         safe_extract_zip(payload)
 
 
-@pytest.mark.xfail(
-    reason="Agent B defect in app/security/zipfiles.py: PurePosixPath('C:/evil.py').is_absolute() is False; logged in docs/HANDOFF_C_TO_B.md",
-    strict=True,
-)
 def test_windows_drive_letter_path_rejected() -> None:
     payload = _build_zip([(r"C:\evil.py", b"print('pwned')\n", None)])
     with pytest.raises(ZipRejected):

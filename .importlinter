@@ -22,11 +22,10 @@ source_modules =
 forbidden_modules =
     app.db
 
-# TODO: uncomment when app.llm (B-09) merges
-# [importlinter:contract:llm-no-flask]
-# name = app.llm must not import flask
-# type = forbidden
-# source_modules =
-#     app.llm
-# forbidden_modules =
-#     flask
+[importlinter:contract:llm-no-flask]
+name = app.llm must not import flask
+type = forbidden
+source_modules =
+    app.llm
+forbidden_modules =
+    flask

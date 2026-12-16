@@ -34,3 +34,12 @@
 - **Expected**: Tests `@require_auth` enforcement on a documented private route (or a test-local route).
 - **Actual**: `GET /api/me/private-check` returns `404 NOT_FOUND`, because `/api/me/private-check` is not part of `docs/PROJECT_BRIEF.md` Section 5 or `docs/openapi.yaml` and does not exist in `app/auth/routes.py`.
 - **Recommendation**: Update `tests/unit/test_auth_db.py` to test a documented `@require_auth` endpoint (such as `GET /api/me/export` or `GET /api/jobs`) or mount a test-only `@require_auth` route on the `Flask` instance inside the test.
+
+### 5. Critical AC-40 Defect: `__import__("time")` in `app/routes.py:37`
+- **Command**:
+  ```powershell
+  .\.venv\Scripts\python.exe -m pytest tests/security/test_static_and_headers.py::test_static_ast_scan_bans_dangerous_primitives_in_app -q
+  ```
+- **Expected**: Zero calls to `exec`, `eval`, `__import__`, etc. in `app/`.
+- **Actual**: Fails with `app/routes.py:37: banned call '__import__()'` (`int(__import__("time").monotonic())`).
+- **Fix**: Replace `int(__import__("time").monotonic())` at `app/routes.py:37` with a top-level `import time` and `int(time.monotonic())`.
