@@ -10,7 +10,7 @@ from threading import Lock, Semaphore
 from typing import Any
 
 from app.llm.fake import FakeProvider
-from app.llm.providers import CerebrasProvider, GeminiProvider, GroqProvider, OpenRouterProvider, Provider, ProviderError, ProviderResponse
+from app.llm.providers import CerebrasProvider, GeminiProvider, GroqProvider, OpenRouterProvider, ProviderError, ProviderResponse
 
 
 @dataclass

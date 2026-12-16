@@ -41,6 +41,7 @@ Tier tags: T0 ship-blocking, T1 quality, T2 evidence.
 [x] B-13 T1 Ingest: GitHub zipball import and zip upload using the security modules, caps, commit SHA recorded, local fixture-server override for tests (env GITHUB_BASE_OVERRIDE, honoured only when ENV=local).
    ACCEPT: pytest tests/integration/test_ingest_github_zip.py -q.
    EVIDENCE: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_ingest_github_zip.py -q` -> `3 passed in 3.35s`; route/contract/auth regression -> `8 passed in 3.76s`.
+   FOLLOW-UP EVIDENCE: C handoff security regression `python -m pytest tests/unit/test_security_basic.py tests/security/test_ssrf_and_archives.py -q` -> `75 passed in 2.34s`; `python -m ruff check --no-cache app tests` -> `All checks passed!`; URL fragments and Windows drive-letter archive paths are now rejected, and Flask is pinned to 3.1.3 per pip-audit.
 [ ] B-14 T1 Rate limiting (Postgres token bucket, atomic) and per-user daily AI quota, RATE_LIMITED and QUOTA_EXCEEDED responses.
    ACCEPT: pytest tests/integration/test_ratelimit.py -q (concurrency, retry_after correct, spoofed X-Forwarded-For does not bypass).
 [ ] B-15 T1 Exports: Markdown bundle (README, module pages, API reference, .mmd diagrams), JSON, escaped HTML (T3 if time).

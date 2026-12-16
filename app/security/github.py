@@ -39,8 +39,8 @@ def parse_github_url(url: str) -> tuple[str, str, str | None]:
         raise _reject("GitHub URL must use HTTPS without credentials or a port")
     if not _valid_host(parsed.hostname):
         raise _reject("only github.com is allowed")
-    if parsed.query:
-        raise _reject("query parameters are not allowed")
+    if parsed.query or parsed.fragment:
+        raise _reject("query parameters and fragments are not allowed")
     raw_parts = [unquote(part) for part in parsed.path.split("/") if part]
     if len(raw_parts) < 2 or len(raw_parts) > 4 or any("\\" in part or part in {".", ".."} for part in raw_parts):
         raise _reject("URL must identify one repository")
