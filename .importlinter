@@ -1,5 +1,6 @@
 [importlinter]
 root_package = app
+include_external_packages = True
 
 [importlinter:contract:analysis-render-isolation]
 name = Analysis and render must not import web, DB, or HTTP clients

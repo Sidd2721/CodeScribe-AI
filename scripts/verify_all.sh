@@ -56,12 +56,13 @@ else
   skip_check "eval" "no tests/eval yet"
 fi
 
-if "$PY" -m importlinter --version >/dev/null 2>&1 || command -v lint-imports >/dev/null 2>&1; then
-  if command -v lint-imports >/dev/null 2>&1; then
-    run_check "architecture" lint-imports
-  else
-    run_check "architecture" "$PY" -m importlinter.cli
-  fi
+LINT_IMPORTS_BIN="$(dirname "$PY")/lint-imports"
+if [[ -x "${LINT_IMPORTS_BIN}.exe" ]]; then
+  run_check "architecture" "${LINT_IMPORTS_BIN}.exe"
+elif [[ -x "$LINT_IMPORTS_BIN" ]]; then
+  run_check "architecture" "$LINT_IMPORTS_BIN"
+elif command -v lint-imports >/dev/null 2>&1; then
+  run_check "architecture" lint-imports
 else
   skip_check "architecture" "import-linter not installed"
 fi
