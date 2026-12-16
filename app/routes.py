@@ -10,7 +10,7 @@ from flask import Blueprint, Response, current_app, jsonify, request, send_file
 
 from app.analysis import analyze_source
 from app.analysis.graph import analyze_graph
-from app.auth import current_user
+from app.auth import current_user, require_auth
 from app.errors import ProblemError
 from app.render.export import export_html, export_json, export_markdown
 from app.render.mermaid import render_mermaid
@@ -74,6 +74,14 @@ def _payload(job: dict) -> dict:
     }
 
 
+def _audit(action: str, actor: str, target: str | None = None, detail: dict | None = None) -> None:
+    store = _store()
+    if hasattr(store, "record_audit"):
+        store.record_audit(actor, action, target, detail or {})
+    elif hasattr(store, "audit"):
+        store.audit.append({"actor": actor, "action": action, "target": target, "detail": detail or {}})
+
+
 @api_bp.post("/analyze")
 def analyze():
     body = request.get_json(silent=True) or {}
@@ -98,6 +106,10 @@ def analyze():
     if analysis.file_errors and not analysis.symbols:
         error = analysis.file_errors[0]
         raise ProblemError(error.get("code", "SYNTAX_ERROR"), "The pasted source could not be parsed.", file="pasted.py", line=error.get("line"))
+    if mode == "standard":
+        quota = current_app.extensions.get("codescribe_quota")
+        if quota is not None and not quota.consume_standard_job(user):
+            raise ProblemError("QUOTA_EXCEEDED", "The daily standard-job quota has been reached.")
     graph = analyze_graph(analysis.edges, analysis.symbols)
     docs = document_symbols(analysis.symbols)
     job_id = str(uuid4())
@@ -128,6 +140,50 @@ def analyze():
 @api_bp.get("/jobs/<job_id>")
 def get_job(job_id: str):
     return jsonify(_payload(_job(job_id)))
+
+
+@api_bp.get("/jobs")
+@require_auth
+def list_jobs():
+    user = current_user()
+    limit = min(max(int(request.args.get("limit", 20)), 1), 100)
+    cursor = request.args.get("cursor")
+    offset = int(cursor) if cursor and cursor.isdigit() else 0
+    store = _store()
+    if hasattr(store, "list_jobs"):
+        items = store.list_jobs(user.user_id, limit, offset)
+    else:
+        jobs = [job for job in store.jobs.values() if job.get("owner_user_id") == user.user_id]
+        items = [_payload(job) for job in sorted(jobs, key=lambda item: item["job_id"], reverse=True)[offset : offset + limit]]
+    next_cursor = str(offset + limit) if len(items) == limit else None
+    return jsonify({"items": items, "next_cursor": next_cursor})
+
+
+@api_bp.get("/me/export")
+@require_auth
+def export_user_data():
+    user = current_user()
+    store = _store()
+    if hasattr(store, "export_user_data"):
+        value = store.export_user_data(user.user_id)
+    else:
+        value = {"jobs": [_payload(job) for job in store.jobs.values() if job.get("owner_user_id") == user.user_id], "audit": [entry for entry in getattr(store, "audit", []) if entry.get("actor") == user.user_id]}
+    _audit("export_data", user.user_id)
+    return jsonify(value)
+
+
+@api_bp.delete("/me/data")
+@require_auth
+def erase_user_data():
+    user = current_user()
+    store = _store()
+    if hasattr(store, "erase_user_data"):
+        store.erase_user_data(user.user_id)
+    else:
+        for job_id in [job_id for job_id, job in store.jobs.items() if job.get("owner_user_id") == user.user_id]:
+            del store.jobs[job_id]
+        _audit("erase_data", user.user_id, detail={"retained": "minimal audit record"})
+    return ("", 204)
 
 
 @api_bp.get("/jobs/<job_id>/tree")
@@ -191,6 +247,8 @@ def get_export(job_id: str):
 
 @api_bp.delete("/jobs/<job_id>")
 def delete_job(job_id: str):
-    _job(job_id)
+    job = _job(job_id)
+    user = current_user()
     _store().delete_job(job_id)
+    _audit("delete_job", user.user_id or "anonymous", job_id)
     return ("", 204)
