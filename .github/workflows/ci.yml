@@ -128,7 +128,7 @@ jobs:
       - run: |
           ! git grep -nEi "(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk_(live|test)_[0-9A-Za-z]{10,}|postgres(ql)?://[^ ]*:[^ ]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----)" -- . ":!docs/PROJECT_BRIEF.md" ":!scripts/verify_all.sh" ":!tests/" ":!.github/workflows/ci.yml" ":!.env.example"
       - run: cyclonedx-py requirements requirements.txt -o sbom.cdx.json
-      - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom-cyclonedx
           path: sbom.cdx.json
