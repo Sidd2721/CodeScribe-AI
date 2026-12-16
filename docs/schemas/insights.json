@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["central","cycles","entry_points","dead_code_candidates","coverage","hotspots"],"properties":{"central":{"type":"array"},"cycles":{"type":"array"},"entry_points":{"type":"array"},"dead_code_candidates":{"type":"array"},"coverage":{"type":"object"},"hotspots":{"type":"array"}}}
