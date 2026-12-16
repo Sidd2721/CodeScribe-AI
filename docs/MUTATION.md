@@ -14,3 +14,7 @@ run the configured mutation command before treating B-21/AC-71 as complete.
 
 Status: partial, environment-blocked; the ordinary unit/verifier suite remains
 the regression gate.
+
+Acceptance attempt on 2026-12-16: `mutmut run` was unavailable (`mutmut` is
+not recognized in the managed Windows environment), so no local score is
+reported.
