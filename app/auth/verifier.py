@@ -55,9 +55,10 @@ def _verify_with_sdk(
         raise ProblemError("UNAUTHENTICATED", "Invalid or expired session token.")
 
     claims: dict[str, Any] = getattr(state, "payload", None) or {}
-    if not claims and getattr(state, "token", None):
+    state_token = getattr(state, "token", None)
+    if not claims and isinstance(state_token, str):
         claims = jwt.decode(
-            state.token,
+            state_token,
             options={"verify_signature": False, "verify_exp": False},
         )
     sub = claims.get("sub")
