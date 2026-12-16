@@ -2,7 +2,19 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, current_app, jsonify
+import io
+import json
+from uuid import uuid4
+
+from flask import Blueprint, Response, current_app, jsonify, request, send_file
+
+from app.analysis import analyze_source
+from app.analysis.graph import analyze_graph
+from app.auth import current_user, require_auth
+from app.errors import ProblemError
+from app.render.export import export_html, export_json, export_markdown
+from app.render.mermaid import render_mermaid
+from app.render.offline import document_symbols, render_overview, render_tree
 
 
 api_bp = Blueprint("api", __name__)
@@ -11,6 +23,7 @@ api_bp = Blueprint("api", __name__)
 @api_bp.get("/health")
 def health():
     settings = current_app.config["CODESCRIBE"]
+    store = current_app.extensions.get("codescribe_store")
     providers = {}
     for provider, env_name in (
         ("gemini", "gemini_api_key"),
@@ -24,9 +37,218 @@ def health():
     return jsonify(
         {
             "status": "ok",
-            "db": "ok" if settings.database_url else "down",
+            "db": store.health() if settings.database_url and store is not None else "down",
             "ai_enabled": settings.enable_ai,
             "auth_mode": settings.auth_mode,
             "providers": providers,
         }
     )
+
+
+def _store():
+    store = current_app.extensions.get("codescribe_store")
+    if store is None or not (hasattr(store, "jobs") or hasattr(store, "get_job")):
+        raise ProblemError("INTERNAL", "Storage is not available.")
+    return store
+
+
+def _job(job_id: str) -> dict:
+    store = _store()
+    job = store.jobs.get(job_id) if hasattr(store, "jobs") else store.get_job(job_id)
+    if job is None:
+        raise ProblemError("NOT_FOUND", "The requested job was not found.")
+    owner = job.get("owner_user_id")
+    user = current_user()
+    if owner and (not user.signed_in or user.user_id != owner):
+        raise ProblemError("NOT_FOUND", "The requested job was not found.")
+    return job
+
+
+def _payload(job: dict) -> dict:
+    return {
+        "job_id": job["job_id"],
+        "status": job["status"],
+        "mode": job["mode"],
+        "stats": job["stats"],
+        "warnings": job["warnings"],
+    }
+
+
+def _audit(action: str, actor: str, target: str | None = None, detail: dict | None = None) -> None:
+    store = _store()
+    if hasattr(store, "record_audit"):
+        store.record_audit(actor, action, target, detail or {})
+    elif hasattr(store, "audit"):
+        store.audit.append({"actor": actor, "action": action, "target": target, "detail": detail or {}})
+
+
+@api_bp.post("/analyze")
+def analyze():
+    body = request.get_json(silent=True) or {}
+    source = body.get("source") or {}
+    kind = source.get("kind", "paste")
+    code = source.get("code", "")
+    mode = body.get("mode", "quick")
+    settings = current_app.config["CODESCRIBE"]
+    if kind != "paste":
+        raise ProblemError("UNSUPPORTED_SOURCE", "Quick mode currently accepts pasted Python source.")
+    if not isinstance(code, str) or not code.strip():
+        raise ProblemError("EMPTY_INPUT", "Paste Python source before analyzing.")
+    user = current_user()
+    if mode != "quick" and not user.signed_in:
+        raise ProblemError("AUTH_REQUIRED_FOR_MODE", "Sign in to use standard analysis mode.")
+    max_bytes = settings.max_paste_bytes if user.signed_in else settings.anon_max_paste_bytes
+    if len(code.encode("utf-8")) > max_bytes:
+        raise ProblemError("INPUT_TOO_LARGE", "The pasted source exceeds the configured limit.")
+    if mode not in {"quick", "standard"}:
+        raise ProblemError("UNSUPPORTED_SOURCE", "The requested mode is unsupported.")
+    analysis = analyze_source(code, "pasted.py")
+    if analysis.file_errors and not analysis.symbols:
+        error = analysis.file_errors[0]
+        raise ProblemError(error.get("code", "SYNTAX_ERROR"), "The pasted source could not be parsed.", file="pasted.py", line=error.get("line"))
+    if mode == "standard":
+        quota = current_app.extensions.get("codescribe_quota")
+        if quota is not None and not quota.consume_standard_job(user):
+            raise ProblemError("QUOTA_EXCEEDED", "The daily standard-job quota has been reached.")
+    graph = analyze_graph(analysis.edges, analysis.symbols)
+    docs = document_symbols(analysis.symbols)
+    job_id = str(uuid4())
+    warnings = [{"code": item["code"], "file": item["file"]} for item in analysis.file_errors]
+    job = {
+        "job_id": job_id,
+        "status": "done" if mode == "quick" else "planned",
+        "mode": mode,
+        "owner_user_id": user.user_id,
+        "stats": {
+            "files": sum(1 for item in analysis.files if item.get("python")),
+            "symbols": len(analysis.symbols),
+            "bytes": len(code.encode("utf-8")),
+        },
+        "warnings": warnings,
+        "analysis": analysis.to_dict(),
+        "graph": graph,
+        "docs": docs,
+        "tree": render_tree(analysis.symbols),
+        "overview": render_overview(analysis.symbols),
+    }
+    _store().save_job(job)
+    response = jsonify(_payload(job))
+    response.status_code = 200 if mode == "quick" else 202
+    return response
+
+
+@api_bp.get("/jobs/<job_id>")
+def get_job(job_id: str):
+    return jsonify(_payload(_job(job_id)))
+
+
+@api_bp.get("/jobs")
+@require_auth
+def list_jobs():
+    user = current_user()
+    limit = min(max(int(request.args.get("limit", 20)), 1), 100)
+    cursor = request.args.get("cursor")
+    offset = int(cursor) if cursor and cursor.isdigit() else 0
+    store = _store()
+    if hasattr(store, "list_jobs"):
+        items = store.list_jobs(user.user_id, limit, offset)
+    else:
+        jobs = [job for job in store.jobs.values() if job.get("owner_user_id") == user.user_id]
+        items = [_payload(job) for job in sorted(jobs, key=lambda item: item["job_id"], reverse=True)[offset : offset + limit]]
+    next_cursor = str(offset + limit) if len(items) == limit else None
+    return jsonify({"items": items, "next_cursor": next_cursor})
+
+
+@api_bp.get("/me/export")
+@require_auth
+def export_user_data():
+    user = current_user()
+    store = _store()
+    if hasattr(store, "export_user_data"):
+        value = store.export_user_data(user.user_id)
+    else:
+        value = {"jobs": [_payload(job) for job in store.jobs.values() if job.get("owner_user_id") == user.user_id], "audit": [entry for entry in getattr(store, "audit", []) if entry.get("actor") == user.user_id]}
+    _audit("export_data", user.user_id)
+    return jsonify(value)
+
+
+@api_bp.delete("/me/data")
+@require_auth
+def erase_user_data():
+    user = current_user()
+    store = _store()
+    if hasattr(store, "erase_user_data"):
+        store.erase_user_data(user.user_id)
+    else:
+        for job_id in [job_id for job_id, job in store.jobs.items() if job.get("owner_user_id") == user.user_id]:
+            del store.jobs[job_id]
+        _audit("erase_data", user.user_id, detail={"retained": "minimal audit record"})
+    return ("", 204)
+
+
+@api_bp.get("/jobs/<job_id>/tree")
+def get_tree(job_id: str):
+    return jsonify(_job(job_id)["tree"])
+
+
+@api_bp.get("/jobs/<job_id>/symbols/<path:symbol_id>")
+def get_symbol(job_id: str, symbol_id: str):
+    job = _job(job_id)
+    symbol = next((item for item in job["analysis"]["symbols"] if item["id"] == symbol_id), None)
+    if symbol is None:
+        raise ProblemError("NOT_FOUND", "The requested symbol was not found.")
+    value = dict(symbol)
+    value["doc"] = job["docs"].get(symbol_id)
+    value["doc_tier"] = "offline"
+    value["grounding"] = {"score": 1.0, "badge": "green", "issues": []}
+    value["provenance"] = {"provider": "offline", "model": None, "cache_hit": False, "prompt_version": None, "commit": None}
+    value["calls"] = [{"target": edge["target"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["source"] == symbol_id and edge["type"] == "calls"]
+    value["called_by"] = [{"source": edge["source"], "confidence": edge["confidence"]} for edge in job["analysis"]["edges"] if edge["target"] == symbol_id and edge["type"] == "calls"]
+    return jsonify(value)
+
+
+@api_bp.get("/jobs/<job_id>/graph")
+def get_graph(job_id: str):
+    return jsonify(_job(job_id)["graph"])
+
+
+@api_bp.get("/jobs/<job_id>/diagram")
+def get_diagram(job_id: str):
+    job = _job(job_id)
+    value = render_mermaid(job["analysis"]["symbols"], job["analysis"]["edges"], request.args.get("type", "architecture"), request.args.get("root"), int(request.args.get("depth", 3)))
+    return jsonify(value)
+
+
+@api_bp.get("/jobs/<job_id>/insights")
+def get_insights(job_id: str):
+    job = _job(job_id)
+    graph = job["graph"]
+    return jsonify({"central": sorted([{"id": key, "rank": value} for key, value in graph["pagerank"].items()], key=lambda item: item["rank"], reverse=True), "cycles": graph["cycles"], "entry_points": [item["id"] for item in job["analysis"]["symbols"] if item.get("is_entry_point")], "dead_code_candidates": graph["dead_code_candidates"], "coverage": graph["docstring_coverage"], "hotspots": []})
+
+
+@api_bp.get("/jobs/<job_id>/overview")
+def get_overview(job_id: str):
+    return jsonify(_job(job_id)["overview"])
+
+
+@api_bp.get("/jobs/<job_id>/export")
+def get_export(job_id: str):
+    job = _job(job_id)
+    value = {"overview": job["overview"], "symbols": job["analysis"]["symbols"], "graph": job["graph"], "docs": job["docs"]}
+    format_name = request.args.get("format", "json")
+    if format_name == "json":
+        return Response(export_json(value), mimetype="application/json", headers={"Content-Disposition": f"attachment; filename={job_id}.json"})
+    if format_name == "md":
+        return Response(export_markdown(value), mimetype="text/markdown", headers={"Content-Disposition": f"attachment; filename={job_id}.md"})
+    if format_name == "html":
+        return Response(export_html(value), mimetype="text/html", headers={"Content-Disposition": f"attachment; filename={job_id}.html"})
+    raise ProblemError("UNSUPPORTED_SOURCE", "The requested export format is unsupported.")
+
+
+@api_bp.delete("/jobs/<job_id>")
+def delete_job(job_id: str):
+    job = _job(job_id)
+    user = current_user()
+    _store().delete_job(job_id)
+    _audit("delete_job", user.user_id or "anonymous", job_id)
+    return ("", 204)
