@@ -3,8 +3,13 @@
 ## Current Status
 - Active branch: `agent/c-main`
 - Worktree: `C:\Users\avadu\OneDrive\Desktop\codescribe-ai-c`
-- Completed: C-01, C-03, C-04 (including `scripts/validate_mocks.py` 8/8 against `docs/schemas/`), C-05 (`verify_all.sh`, `smoke.sh`, `smoke_local.py`).
-- Partial: C-02 (awaiting Vercel live preview URL + `DATABASE_URL`), C-06 (quick-mode real API verified via `smoke_local.py`; B-07/B-11/B-15/B-16 endpoints logged in `docs/HANDOFF_C_TO_B.md`).
+- Completed: C-01, C-03, C-04, C-05, C-08, C-10, C-14.
+- Partial: C-02 (awaiting Vercel + Neon env), C-06 (quick-mode verified; B-11..B-16 pending), C-09 (CI pushed, awaiting runner), C-11 (`tests/e2e/test_browser_smoke.py` written, needs `playwright`), C-12 (`loadtest/k6_load.js` written, needs `k6`), C-16 (`docs/ACCEPTANCE_REPORT.md` written; `v1.0` tag deferred until B-11..B-23 & live deploy).
+
+## Agent B Completeness Audit (C-10)
+- Done (`[x]`): B-02, B-03, B-04, B-07, B-09, B-10.
+- Partial (`[~]`): B-01 (local curl isolated), B-05 (done in-memory), B-06 (`TEST_DATABASE_URL` unset), B-08 (`docs/openapi.yaml` structural check passed; spectral/schemathesis in CI).
+- Not Started (`[ ]`): B-11 (T1 pipeline), B-12 (T1 API quality), B-13 (T1 GitHub/zip ingest), B-14 (T1 rate limit), B-15 (T1 zip export), B-16 (T1 `/api/status`), B-17 (T1 fault injection), B-18 (T1 property), B-19 (T2 query budget), B-20 (T2 eval), B-21 (T2 mutmut), B-22 (T2 bench), B-23 (T1 `docs/B_REPORT.md`).
 
 ## Mock Mode Checklist (C-04)
 - [x] Analyze screen: Paste / GitHub URL / Zip tabs, Quick/Standard mode selector, privacy notice, sample code loader
