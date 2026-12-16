@@ -3,8 +3,8 @@
 ## Current Status
 - Active branch: `agent/c-main`
 - Worktree: `C:\Users\avadu\OneDrive\Desktop\codescribe-ai-c`
-- Completed: C-01 (repo restructure), C-03 (`app/auth/`, `public/js/auth.js`, `tests/security/test_auth.py` 8 passed), C-04 (frontend in `public/` + 12 `public/mock/*.json` fixtures).
-- Partial: C-02 (`api/index.py`, `vercel.json`, `public/index.html`, `docs/DEPLOYMENT.md` done and verified locally; awaiting Vercel Git integration + Neon `DATABASE_URL` for live preview check).
+- Completed: C-01, C-03, C-04 (including `scripts/validate_mocks.py` 8/8 against `docs/schemas/`), C-05 (`verify_all.sh`, `smoke.sh`, `smoke_local.py`).
+- Partial: C-02 (awaiting Vercel live preview URL + `DATABASE_URL`), C-06 (quick-mode real API verified via `smoke_local.py`; B-07/B-11/B-15/B-16 endpoints logged in `docs/HANDOFF_C_TO_B.md`).
 
 ## Mock Mode Checklist (C-04)
 - [x] Analyze screen: Paste / GitHub URL / Zip tabs, Quick/Standard mode selector, privacy notice, sample code loader
@@ -16,12 +16,12 @@
 - [x] Status: `/api/health` and `/api/status` 24h metrics
 - [x] Header: auth badge, sign-in/sign-out, light/dark theme toggle
 - [x] Error states: all 16 RFC 9457 error codes wired via `ApiProblemError` + mock simulator
-- [ ] Schema validation of `public/mock/*.json` against `docs/schemas/` (deferred until B-05 is merged)
+- [x] Schema validation of `public/mock/*.json` against `docs/schemas/` (`scripts/validate_mocks.py` 8/8 OK)
 
 ## Next 3 Steps
-1. C-05: Check `agent/b-backend` for new ticks, merge B's branch into `agent/c-main`, and create `scripts/verify_all.sh` and `scripts/smoke.sh`.
-2. Run mock JSON validation against `docs/schemas/` once B-05 is merged.
-3. C-06 / C-08: Wire real API verification and build `tests/security/` + `docs/SECURITY.md`.
+1. C-08: Build `tests/security/` (40+ SSRF URLs, archive attacks, secret redaction, prompt injection, XSS corpus, headers, ownership) + `docs/SECURITY.md`.
+2. C-09: Add `.github/workflows/ci.yml` (SHA-pinned actions, least-privilege, all jobs) + `.github/dependabot.yml`.
+3. C-11 / C-14 / C-16: Add e2e tests, architecture/ADR/SLO/runbook docs, and `docs/ACCEPTANCE_REPORT.md`.
 
 ## Open Risks
 - Neon `DATABASE_URL` and Clerk / Vercel credentials are not yet configured in `.env`; live deployment (C-02/C-07) will need human-supplied env vars or Vercel dashboard linking if not already linked.

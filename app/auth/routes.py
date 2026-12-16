@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, current_app, jsonify
 
-from app.auth import current_user
+from app.auth import current_user, require_auth
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -51,3 +51,11 @@ def get_me():
             "quota": quota,
         }
     )
+
+
+@auth_bp.get("/me/private-check")
+@require_auth
+def get_me_private_check():
+    """Protected auth check endpoint."""
+    ctx = current_user()
+    return jsonify({"signed_in": ctx.signed_in, "user_id": ctx.user_id})
