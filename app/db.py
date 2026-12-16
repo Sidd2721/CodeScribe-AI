@@ -113,17 +113,20 @@ class PostgresStore:
         job_id = job["job_id"]
         owner = job.get("owner_user_id")
         mode = job.get("mode", "quick")
-        status = job.get("status", "queued")
-        if status == "done":
-            status = "complete"
+        status = job.get("status", "planned")
         expires = datetime.now(timezone.utc) + timedelta(days=14 if owner else 1)
+        source = job.get("source", {}) or {}
+        source_kind = source.get("kind", "paste") if source.get("kind", "paste") in {"paste", "zip", "github"} else "paste"
+        source_label = source.get("label", "pasted.py")
+        total = len(job.get("pipeline", {})) or job.get("stats", {}).get("symbols", 0)
+        done = job.get("progress_done", total if status in {"done", "done_degraded", "complete"} else 0)
 
         def insert(connection: Any) -> None:
             connection.execute(
                 """
                 INSERT INTO jobs (id, owner_user_id, client_hash, source_kind,
-                    source_label, mode, status, stage, total, done, expires_at, result)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    source_ref, source_label, mode, status, stage, total, done, expires_at, result)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status,
                     stage = EXCLUDED.stage, done = EXCLUDED.done,
                     result = EXCLUDED.result
@@ -132,13 +135,14 @@ class PostgresStore:
                     job_id,
                     owner,
                     job.get("client_hash", "server"),
-                    "paste",
-                    "pasted.py",
+                    source_kind,
+                    source.get("commit_sha"),
+                    source_label,
                     mode,
                     status,
-                    status,
-                    job.get("stats", {}).get("symbols", 0),
-                    job.get("stats", {}).get("symbols", 0),
+                    job.get("stage", status),
+                    total,
+                    done,
                     expires,
                     json.dumps(job),
                 ),
