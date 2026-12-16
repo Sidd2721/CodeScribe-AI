@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["type","mermaid","truncated","hidden_nodes","node_map"],"properties":{"type":{"type":"string"},"mermaid":{"type":"string"},"truncated":{"type":"boolean"},"hidden_nodes":{"type":"integer"},"node_map":{"type":"object"}}}
