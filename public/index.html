@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeScribe AI</title>
+</head>
+<body>
+  <main style="font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem;">
+    <h1>CodeScribe AI</h1>
+    <p>Walking skeleton — static frontend served from <code>public/</code>, API routed to <code>/api/index.py</code>.</p>
+    <pre id="health-status">Checking /api/health...</pre>
+  </main>
+  <script>
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((d) => { document.getElementById("health-status").textContent = JSON.stringify(d, null, 2); })
+      .catch((e) => { document.getElementById("health-status").textContent = "Error: " + e; });
+  </script>
+</body>
+</html>
