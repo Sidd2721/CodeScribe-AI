@@ -158,7 +158,8 @@ class PostgresStore:
             ).fetchone()
             if not row:
                 return None
-            return json.loads(row[0])
+            value = row[0]
+            return value if isinstance(value, dict) else json.loads(value)
 
         return self.run(fetch)
 
@@ -171,7 +172,7 @@ class PostgresStore:
                 "SELECT result FROM jobs WHERE owner_user_id = %s ORDER BY created_at DESC LIMIT %s OFFSET %s",
                 (owner_user_id, limit, offset),
             ).fetchall()
-            return [json.loads(row[0]) for row in rows]
+            return [row[0] if isinstance(row[0], dict) else json.loads(row[0]) for row in rows]
 
         return self.run(fetch)
 
