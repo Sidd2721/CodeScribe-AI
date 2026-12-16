@@ -53,9 +53,10 @@ reported as a file error while other files continue when possible.
 - `app/llm/`: provider adapters, fake modes, router controls, prompt schema,
   repair/fallback, verifier and grounding badges.
 - `app/pipeline/`: cache keys, bounded advance execution, leases, retries,
-  poison-symbol handling and fault-injection hooks. The local implementation
-  is in-memory; production-grade normalized Postgres claiming remains an
-  identified gap in the backend audit.
+  poison-symbol handling and fault-injection hooks. The Postgres path now
+  claims dependency levels with `FOR UPDATE SKIP LOCKED` and persists symbol
+  documents and progress; the in-memory implementation remains the local
+  deterministic fallback.
 - `app/db.py` and `migrations/`: psycopg pooling, parameterized SQL, Neon
   migrations, jobs, usage, rate-limit buckets, audit records and LLM usage.
 - `app/auth/`: Clerk context, authorized-party enforcement, networkless JWT
@@ -107,28 +108,27 @@ used for migrations/admin checks. The Neon skill files are installed under
 
 ## Verification and current condition
 
-The final local audit recorded 56 unit, 19 integration, 3 contract, 6
-property, 63 security, and 1 eval test passing, with Ruff and the local API
-smoke passing. Neon migration/read smoke returned `neon-migration-ok` without
-printing credentials. The benchmark dry-run wrote five planned result rows.
+The final local audit recorded 150 tests passing and 1 skipped, with Ruff,
+the build validator, and the local API smoke passing. The Neon migration and
+live disposable standard-job smoke verified three normalized symbol rows, one
+edge, three completed symbols, and deletion cleanup without printing
+credentials. The benchmark dry-run wrote five planned result rows.
 
-The remaining limitations are explicit: a live Vercel deployment and browser
-smoke need hosting/tool credentials, a shared Postgres CI service is required
-for normalized-row integration evidence, and mutmut/mypy/import-linter/
-Spectral/Schemathesis/Playwright/k6 were not all available in the local
-environment. The backend self-audit in `docs/B_REPORT.md` is the authoritative
-task-by-task record.
+The remaining limitations are explicit: a live Vercel deployment and hosted
+CI run need external authorization, mutation testing requires WSL/Linux, and
+k6 measurements remain unrecorded. The local mypy, import-linter, Bandit,
+pip-audit, Spectral, Schemathesis, and Playwright checks have been run where
+the host supports them. The backend self-audit in `docs/B_REPORT.md` is the
+authoritative task-by-task record.
 
 ## Improvement roadmap
 
-1. Finish normalized Postgres job/symbol persistence and `FOR UPDATE SKIP
-   LOCKED` claiming, then verify with a disposable Postgres CI database.
-2. Run the complete CI supply-chain, API-fuzz, mutation and browser checks.
-3. Deploy a Vercel preview with Clerk authorized parties and Neon environment
+1. Run the complete CI supply-chain, API-fuzz, mutation and browser checks.
+2. Deploy a Vercel preview with Clerk authorized parties and Neon environment
    variables, then run the live smoke flow.
-4. Add measured k6 capacity data, real (opt-in) provider cost rows, and
+3. Add measured k6 capacity data, real (opt-in) provider cost rows, and
    benchmark runs fetched through immutable full commit SHAs.
-5. At 10x load, tune pool/concurrency and add read replicas; at 100x, move
+4. At 10x load, tune pool/concurrency and add read replicas; at 100x, move
    long AI work to dedicated workers and partition usage/audit tables.
 
 ## Explicit out of scope

@@ -20,8 +20,8 @@ def live_server():
     proc = subprocess.Popen(
         [sys.executable, "-m", "flask", "--app", "api.index", "run", "--port", "5066"],
         env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
     url = "http://127.0.0.1:5066"
     for _ in range(30):
@@ -55,4 +55,40 @@ def test_paste_docs_diagram_and_xss_neutralized(live_server: str) -> None:
         page.click("#simulate-error-btn")
         assert page.locator("#error-banner").is_visible()
         assert dialogs == []
+        browser.close()
+
+
+def test_signed_in_fake_provider_real_api_flow(live_server: str) -> None:
+    with playwright.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        browser_errors: list[str] = []
+        page.on("console", lambda message: browser_errors.append(f"console:{message.type}:{message.text}"))
+        page.on("pageerror", lambda error: browser_errors.append(f"pageerror:{error}"))
+        page.add_init_script(
+            "window.localStorage.setItem('codescribe_dev_user', 'browser-user');"
+        )
+        page.goto(live_server, wait_until="domcontentloaded")
+        page.locator("#code-input").wait_for(state="visible")
+        for attempt in range(3):
+            try:
+                page.wait_for_function(
+                    "document.querySelector('#auth-badge')?.textContent.includes('browser-user')",
+                    timeout=10_000,
+                )
+                break
+            except Exception:
+                if attempt == 2:
+                    print("browser_errors", browser_errors)
+                    print("auth_badge", page.locator("#auth-badge").inner_text())
+                    raise
+                page.reload(wait_until="domcontentloaded")
+        assert "browser-user" in page.locator("#auth-badge").inner_text()
+        page.locator("#code-input").fill(
+            "def first():\n    return 1\n\ndef second():\n    return first()\n"
+        )
+        page.locator("#mode-select").select_option("standard")
+        page.locator("#analyze-form button[type='submit']").click()
+        page.locator("#symbol-tree").wait_for(state="visible", timeout=15_000)
+        assert "done" in page.locator("#progress-summary").inner_text()
         browser.close()

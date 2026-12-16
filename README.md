@@ -94,16 +94,17 @@ unhealthy. The product never imports or executes analyzed code.
 
 ## Current verified condition
 
-- Local verification currently passes: 56 unit, 19 integration, 3 contract,
-  6 property, 63 security, and 1 evaluation test; Ruff and the in-process
-  smoke flow also pass.
+- Local verification currently passes: `pytest -q` reports 150 passed and 1
+  skipped; Ruff, the build validator, and the in-process smoke flow also pass.
 - Neon project initialization, MCP registration, skills installation, schema
-  migration, and a live read/migration smoke check are complete. Runtime
+  migration, and a live standard-job smoke check are complete. The smoke
+  verified normalized symbol persistence, lease advancement, and cleanup.
+  Runtime
   secrets remain in ignored environment files or hosting settings, never in
   Git.
 - The current branch is a backend/integration branch. Live Vercel deployment,
-  a shared Postgres CI run, mutation execution, Playwright browser execution,
-  k6 measurements, and full Spectral/Schemathesis/mypy runs still require the
+  a shared Postgres CI run, mutation execution, k6 measurements, and full
+  hosted Spectral/Schemathesis verification still require the
   corresponding external tools or hosting credentials. See
   [docs/B_REPORT.md](docs/B_REPORT.md) and
   [docs/ACCEPTANCE_REPORT.md](docs/ACCEPTANCE_REPORT.md) for the exact gaps.

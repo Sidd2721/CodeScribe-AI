@@ -56,7 +56,7 @@ Generated honestly from observed tool outputs on branch `agent/c-main` (merged `
 | AC-72 | T1 | PASS | `lint-imports` (3/3 contracts kept) |
 | AC-80 | T0 | PASS | `public/` + 12 `public/mock/*.json` validated against `docs/schemas/` + `smoke_local.py` |
 | AC-81 | T1 | PARTIAL | CSS/HTML responsive & accessible markup implemented; manual/Playwright visual audit pending |
-| AC-82 | T1 | PARTIAL | `tests/e2e/test_browser_smoke.py` written; `playwright` not installed locally |
+| AC-82 | T1 | PASS | `pytest tests/e2e/test_browser_smoke.py -q` -> 2 passed; mock/XSS and signed-in fake-provider real API flows |
 | AC-90 | T0 | PARTIAL | `api/index.py` & `vercel.json` ready; live Vercel + Neon env vars needed |
 | AC-91 | T0 | PASS | `secret-scan` clean, `.env.example` complete |
 | AC-92 | T2 | PASS | `README.md`, `docs/ARCHITECTURE.md`, 9 ADRs, `SECURITY.md`, `SLO.md`, `RUNBOOK.md`, `CURRENT_STATE.md`, `STRUCTURE.md`, `THIRD_PARTY.md`, `ACCEPTANCE_REPORT.md` |
@@ -78,8 +78,29 @@ The authoritative current evidence is now:
 - `bench/run.py --dry-run`: exit 0 and wrote benchmark artifacts.
 - Neon migration/read smoke: `neon-migration-ok`.
 
-Live Vercel deployment, a hosted CI green run, live browser/k6 measurements,
-and local mutmut/mypy/import-linter/Spectral/Schemathesis execution remain
-unclaimed because the required external authorization or tools were not
-available in this environment. See [B_REPORT.md](B_REPORT.md) and
-[C_CHECKPOINT.md](C_CHECKPOINT.md).
+Live Vercel deployment, a hosted CI green run, k6 measurements, and a
+mutation score remain unclaimed because they require external authorization,
+Linux/WSL, or the k6 binary. Local mypy, import-linter, Bandit, pip-audit,
+Spectral, Schemathesis, and Playwright gates have now been run. See
+[B_REPORT.md](B_REPORT.md) and [C_CHECKPOINT.md](C_CHECKPOINT.md).
+
+## 2026-12-16 Neon queue verification
+
+- `npm run build`: `build: validated 7 static/runtime entrypoints`.
+- `pytest -q`: `150 passed, 1 skipped` after the normalized queue and browser-test changes.
+- `ruff check --no-cache app tests scripts bench`: all checks passed.
+- `migrations/004_normalized_pipeline_constraints.sql`: applied to Neon with exit 0.
+- `python -m scripts.smoke_neon`: `neon-standard-smoke ok 3 1 3`.
+
+The Neon smoke created a disposable standard-mode job, advanced it through
+the normalized lease queue using the fake provider, verified three persisted
+symbol rows, one edge, and three completed symbols, then deleted the job.
+
+- `pytest tests/e2e/test_browser_smoke.py -q`: `2 passed`; the test now covers
+  both mock-mode XSS/error behavior and signed-in dev-auth standard-mode API
+  polling with the fake provider.
+- `mypy app --ignore-missing-imports`: success for 46 source files.
+- `lint-imports`: 3 contracts kept, 0 broken.
+- `bandit -r app -ll`: no issues identified.
+- `pip-audit -r requirements.txt`: no known vulnerabilities found.
+- `spectral lint docs/openapi.yaml`: no error-severity results.

@@ -31,9 +31,9 @@ PRIORITY B (quality)
 [~] C-10 T1 Completeness audit: read docs/B_REPORT.md and the ticks in docs/TASKS_B.md; list every unticked or partial B task in docs/C_CHECKPOINT.md by priority; finish the critical ones yourself (T0 and T1 first) in the most token-efficient way; hand non-critical leftovers back to B with a precise note. Re-run verify_all.sh.
    ACCEPT: verify_all.sh shows no T0 or T1 failure ; the leftover list is explicit.
    EVIDENCE: Audited `docs/TASKS_B.md` (B-01..B-23) in `docs/C_CHECKPOINT.md`; `docs/B_REPORT.md` now exists and records B-01/B-05/B-06/B-08/B-11/B-21 as partial. Local suites and Ruff pass; hosted CI/tooling and live deployment remain.
-[~] C-11 T1 Browser smoke test (Playwright, minimal): paste flow, signed-in AI flow with the fake provider (use dev auth mode on a test server with ENV=local), error flows, XSS payload check.
+[x] C-11 T1 Browser smoke test (Playwright, minimal): paste flow, signed-in AI flow with the fake provider (use dev auth mode on a test server with ENV=local), error flows, XSS payload check.
    ACCEPT: pytest tests/e2e -q or the documented command passes.
-   EVIDENCE: Created `tests/e2e/test_browser_smoke.py`; `playwright` is not installed in the local venv (`pytest.importorskip`).
+   EVIDENCE: `pytest tests/e2e/test_browser_smoke.py -q` -> 2 passed; Chromium 131 runtime installed for the host smoke.
 PRIORITY C (evidence and polish; spend remaining budget here, stop at 85 percent of budget)
 [~] C-12 T2 k6 open-model load test (constant-arrival-rate scenarios: ramp, steady, spike; cached read endpoints plus a cold-write scenario with injected provider failures), run it, record p50/p95/p99, throughput, error rate in docs/PERFORMANCE.md with a capacity statement naming the bottleneck. One profiling pass (cProfile or py-spy) with one or two measured optimizations (before and after numbers).
    EVIDENCE: Created `loadtest/k6_load.js` (ramp, steady, spike open-model scenarios); `k6` binary not installed locally.
