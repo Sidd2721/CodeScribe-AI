@@ -33,3 +33,22 @@ except ImportError:
 
 
 app = create_app()
+
+
+@app.get("/")
+def serve_index():
+    """Serve the static frontend shell when running locally via Flask."""
+    if PUBLIC_DIR.is_dir():
+        return send_from_directory(PUBLIC_DIR, "index.html")
+    return ("Not Found", 404)
+
+
+@app.get("/<path:asset_path>")
+def serve_public_asset(asset_path: str):
+    """Serve static frontend assets when running locally via Flask."""
+    if asset_path.startswith("api/"):
+        return ("Not Found", 404)
+    target = (PUBLIC_DIR / asset_path).resolve()
+    if PUBLIC_DIR.is_dir() and PUBLIC_DIR.resolve() in target.parents and target.is_file():
+        return send_from_directory(PUBLIC_DIR, asset_path)
+    return ("Not Found", 404)
