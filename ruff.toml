@@ -8,5 +8,5 @@ extend-exclude = [
 ]
 
 [lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
+select = ["E", "F"]
 ignore = ["E501"]

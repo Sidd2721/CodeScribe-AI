@@ -60,12 +60,19 @@ def render_tree(symbols: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
 
 def render_overview(symbols: Iterable[Mapping[str, Any]], title: str = "CodeScribe project") -> dict[str, Any]:
     items = list(symbols)
-    modules = sorted({str(symbol.get("file", "")) for symbol in items if symbol.get("file")})
-    components = [{"name": path, "description": f"Python module {path}.", "symbols": [symbol.get("id") for symbol in items if symbol.get("file") == path]} for path in modules]
+    by_file: dict[str, list[Any]] = {}
+    reading_order: list[Any] = []
+    for symbol in items:
+        file_path = symbol.get("file")
+        if file_path:
+            by_file.setdefault(str(file_path), []).append(symbol.get("id"))
+        if symbol.get("is_entry_point"):
+            reading_order.append(symbol.get("id"))
+    components = [{"name": path, "description": f"Python module {path}.", "symbols": by_file[path]} for path in sorted(by_file)]
     return {
         "title": title,
-        "summary": f"Offline overview of {len(modules)} Python module(s) and {len(items)} symbol(s).",
+        "summary": f"Offline overview of {len(by_file)} Python module(s) and {len(items)} symbol(s).",
         "components": components,
-        "reading_order": [symbol.get("id") for symbol in items if symbol.get("is_entry_point")],
+        "reading_order": reading_order,
         "labels": {"inferred_sections": ["Modules", "Symbols"]},
     }

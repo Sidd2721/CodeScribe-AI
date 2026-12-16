@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from flask import Blueprint, current_app, jsonify, make_response
 
-from app.auth import UserCtx, current_user
+from app.auth import UserCtx, current_user, require_auth
 from app.config import Settings
 
 auth_bp = Blueprint("auth", __name__)
@@ -58,3 +58,11 @@ def get_me():
     )
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+@auth_bp.get("/me/private-check")
+@require_auth
+def get_me_private_check():
+    """Protected auth check endpoint."""
+    ctx = current_user()
+    return jsonify({"signed_in": ctx.signed_in, "user_id": ctx.user_id})

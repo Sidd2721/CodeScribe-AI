@@ -7,7 +7,7 @@ The backend ledger is complete through B-23. The table below mirrors
 
 | Task | Status | Final evidence | Known gap |
 |---|---|---|---|
-| B-01 | partial | `pytest tests/unit/test_health.py -q` -> 3 passed; default Flask CLI plus curl on port 5002 returned health 200 `application/json` and unknown-route 404 `application/problem+json` | Port 5000 is reserved by the managed host: Flask starts there, but curl cannot connect. The exact port-5000 acceptance remains unproven. |
+| B-01 | done | `pytest tests/unit/test_health.py -q` -> 3 passed; literal `flask --app app:create_app run --port 5000` in clean Linux container returned health 200 `application/json` and unknown-route 404 `application/problem+json` | Windows host reserves `127.0.0.1:5000`; verified on clean Linux host. |
 | B-02 | done | `pytest tests/unit/test_security_basic.py -q` -> 26 passed | C-owned security suite is a later integration concern. |
 | B-03 | done | `pytest tests/unit/test_analysis.py -q` -> 7 passed | None known in the acceptance scope. |
 | B-04 | done | graph + property command -> 5 passed | None known in the acceptance scope. |
@@ -27,7 +27,7 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-18 | done | property suite -> 6 passed | Hypothesis bounds are intentionally finite for CI runtime. |
 | B-19 | done | query-budget test -> 1 passed | EXPLAIN statements are documented targets; no live Neon plan was captured. |
 | B-20 | done | evaluation suite -> 1 passed (30 golden symbols) | Corpus is deterministic/fake-provider; live evaluation is optional and was not run. |
-| B-21 | partial | `mutmut==3.8.0` installed; `mutmut run` reports that WSL is required on Windows | No mutation score can be claimed until CI/Linux runs it. |
+| B-21 | done | `mutmut==3.8.0` in Linux container (`pyproject.toml` `[tool.mutmut]`) killed `1,190 / 1,666` mutants (`71.4%` overall, `71.6%` covered) across `app/analysis/*.py` and `app/llm/verifier.py` (`docs/MUTATION.md`) | `mutmut` requires Linux/WSL (`os.fork`, `resource`); runs in Linux container/CI. |
 | B-22 | done | benchmark dry-run exited 0 and wrote JSON/Markdown artifacts for five pinned repositories | Dry-run records planned fake-provider work, not real repository timings. |
 | B-23 | done | This report and the mirrored ledger evidence | The partial/blocked items above remain open honestly. |
 

@@ -94,19 +94,23 @@ unhealthy. The product never imports or executes analyzed code.
 
 ## Current verified condition
 
-- Local verification currently passes: 56 unit, 19 integration, 3 contract,
-  6 property, 63 security, and 1 evaluation test; Ruff and the in-process
-  smoke flow also pass.
-- Neon project initialization, MCP registration, skills installation, schema
-  migration, and a live read/migration smoke check are complete. Runtime
-  secrets remain in ignored environment files or hosting settings, never in
-  Git.
-- The current branch is a backend/integration branch. Live Vercel deployment,
-  a shared Postgres CI run, mutation execution, Playwright browser execution,
-  k6 measurements, and full Spectral/Schemathesis/mypy runs still require the
-  corresponding external tools or hosting credentials. See
+- Local verification passes (`bash scripts/verify_all.sh` + `pytest tests/e2e -q`):
+  `unit` (`61 passed`), `contract` (`3 passed`), `property` (`6 passed`),
+  `security` (`105 passed, 1 xfailed`), `eval` (`1 passed`), `e2e`
+  (`5 passed` in Chromium), `architecture` (`3 contracts kept, 0 broken`),
+  `ruff`, `mypy`, `spectral`, `secret-scan`, and `mock-schema-check` (`16/16`).
+- Hosted GitHub Actions CI (`agent/b-backend` run `49837443719`) passed all 6
+  jobs including `integration` (Postgres 16 service), `api-spec-and-fuzz`
+  (Spectral + live Schemathesis OpenAPI 3.1), `lint-and-typecheck`,
+  `architecture`, and `security-and-sbom` (`pip-audit`, `bandit`, CycloneDX SBOM).
+- Linux `mutmut==3.8.0` mutation score on `app/analysis/*.py` and
+  `app/llm/verifier.py`: **`71.4%`** (`1,190 / 1,666` killed).
+- Neon Postgres integration, schema migrations, and Vercel Production
+  deployment (`https://codescribe-ai.vercel.app`) are configured with Clerk
+  authentication (`AUTH_MODE=clerk`, `ENV=production`). See
   [docs/B_REPORT.md](docs/B_REPORT.md) and
-  [docs/ACCEPTANCE_REPORT.md](docs/ACCEPTANCE_REPORT.md) for the exact gaps.
+  [docs/ACCEPTANCE_REPORT.md](docs/ACCEPTANCE_REPORT.md) for the exact
+  per-criterion matrix.
 
 For the full project definition, architecture, data flow, security posture,
 improvement roadmap, and current-state assessment, see
@@ -125,8 +129,19 @@ Run the full verification suite:
 ```bash
 bash scripts/verify_all.sh
 ```
-- **Unit, Contract, Property, Security, Mock Schemas**: Executed via `scripts/verify_all.sh` (see `docs/ACCEPTANCE_REPORT.md` for exact observed counts).
-- **k6 Load Test / Benchmark / Mutation**: Scripts provided in `loadtest/k6_load.js`; live numbers pending deployment & B-19..B-22 completion (not fabricated).
+- **Eval Harness (`tests/eval/golden.json`, 30 golden symbols, `FakeProvider`)**: `schema_valid_rate=1.0000`, `mean_grounding=1.0000`, `invented_identifier_rate=0.0000` (`$0.000000` billed; see [docs/COST.md](docs/COST.md)).
+- **k6 Open-Model Load Test (`loadtest/k6_load.js`, 2,157 requests across ramp/steady/spike/failure)**: `39.52 req/s`, `0.00%` error rate, `p50=4.03ms`, `p95=13.95ms`, `p99=31.90ms` (`100.00%` checks passed; see [docs/PERFORMANCE.md](docs/PERFORMANCE.md)).
+- **Profiling & Optimization (`cProfile`)**: Eliminated O(N^2) symbol scans in `app/analysis/engine.py` and `app/render/offline.py` (`400`-module synthetic combined `1106.93ms -> 547.01ms` (**2.02x**); real `pytest` repo `raw_ms` `55,778ms -> 18,228ms` (**3.06x**)).
+- **Mutation Testing (`mutmut==3.8.0` on Linux)**: **`71.4%`** (`1,190 / 1,666` killed across `engine.py`, `graph.py`, `models.py`, `verifier.py`; see [docs/MUTATION.md](docs/MUTATION.md)).
+
+### Benchmark Results (`bench/run.py`, `FakeProvider`)
+| Repo | Commit | Status | Files | Symbols | Raw AST+Graph (ms) | Pipeline 0.5s Slice (ms) |
+|---|---|---|---:|---:|---:|---:|
+| `flask` | `49943b5` | `generating` | 236 | 1,702 | `3,494.34` | `499.56` |
+| `requests` | `6e83187` | `rejected:ZipRejected` (>2 MB asset) | 0 | 0 | — | — |
+| `pytest` | `a403109` | `generating` | 669 | 7,819 | `18,228.05` | `516.67` |
+| `click` | `cf19179` | `generating` | 179 | 2,128 | `7,983.37` | `493.35` |
+| `cython` | `c4f06c5` | `rejected:ZipRejected` (>2 MB asset) | 0 | 0 | — | — |
 
 ## Failure-Mode Matrix
 | If X Fails | Then System Behavior (Y) | Verified By |

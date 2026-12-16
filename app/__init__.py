@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from flask import Flask
 
 from app.config import Settings
@@ -32,10 +34,11 @@ def create_app(settings: Settings | None = None) -> Flask:
     app.register_blueprint(api_bp, url_prefix="/api")
     register_error_handlers(app)
 
+    auth_bp: Any = None
     try:
         from app.auth.routes import auth_bp  # type: ignore[import-not-found]
     except (ImportError, ModuleNotFoundError):
-        auth_bp = None
+        pass
     if auth_bp is not None:
         app.register_blueprint(auth_bp, url_prefix="/api")
 
