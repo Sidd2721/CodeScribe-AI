@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-16T16:07:15.044517+00:00",
+  "dry_run": false,
+  "results": [
+    {
+      "name": "flask",
+      "commit_sha": "49943b5",
+      "status": "generating",
+      "files": 236,
+      "symbols": 1702,
+      "raw_ms": 3494.34,
+      "pipeline_ms": 499.56,
+      "provider": "fake"
+    },
+    {
+      "name": "requests",
+      "commit_sha": "6e83187",
+      "status": "rejected:ZipRejected",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    },
+    {
+      "name": "pytest",
+      "commit_sha": "a403109",
+      "status": "generating",
+      "files": 669,
+      "symbols": 7819,
+      "raw_ms": 18228.05,
+      "pipeline_ms": 516.67,
+      "provider": "fake"
+    },
+    {
+      "name": "click",
+      "commit_sha": "cf19179",
+      "status": "generating",
+      "files": 179,
+      "symbols": 2128,
+      "raw_ms": 7983.37,
+      "pipeline_ms": 493.35,
+      "provider": "fake"
+    },
+    {
+      "name": "cython",
+      "commit_sha": "c4f06c5",
+      "status": "rejected:ZipRejected",
+      "files": 0,
+      "symbols": 0,
+      "raw_ms": 0,
+      "pipeline_ms": 0,
+      "provider": "fake"
+    }
+  ]
+}

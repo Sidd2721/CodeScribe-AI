@@ -1,0 +1,14 @@
+[tool.mutmut]
+source_paths = ["app"]
+only_mutate = ["app/analysis/*.py", "app/llm/verifier.py"]
+also_copy = ["docs/", "migrations/"]
+pytest_add_cli_args_test_selection = [
+    "tests/unit/test_analysis.py",
+    "tests/unit/test_graph.py",
+    "tests/unit/test_verifier.py",
+    "tests/unit/test_prompts.py",
+    "tests/unit/test_mutation_kills.py",
+    "tests/property/",
+    "tests/eval/",
+    "tests/contract/",
+]

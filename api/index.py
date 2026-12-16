@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from flask import send_from_directory
+from flask import abort, send_from_directory
 
 PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
 
@@ -47,8 +47,8 @@ def serve_index():
 def serve_public_asset(asset_path: str):
     """Serve static frontend assets when running locally via Flask."""
     if asset_path.startswith("api/"):
-        return ("Not Found", 404)
+        abort(404)
     target = (PUBLIC_DIR / asset_path).resolve()
     if PUBLIC_DIR.is_dir() and PUBLIC_DIR.resolve() in target.parents and target.is_file():
         return send_from_directory(PUBLIC_DIR, asset_path)
-    return ("Not Found", 404)
+    abort(404)

@@ -30,8 +30,11 @@ def run_one(repo: dict, *, dry_run: bool) -> dict:
     if dry_run:
         return {"name": repo["name"], "commit_sha": repo["commit_sha"], "status": "planned", "files": 0, "symbols": 0, "raw_ms": 0, "pipeline_ms": 0, "provider": "fake"}
     started = time.perf_counter()
-    settings = Settings(max_repo_bytes=8_000_000, max_files=400, max_file_bytes=300_000)
-    ingested = ingest_github_url(f"{repo['url']}/tree/{repo['commit_sha']}", settings)
+    settings = Settings(max_repo_bytes=8_000_000, max_files=5000, max_file_bytes=2_000_000, max_decompressed_bytes=60_000_000)
+    try:
+        ingested = ingest_github_url(f"{repo['url']}/tree/{repo['commit_sha']}", settings)
+    except Exception as exc:
+        return {"name": repo["name"], "commit_sha": repo["commit_sha"], "status": f"rejected:{type(exc).__name__}", "files": 0, "symbols": 0, "raw_ms": 0, "pipeline_ms": 0, "provider": "fake"}
     files = dict(ingested.files)
     analysis = analyze_files(files)
     graph = analyze_graph(analysis.edges, analysis.symbols)

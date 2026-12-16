@@ -99,3 +99,26 @@ def test_valid_zip_extracts_cleanly() -> None:
     payload = _build_zip([("pkg/app.py", b"def ok():\n    return 1\n", None)])
     extracted = safe_extract_zip(payload)
     assert extracted == [("pkg/app.py", b"def ok():\n    return 1\n")]
+
+
+def test_github_style_directory_entries_skipped_safely() -> None:
+    dir_attr = (stat.S_IFDIR | 0o755) << 16
+    payload = _build_zip(
+        [
+            ("repo-sha/", b"", dir_attr),
+            ("repo-sha/pkg/", b"", dir_attr),
+            ("repo-sha/pkg/app.py", b"def ok():\n    return 1\n", None),
+        ]
+    )
+    assert safe_extract_zip(payload) == [("repo-sha/pkg/app.py", b"def ok():\n    return 1\n")]
+
+
+def test_malicious_directory_entries_rejected() -> None:
+    dir_attr = (stat.S_IFDIR | 0o755) << 16
+    symlink_attr = (stat.S_IFLNK | 0o777) << 16
+    with pytest.raises(ZipRejected):
+        safe_extract_zip(_build_zip([("../evil/", b"", dir_attr)]))
+    with pytest.raises(ZipRejected):
+        safe_extract_zip(_build_zip([("evil/", b"payload", dir_attr)]))
+    with pytest.raises(ZipRejected):
+        safe_extract_zip(_build_zip([("linkdir/", b"", symlink_attr)]))

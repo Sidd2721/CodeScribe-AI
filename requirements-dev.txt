@@ -9,7 +9,7 @@ import-linter==2.1
 pip-audit==2.7.3
 bandit==1.8.0
 cyclonedx-bom==4.6.1
-mutmut==3.2.2
+mutmut==3.8.0
 schemathesis==3.38.5
 playwright==1.49.1
 pytest-playwright==0.6.2

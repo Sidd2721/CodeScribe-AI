@@ -114,6 +114,9 @@ def test_e2e_mock_happy_path_and_xss(static_server_url: str) -> None:
         page.get_by_test_id("doc-panel").wait_for(state="visible", timeout=10000)
         assert page.get_by_test_id("doc-summary").is_visible()
         assert page.get_by_test_id("doc-evidence").is_visible()
+        # Select the first leaf symbol in the tree to inspect symbol docs & grounding badge
+        page.locator('[data-testid="tree-root"] [role="treeitem"]:not([aria-expanded])').first.click()
+        page.get_by_test_id("grounding-badge").wait_for(state="visible", timeout=10000)
         assert page.get_by_test_id("grounding-badge").is_visible()
 
         # Right-pane tabs: Diagrams, Insights, Export

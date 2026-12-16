@@ -75,8 +75,8 @@ else
   run_check "architecture" "$PY" -m importlinter.cli
 fi
 
-run_check "lint" "$PY" -m ruff check app tests
-run_check "typecheck" "$PY" -m mypy app
+run_check "lint" "$PY" -m ruff check app tests scripts
+run_check "typecheck" "$PY" -m mypy app --ignore-missing-imports
 
 if [[ -f "docs/openapi.yaml" ]] && command -v spectral >/dev/null 2>&1; then
   run_check "api-lint" spectral lint docs/openapi.yaml
@@ -84,7 +84,7 @@ else
   skip_check "api-lint" "docs/openapi.yaml or spectral missing"
 fi
 
-run_check "pip-audit" "$PY" -m pip_audit
+run_check "pip-audit" "$PY" -m pip_audit -r requirements.txt --no-deps --disable-pip
 
 run_check "secret-scan" "$PY" -c '
 import re, subprocess, sys

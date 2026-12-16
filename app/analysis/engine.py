@@ -82,7 +82,7 @@ def _unparse(node: ast.AST | None) -> str | None:
         return None
 
 
-def _docstring(node: ast.AST) -> str | None:
+def _docstring(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef | ast.Module) -> str | None:
     try:
         value = ast.get_docstring(node, clean=False)
     except (RecursionError, ValueError):
@@ -208,14 +208,19 @@ def _source_hash(source: str, start: int, end: int) -> str:
     return hashlib.sha256(excerpt.encode("utf-8", "replace")).hexdigest()
 
 
-def _symbol_from_node(context: _FileContext, node: ast.AST, qualified: str, kind: str) -> dict[str, Any]:
+def _symbol_from_node(
+    context: _FileContext,
+    node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef,
+    qualified: str,
+    kind: str,
+) -> dict[str, Any]:
     start, end = _line_range(node)
-    function = isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    function_node = node if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) else None
     class_node = isinstance(node, ast.ClassDef)
-    parameters = _parameters(node.args) if function else []
+    parameters = _parameters(function_node.args) if function_node else []
     decorators = [_unparse(item) for item in getattr(node, "decorator_list", [])]
     decorators = [item for item in decorators if item]
-    returns = _unparse(node.returns) if function else None
+    returns = _unparse(function_node.returns) if function_node else None
     facts: dict[str, Any] = {
         "parameters": parameters,
         "returns_annotation": returns,
@@ -227,6 +232,7 @@ def _symbol_from_node(context: _FileContext, node: ast.AST, qualified: str, kind
         "is_async": isinstance(node, ast.AsyncFunctionDef),
     }
     if class_node:
+        assert isinstance(node, ast.ClassDef)
         facts["bases"] = [_unparse(base) for base in node.bases if _unparse(base)]
     return {
         "id": _symbol_id(context.path, qualified),
@@ -236,7 +242,7 @@ def _symbol_from_node(context: _FileContext, node: ast.AST, qualified: str, kind
         "file": context.path,
         "start_line": start,
         "end_line": end,
-        "signature": _signature(node) if function else None,
+        "signature": _signature(function_node) if function_node else None,
         "params": parameters,
         "returns_annotation": returns,
         "decorators": decorators,
@@ -247,7 +253,9 @@ def _symbol_from_node(context: _FileContext, node: ast.AST, qualified: str, kind
     }
 
 
-def _iter_definitions(body: Iterable[ast.stmt], prefix: str = "", class_context: bool = False) -> Iterable[tuple[ast.AST, str, str]]:
+def _iter_definitions(
+    body: Iterable[ast.stmt], prefix: str = "", class_context: bool = False
+) -> Iterable[tuple[ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef, str, str]]:
     for node in body:
         if isinstance(node, ast.ClassDef):
             qualified = f"{prefix}.{node.name}" if prefix else node.name
@@ -341,11 +349,12 @@ def _owner_map(tree: ast.AST, node_symbols: Mapping[int, str], module_id: str) -
 def analyze_files(files: Mapping[str, str | bytes] | Iterable[tuple[str, str | bytes]]) -> AnalysisResult:
     """Analyze a collection of relative Python paths without importing them."""
 
+    items: Iterable[tuple[str, str | bytes]]
     if isinstance(files, Mapping):
         items = files.items()
     else:
         items = files
-    source_items = [(_path(path), value) for path, value in items]
+    source_items: list[tuple[str, str | bytes]] = [(_path(path), value) for path, value in items]
     result = AnalysisResult()
     contexts: dict[str, _FileContext] = {}
     for path, raw in source_items:
@@ -378,7 +387,7 @@ def analyze_files(files: Mapping[str, str | bytes] | Iterable[tuple[str, str | b
     symbols_by_name: dict[tuple[str, str], str] = {}
     candidates: defaultdict[str, list[str]] = defaultdict(list)
     for context in contexts.values():
-        module = {
+        module: dict[str, Any] = {
             "id": context.module_id,
             "kind": "module",
             "qualified_name": "module",
@@ -396,16 +405,16 @@ def analyze_files(files: Mapping[str, str | bytes] | Iterable[tuple[str, str | b
             "is_entry_point": _is_entry_point(context.tree, context.path),
         }
         result.symbols.append(module)
-        for node, qualified, kind in _iter_definitions(context.tree.body):
-            symbol = _symbol_from_node(context, node, qualified, kind)
+        for definition_node, qualified, kind in _iter_definitions(context.tree.body):
+            symbol = _symbol_from_node(context, definition_node, qualified, kind)
             result.symbols.append(symbol)
-            node_symbols[id(node)] = symbol["id"]
+            node_symbols[id(definition_node)] = symbol["id"]
             symbols_by_name[(context.path, qualified)] = symbol["id"]
             symbols_by_name[(context.path, qualified.rsplit(".", 1)[-1])] = symbol["id"]
             candidates[qualified.rsplit(".", 1)[-1]].append(symbol["id"])
-        for node, name in _constants(context.tree):
-            start, end = _line_range(node)
-            constant = {
+        for constant_node, name in _constants(context.tree):
+            start, end = _line_range(constant_node)
+            constant: dict[str, Any] = {
                 "id": _symbol_id(context.path, name),
                 "kind": "constant",
                 "qualified_name": name,
@@ -427,34 +436,35 @@ def analyze_files(files: Mapping[str, str | bytes] | Iterable[tuple[str, str | b
             candidates[name].append(constant["id"])
 
     edges: dict[tuple[str, str, str, str], dict[str, str]] = {}
+    symbol_kinds = {item["id"]: item["kind"] for item in result.symbols}
     for context in contexts.values():
         owners = _owner_map(context.tree, node_symbols, context.module_id)
-        for node in ast.walk(context.tree):
-            if isinstance(node, ast.Import):
-                for alias in node.names:
-                    target = _resolve_import(context, alias.name, 0, None, contexts) or _external_target(alias.name)
-                    confidence = "resolved" if target in {item["id"] for item in result.symbols} else "external"
-                    _add_edge(edges, context.module_id, target, "imports", confidence)
-            elif isinstance(node, ast.ImportFrom):
-                for alias in node.names:
-                    target = _resolve_import(context, node.module, node.level, alias.name, contexts)
-                    if target is None:
-                        target = _external_target(".".join(filter(None, [node.module, alias.name])))
-                    confidence = "resolved" if target in {item["id"] for item in result.symbols} else "external"
-                    _add_edge(edges, context.module_id, target, "imports", confidence)
+        for import_node in ast.walk(context.tree):
+            if isinstance(import_node, ast.Import):
+                for alias in import_node.names:
+                    direct_target: str = _resolve_import(context, alias.name, 0, None, contexts) or _external_target(alias.name)
+                    confidence = "resolved" if direct_target in symbol_kinds else "external"
+                    _add_edge(edges, context.module_id, direct_target, "imports", confidence)
+            elif isinstance(import_node, ast.ImportFrom):
+                for alias in import_node.names:
+                    from_target: str | None = _resolve_import(context, import_node.module, import_node.level, alias.name, contexts)
+                    if from_target is None:
+                        from_target = _external_target(".".join(filter(None, [import_node.module, alias.name])))
+                    confidence = "resolved" if from_target in symbol_kinds else "external"
+                    _add_edge(edges, context.module_id, from_target, "imports", confidence)
 
-        for node in ast.walk(context.tree):
-            if isinstance(node, ast.ClassDef):
-                source = node_symbols.get(id(node), context.module_id)
-                for base in node.bases:
+        for ast_node in ast.walk(context.tree):
+            if isinstance(ast_node, ast.ClassDef):
+                source = node_symbols.get(id(ast_node), context.module_id)
+                for base in ast_node.bases:
                     rendered = _unparse(base) or "unknown"
                     target, confidence = _name_target(rendered, context, symbols_by_name, candidates)
                     _add_edge(edges, source, target, "inherits", confidence)
-            if isinstance(node, ast.Call):
-                source = owners.get(id(node), context.module_id)
-                rendered = _unparse(node.func) or "unknown"
+            if isinstance(ast_node, ast.Call):
+                source = owners.get(id(ast_node), context.module_id)
+                rendered = _unparse(ast_node.func) or "unknown"
                 target, confidence = _name_target(rendered, context, symbols_by_name, candidates)
-                target_kind = next((item["kind"] for item in result.symbols if item["id"] == target), None)
+                target_kind = symbol_kinds.get(target)
                 edge_type = "instantiates" if target_kind == "class" else "calls"
                 _add_edge(edges, source, target, edge_type, confidence)
     result.edges = sorted(edges.values(), key=lambda edge: (edge["source"], edge["type"], edge["target"]))
