@@ -7,7 +7,7 @@ The backend ledger is complete through B-23. The table below mirrors
 
 | Task | Status | Final evidence | Known gap |
 |---|---|---|---|
-| B-01 | partial | `.venv\\Scripts\\python.exe -m pytest tests/unit/test_health.py -q` -> 3 passed; default Flask CLI plus curl on port 5002 returned health 200 `application/json` and unknown-route 404 `application/problem+json`; fresh literal port-5000 run again reported Flask listening while normal and elevated curl returned `curl: (28) Failed to connect` | Port 5000 is reserved by the managed host. The exact port-5000 acceptance remains unproven despite the fresh elevated retry. |
+| B-01 | partial | `.venv\\Scripts\\python.exe -m pytest tests/unit/test_health.py -q` -> 3 passed; default Flask CLI plus curl on port 5002 returned health 200 `application/json` and unknown-route 404 `application/problem+json`; fresh literal port-5000 run again reported Flask listening while normal and elevated curl returned `curl: (28) Failed to connect`; read-only TCP inspection found an existing `python.exe` listener (PID 33624) | Port 5000 is occupied/inaccessible in the managed host; the unknown listener was not terminated. The exact port-5000 acceptance remains unproven. |
 | B-02 | done | `pytest tests/unit/test_security_basic.py -q` -> 26 passed | C-owned security suite is a later integration concern. |
 | B-03 | done | `pytest tests/unit/test_analysis.py -q` -> 7 passed | None known in the acceptance scope. |
 | B-04 | done | graph + property command -> 5 passed | None known in the acceptance scope. |
