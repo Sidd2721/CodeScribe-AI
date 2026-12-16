@@ -12,6 +12,8 @@ from app.analysis import analyze_source
 from app.analysis.graph import analyze_graph
 from app.auth import current_user, require_auth
 from app.errors import ProblemError
+from app.llm.router import build_router
+from app.pipeline.executor import PipelineExecutor
 from app.render.export import export_html, export_json, export_markdown
 from app.render.mermaid import render_mermaid
 from app.render.offline import document_symbols, render_overview, render_tree
@@ -65,12 +67,19 @@ def _job(job_id: str) -> dict:
 
 
 def _payload(job: dict) -> dict:
+    pipeline = job.get("pipeline", {})
+    total = len(pipeline) or sum(1 for item in job.get("analysis", {}).get("symbols", []) if item.get("kind") not in {"module", "constant"})
+    done = job.get("progress_done", total if job.get("status") in {"done", "done_degraded"} else 0)
     return {
         "job_id": job["job_id"],
         "status": job["status"],
         "mode": job["mode"],
         "stats": job["stats"],
         "warnings": job["warnings"],
+        "stage": job.get("stage", "assemble" if job.get("status") == "done" else "ingest"),
+        "progress": {"done": done, "total": total},
+        "done": done >= total if total else True,
+        "next_poll_ms": None if done >= total else 500,
     }
 
 
@@ -140,6 +149,23 @@ def analyze():
 @api_bp.get("/jobs/<job_id>")
 def get_job(job_id: str):
     return jsonify(_payload(_job(job_id)))
+
+
+@api_bp.post("/jobs/<job_id>/advance")
+def advance(job_id: str):
+    job = _job(job_id)
+    settings = current_app.config["CODESCRIBE"]
+    executor = current_app.extensions.get("pipeline_executor")
+    if executor is None:
+        executor = PipelineExecutor(router=build_router(settings))
+        current_app.extensions["pipeline_executor"] = executor
+    try:
+        value = executor.advance(job, budget_seconds=settings.advance_budget_seconds, max_attempts=settings.max_attempts, overload_max_leased=settings.overload_max_leased)
+    except RuntimeError as exc:
+        if str(exc) == "OVERLOADED":
+            raise ProblemError("OVERLOADED", "The executor is temporarily full.", retry_after_seconds=1) from exc
+        raise
+    return jsonify(value)
 
 
 @api_bp.get("/jobs")
