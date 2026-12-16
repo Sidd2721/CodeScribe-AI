@@ -5,6 +5,8 @@ from __future__ import annotations
 from flask import Flask
 
 from app.config import Settings
+from app.db import create_store
+from app.quota import QuotaService
 from app.errors import register_error_handlers
 from app.logging_setup import configure_logging
 from app.routes import api_bp
@@ -21,6 +23,8 @@ def create_app(settings: Settings | None = None) -> Flask:
     config = settings or Settings.from_env()
     app = Flask(__name__)
     app.config.from_mapping(CODESCRIBE=config)
+    app.extensions["codescribe_store"] = create_store(config)
+    app.extensions["codescribe_quota"] = QuotaService(config)
 
     configure_logging(app, config.log_level)
     app.register_blueprint(api_bp, url_prefix="/api")
