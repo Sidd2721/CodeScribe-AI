@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "agent/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.3.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check app tests scripts
+      - run: mypy app --ignore-missing-imports
+
+  unit-contract-property-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.3.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: pytest tests/unit -q
+      - run: pytest tests/contract -q
+      - run: pytest tests/property -q
+      - run: pytest tests/security -q
+      - run: python scripts/validate_mocks.py
+      - run: python scripts/smoke_local.py
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_local_password
+          POSTGRES_DB: codescribe_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      ENV: test
+      AUTH_MODE: dev
+      CODESCRIBE_FAKE_LLM: "1"
+      TEST_DATABASE_URL: postgresql://postgres:ci_local_password@localhost:5432/codescribe_test
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.3.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: |
+          if [ -d tests/integration ]; then
+            pytest tests/integration -q
+          else
+            echo "tests/integration not present yet"
+          fi
+
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.3.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: lint-imports
+
+  api-spec-and-fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.3.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "20"
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: npm install -g @stoplight/spectral-cli@6.14.2
+      - run: |
+          if [ -f docs/openapi.yaml ]; then
+            spectral lint docs/openapi.yaml
+            CODESCRIBE_FAKE_LLM=1 flask --app api.index run --port 5000 >/tmp/flask.log 2>&1 &
+            PID=$!
+            trap "kill $PID 2>/dev/null || true" EXIT
+            sleep 3
+            schemathesis run docs/openapi.yaml --url http://127.0.0.1:5000
+          else
+            echo "docs/openapi.yaml not present yet"
+          fi
+
+  security-and-sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.3.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt -r requirements-dev.txt
+      - run: pip-audit -r requirements.txt
+      - run: bandit -r app -ll
+      - run: |
+          ! git grep -nEi "(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z]{20,}|sk_(live|test)_[0-9A-Za-z]{10,}|postgres(ql)?://[^ ]*:[^ ]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----)" -- . ":!docs/PROJECT_BRIEF.md" ":!scripts/verify_all.sh" ":!tests/" ":!.github/workflows/ci.yml"
+      - run: cyclonedx-py requirements requirements.txt -o sbom.cdx.json
+      - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 30
