@@ -1,0 +1,145 @@
+"""Lease-safe in-memory pipeline executor.
+
+The state shape mirrors the Postgres implementation planned for production:
+each symbol has a status, lease expiry, attempt count, and persisted document.
+The lock protects claim/process transitions so concurrent ``advance`` calls
+cannot process a symbol twice.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import threading
+import time
+from collections.abc import Callable
+from typing import Any
+
+from app.llm.prompts import PROMPT_VERSION, build_prompt, empty_doc, parse_doc_output
+from app.llm.router import Router
+from app.llm.verifier import verify_or_offline
+from app.pipeline.cache import DocumentCache, cache_key
+
+
+class PipelineExecutor:
+    def __init__(self, *, router: Router | None = None, cache: DocumentCache | None = None, now: Callable[[], float] = time.monotonic) -> None:
+        self.router = router
+        self.cache = cache or DocumentCache()
+        self.now = now
+        self._locks: dict[str, threading.RLock] = {}
+        self._locks_guard = threading.Lock()
+        self._leased = 0
+
+    def _lock(self, job_id: str) -> threading.RLock:
+        with self._locks_guard:
+            return self._locks.setdefault(job_id, threading.RLock())
+
+    def _initialize(self, job: dict[str, Any]) -> None:
+        if "pipeline" in job:
+            return
+        levels = job.get("graph", {}).get("levels", {})
+        job["pipeline"] = {
+            symbol["id"]: {"status": "pending", "attempts": 0, "level": levels.get(symbol["id"], 0), "locked_until": 0.0}
+            for symbol in job.get("analysis", {}).get("symbols", [])
+            if symbol.get("kind") not in {"module", "constant"}
+        }
+        job["progress_done"] = 0
+        job["stage"] = "generate"
+        job["cache_hits"] = 0
+        job["degraded_count"] = 0
+
+    def _candidate(self, job: dict[str, Any]) -> str | None:
+        items = job["pipeline"]
+        pending = [
+            (state["level"], symbol_id)
+            for symbol_id, state in items.items()
+            if state["status"] == "pending" or (state["status"] == "leased" and state["locked_until"] <= self.now())
+        ]
+        if not pending:
+            return None
+        minimum = min(level for level, _ in pending)
+        return min(symbol_id for level, symbol_id in pending if level == minimum)
+
+    def _process(self, job: dict[str, Any], symbol_id: str, state: dict[str, Any]) -> None:
+        symbol = next(item for item in job["analysis"]["symbols"] if item["id"] == symbol_id)
+        dependency_hashes = [job["docs"].get(edge["target"], {}).get("summary", "") for edge in job["analysis"]["edges"] if edge["source"] == symbol_id]
+        key = cache_key(symbol.get("source_hash", ""), [hashlib.sha256(value.encode()).hexdigest() for value in dependency_hashes], PROMPT_VERSION)
+        cached = self.cache.get(key)
+        if cached:
+            job["docs"][symbol_id] = cached["doc"]
+            job["cache_hits"] += 1
+            state["status"] = "done"
+            return
+        facts = dict(symbol.get("facts", {}))
+        facts.update({"file": symbol.get("file"), "qualified_name": symbol.get("qualified_name"), "parameters": symbol.get("params", [])})
+        prompt = build_prompt(facts, "")
+        if self.router is None:
+            text = empty_doc()["summary"]
+        else:
+            text = self.router.generate(prompt).text
+        doc, _ = parse_doc_output(text, fallback=lambda: empty_doc("invalid provider output"))
+        doc, verification = verify_or_offline(doc, facts)
+        if verification.badge == "red":
+            job["degraded_count"] += 1
+        job["docs"][symbol_id] = doc
+        self.cache.put_if_absent(key, {"doc": doc, "provider": "router", "model": "offline"})
+        state["status"] = "done"
+
+    def advance(self, job: dict[str, Any], *, budget_seconds: float = 40.0, max_attempts: int = 3, overload_max_leased: int = 40) -> dict[str, Any]:
+        job_id = str(job["job_id"])
+        lock = self._lock(job_id)
+        with lock:
+            self._initialize(job)
+            started = self.now()
+            processed = 0
+            while self.now() - started < budget_seconds:
+                symbol_id = self._candidate(job)
+                if symbol_id is None:
+                    break
+                state = job["pipeline"][symbol_id]
+                state["status"] = "leased"
+                state["locked_until"] = self.now() + 60
+                self._leased += 1
+                if self._leased > overload_max_leased:
+                    state["status"] = "pending"
+                    self._leased -= 1
+                    raise RuntimeError("OVERLOADED")
+                try:
+                    self._process(job, symbol_id, state)
+                except Exception as exc:
+                    state["attempts"] += 1
+                    state["last_error"] = type(exc).__name__
+                    if state["attempts"] >= max_attempts:
+                        state["status"] = "failed"
+                        job["docs"][symbol_id] = empty_doc("poison symbol parked after maximum attempts")
+                        job["degraded_count"] += 1
+                    else:
+                        state["status"] = "pending"
+                finally:
+                    self._leased -= 1
+                if state["status"] in {"done", "failed"}:
+                    job["progress_done"] += 1
+                    processed += 1
+            total = len(job["pipeline"])
+            done = job["progress_done"] >= total
+            if done:
+                job["status"] = "done_degraded" if job.get("degraded_count") else "done"
+                job["stage"] = "assemble"
+            else:
+                job["status"] = "generating"
+            return {
+                "job_id": job_id,
+                "status": job["status"],
+                "stage": job.get("stage", "generate"),
+                "progress": {"done": job["progress_done"], "total": total},
+                "cache_hits": job.get("cache_hits", 0),
+                "providers": {},
+                "degraded_count": job.get("degraded_count", 0),
+                "done": done,
+                "next_poll_ms": 500 if not done else None,
+                "processed": processed,
+            }
+
+
+def advance_job(job: dict[str, Any], *, router: Router | None = None, budget_seconds: float = 40.0, max_attempts: int = 3, overload_max_leased: int = 40, executor: PipelineExecutor | None = None) -> dict[str, Any]:
+    worker = executor or PipelineExecutor(router=router)
+    return worker.advance(job, budget_seconds=budget_seconds, max_attempts=max_attempts, overload_max_leased=overload_max_leased)

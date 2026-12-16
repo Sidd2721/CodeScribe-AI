@@ -22,6 +22,14 @@ The backend passes Flask's request directly to Clerk's
 authorized parties, and uses only the verified `sub` claim as `user_id`.
 `CLERK_SECRET_KEY` is never returned by `/api/config` or written to logs.
 
+This repository is Flask plus vanilla HTML/ES modules, so it intentionally does
+not install `@clerk/nextjs` or create Next.js-only `proxy.ts`/`app/layout.tsx`
+files. The browser integration in `public/js/auth.js` follows Clerk's current
+ClerkJS CDN flow and requests a fresh `session.getToken()` for each API call.
+If the project is later migrated to Next.js, use
+`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` in that separate Next.js frontend and keep
+`CLERK_SECRET_KEY` server-only.
+
 Local/test mode uses `AUTH_MODE=dev` and accepts `X-Dev-User` only when
 `ENV=local` or `ENV=test`. Production refuses to start unless
 `AUTH_MODE=clerk` is selected.

@@ -33,7 +33,7 @@
 - [x] Status: `/api/health` and `/api/status` 24h metrics
 - [x] Header: auth badge, sign-in/sign-out, light/dark theme toggle
 - [x] Error states: all 16 RFC 9457 error codes wired via `ApiProblemError` + mock simulator
-- [ ] Schema validation of `public/mock/*.json` against `docs/schemas/` (deferred until B-05 is merged)
+- [x] Schema validation of `public/mock/*.json` against `docs/schemas/` (`scripts/validate_mocks.py` 8/8 OK)
 
 ## Next 3 Steps
 1. Merge Agent B's latest commits (`B-06..B-08`: `app/db/`, `app/quota.py`, `app/routes.py`, `docs/openapi.yaml`) and re-run `bash scripts/verify_all.sh` and `scripts/smoke.sh`.

@@ -10,7 +10,6 @@ from __future__ import annotations
 import ast
 import builtins
 import hashlib
-import keyword
 import os
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
