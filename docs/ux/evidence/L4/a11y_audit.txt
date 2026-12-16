@@ -1,0 +1,92 @@
+[
+  {
+    "route": "#/",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/new",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/p/sample",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/p/sample/map",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/p/sample/journey",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/p/sample/fn/taskflow%2Fcore.py%3A%3Arun_task",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/p/sample/health",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/p/sample/export",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/how",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  },
+  {
+    "route": "#/status",
+    "mains": 1,
+    "skip": true,
+    "h1s": 1,
+    "unlabeledBtns": 0,
+    "missingAlt": 0,
+    "posTabindex": 0
+  }
+]

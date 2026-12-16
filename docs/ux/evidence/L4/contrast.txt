@@ -1,0 +1,13 @@
+=== L4 v2 Computed Contrast Check (Core Routes, Light & Dark) ===
+theme=light route=#/: checked=39 min_contrast=5.37:1 failures=0
+theme=light route=#/p/sample/map: checked=54 min_contrast=5.37:1 failures=0
+theme=light route=#/p/sample/journey: checked=37 min_contrast=5.37:1 failures=0
+theme=light route=#/p/sample/health: checked=48 min_contrast=4.87:1 failures=0
+theme=light route=#/p/sample/export: checked=38 min_contrast=5.37:1 failures=0
+theme=light route=#/p/sample/fn/taskflow%2Fcore.py%3A%3Arun_task: checked=37 min_contrast=5.34:1 failures=0
+theme=dark route=#/: checked=39 min_contrast=5.49:1 failures=0
+theme=dark route=#/p/sample/map: checked=54 min_contrast=5.49:1 failures=0
+theme=dark route=#/p/sample/journey: checked=37 min_contrast=5.02:1 failures=0
+theme=dark route=#/p/sample/health: checked=48 min_contrast=5.02:1 failures=0
+theme=dark route=#/p/sample/export: checked=38 min_contrast=5.49:1 failures=0
+theme=dark route=#/p/sample/fn/taskflow%2Fcore.py%3A%3Arun_task: checked=37 min_contrast=5.02:1 failures=0

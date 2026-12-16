@@ -1,0 +1,1 @@
+{"nodes":500,"layout_ms":65.68,"overlaps":0,"crossings":9619}

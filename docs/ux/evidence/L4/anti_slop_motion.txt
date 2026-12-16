@@ -1,0 +1,8 @@
+=== L4 Anti-Slop & Motion Audit (comments stripped, excl. vendor/) ===
+transition_all: 0
+ease_in_entrance: 0
+scale_zero: 0
+h_screen: 0
+set_attr_style: 0
+external_origin: 0
+TOTAL_VIOLATIONS=0

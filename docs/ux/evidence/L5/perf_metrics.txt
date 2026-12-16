@@ -1,0 +1,18 @@
+{
+  "first_route_js_gzip_bytes": 78113,
+  "first_route_js_gzip_kb": 76.28,
+  "first_route_css_gzip_bytes": 9055,
+  "first_route_css_gzip_kb": 8.84,
+  "mermaid_loaded_on_home": false,
+  "mermaid_loaded_on_map": false,
+  "leak_20x_warmed": {
+    "heap_before": 1856124,
+    "heap_after": 2167392,
+    "growth_pct": 16.77
+  },
+  "throttled_slow4g_4xcpu": {
+    "nav_ms": 4119.7,
+    "lcp": 3132,
+    "cls": 0.0015
+  }
+}

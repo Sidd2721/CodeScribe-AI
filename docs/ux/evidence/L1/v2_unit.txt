@@ -1,0 +1,21 @@
+✔ adapters normalize all public/mock/*.json fixtures (9.2796ms)
+✔ adapters normalize real tests/golden/*.json snapshots and join tree + graph (4.6185ms)
+✔ adapters tolerate missing, null, and extra unknown fields safely (3.1873ms)
+✔ parseErrorResponse handles RFC 9457 problem+json and platform HTML errors (50.639ms)
+✔ http client caches ETag and handles 304 Not Modified + POST Idempotency-Key (4.7408ms)
+✔ persistence enforces cs2: allow-list and store notifies subscribers (0.6857ms)
+✔ layout is deterministic with 0 overlaps and monotone solid edges (25.0283ms)
+✔ barycenter sweep reduces crossings below naive order (1.8516ms)
+✔ SCC cycles and self-recursion are detected and laid out cleanly (1.2296ms)
+✔ handles 0-node and 1-node graphs gracefully (0.7822ms)
+✔ handles 600+ node synthetic graph with clustering and searchFirst (83.2582ms)
+✔ handles pathological 300-fn module, 200-char names, and unicode names (10.5638ms)
+✔ tour, storyboard, spatial index, and label LOD tiers work (1.9996ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 300.8292
