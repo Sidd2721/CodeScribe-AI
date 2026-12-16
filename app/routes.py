@@ -87,6 +87,14 @@ def health():
     )
 
 
+@api_bp.get("/status")
+def status():
+    metrics = current_app.extensions.get("codescribe_metrics")
+    if metrics is None:
+        return jsonify({"window": "24h", "jobs": 0, "cache_hit_ratio": 0.0, "provider_mix": {}, "latency_ms": {"p50": 0, "p95": 0}, "degraded_share": 0.0, "error_rate": 0.0, "cost_estimate_usd": 0.0})
+    return jsonify(metrics.snapshot())
+
+
 def _store():
     store = current_app.extensions.get("codescribe_store")
     if store is None or not (hasattr(store, "jobs") or hasattr(store, "get_job")):
@@ -133,6 +141,7 @@ def _audit(action: str, actor: str, target: str | None = None, detail: dict | No
 
 @api_bp.post("/analyze")
 def analyze():
+    started = time.perf_counter()
     is_multipart = bool(request.files)
     body = request.get_json(silent=True) or {} if not is_multipart else {}
     idem_key = request.headers.get("Idempotency-Key")
@@ -226,6 +235,9 @@ def analyze():
         "source": {"kind": kind, "label": source.get("url", "pasted.py"), "commit_sha": commit_sha},
     }
     _store().save_job(job)
+    metrics = current_app.extensions.get("codescribe_metrics")
+    if metrics is not None:
+        metrics.record_job(status=job["status"], latency_ms=round((time.perf_counter() - started) * 1000), degraded=bool(warnings))
     response = jsonify(_payload(job))
     response.status_code = 200 if mode == "quick" else 202
     if idem_key and idem_scope:
@@ -252,6 +264,9 @@ def advance(job_id: str):
         if str(exc) == "OVERLOADED":
             raise ProblemError("OVERLOADED", "The executor is temporarily full.", retry_after_seconds=1) from exc
         raise
+    metrics = current_app.extensions.get("codescribe_metrics")
+    if metrics is not None and value.get("done"):
+        metrics.record_job(status=value.get("status", "done"), latency_ms=0, degraded=bool(value.get("degraded_count")))
     return jsonify(value)
 
 
