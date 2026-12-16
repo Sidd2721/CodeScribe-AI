@@ -4,7 +4,13 @@ set -euo pipefail
 BASE_URL="${1:-http://127.0.0.1:5000}"
 BASE_URL="${BASE_URL%/}"
 
-if command -v python3 >/dev/null 2>&1; then
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if [[ -x "$ROOT_DIR/.venv/Scripts/python.exe" ]]; then
+  PY="$ROOT_DIR/.venv/Scripts/python.exe"
+elif [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
+  PY="$ROOT_DIR/.venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
   PY="python3"
 else
   PY="python"

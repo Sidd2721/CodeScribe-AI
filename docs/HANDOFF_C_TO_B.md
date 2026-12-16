@@ -22,3 +22,15 @@
 
 ### 3. `apply_security_headers` not yet wired into `create_app()`
 - **Observation**: `app/security/headers.py` defines `apply_security_headers(response)`, but `app/__init__.py` does not register an `@app.after_request` hook yet, and the CSP in `headers.py` (`default-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'`) will need the pinned CDN hosts and Clerk FAPI/Turnstile domains when serving `public/index.html` or API responses.
+
+
+## Auth Test Finding (`tests/unit/test_auth_db.py`)
+
+### 4. `test_dev_auth_is_local_only_and_private_routes_require_user` calls non-contract route `/api/me/private-check`
+- **Command**:
+  ```powershell
+  .\.venv\Scripts\python.exe -m pytest tests/unit/test_auth_db.py -k test_dev_auth_is_local_only_and_private_routes_require_user -q
+  ```
+- **Expected**: Tests `@require_auth` enforcement on a documented private route (or a test-local route).
+- **Actual**: `GET /api/me/private-check` returns `404 NOT_FOUND`, because `/api/me/private-check` is not part of `docs/PROJECT_BRIEF.md` Section 5 or `docs/openapi.yaml` and does not exist in `app/auth/routes.py`.
+- **Recommendation**: Update `tests/unit/test_auth_db.py` to test a documented `@require_auth` endpoint (such as `GET /api/me/export` or `GET /api/jobs`) or mount a test-only `@require_auth` route on the `Flask` instance inside the test.
