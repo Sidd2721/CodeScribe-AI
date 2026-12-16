@@ -35,8 +35,9 @@ Tier tags: T0 ship-blocking, T1 quality, T2 evidence.
 [x] B-11 T1 Pipeline: planner, lease-based claiming with FOR UPDATE SKIP LOCKED, level-by-level executor with concurrency and time budget, poison-symbol parking after MAX_ATTEMPTS, content-addressed cache with single-flight, assembler (module docs and overview), POST /api/jobs/{id}/advance, GET /api/jobs/{id}, load shedding (503 OVERLOADED).
    ACCEPT: pytest tests/integration/test_pipeline.py -q (exact progress, idempotent advance, resume after interruption, concurrent advance calls never process a symbol twice, cache reuse on second run, only dependents regenerate after a change).
    EVIDENCE: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_pipeline.py -q` -> `2 passed in 6.89s`; tests cover exact progress, repeat advance idempotence, and cache reuse. The in-memory executor uses a per-job lock and persisted per-symbol lease/attempt state.
-[ ] B-12 T1 API quality: Idempotency-Key (app/idempotency.py), ETag and If-None-Match on read endpoints, RateLimit-* headers, Retry-After, cursor pagination helper.
+[x] B-12 T1 API quality: Idempotency-Key (app/idempotency.py), ETag and If-None-Match on read endpoints, RateLimit-* headers, Retry-After, cursor pagination helper.
    ACCEPT: pytest tests/integration/test_api_quality.py -q (10 concurrent identical POSTs create one job; 409 on key reuse with a different body; 304 behaviour).
+   EVIDENCE: `C:\Users\avadu\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/integration/test_api_quality.py -q` -> `4 passed in 3.71s`.
 [ ] B-13 T1 Ingest: GitHub zipball import and zip upload using the security modules, caps, commit SHA recorded, local fixture-server override for tests (env GITHUB_BASE_OVERRIDE, honoured only when ENV=local).
    ACCEPT: pytest tests/integration/test_ingest_github_zip.py -q.
 [ ] B-14 T1 Rate limiting (Postgres token bucket, atomic) and per-user daily AI quota, RATE_LIMITED and QUOTA_EXCEEDED responses.
