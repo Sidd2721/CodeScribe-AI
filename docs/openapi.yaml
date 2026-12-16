@@ -1,0 +1,226 @@
+openapi: 3.1.0
+info:
+  title: CodeScribe AI API
+  version: 0.1.0
+  description: Deterministic and AI-assisted Python repository documentation API.
+servers:
+  - url: /api
+tags:
+  - name: health
+  - name: analysis
+  - name: jobs
+  - name: auth
+paths:
+  /health:
+    get:
+      tags: [health]
+      operationId: health
+      responses:
+        '200':
+          description: Service health.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+  /config:
+    get:
+      tags: [auth]
+      operationId: config
+      responses:
+        '200':
+          description: Public runtime configuration.
+          content:
+            application/json:
+              schema: {type: object}
+  /me:
+    get:
+      tags: [auth]
+      operationId: me
+      responses:
+        '200':
+          description: Current principal and quota.
+          content:
+            application/json:
+              schema: {type: object}
+  /me/export:
+    get:
+      tags: [auth]
+      operationId: exportMe
+      security: [{bearerAuth: []}]
+      responses:
+        '200': {description: Exported user metadata, content: {application/json: {schema: {type: object}}}}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+  /me/data:
+    delete:
+      tags: [auth]
+      operationId: eraseMe
+      security: [{bearerAuth: []}]
+      responses:
+        '204': {description: User data erased.}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+  /analyze:
+    post:
+      tags: [analysis]
+      operationId: analyze
+      parameters:
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalyzeRequest'}
+      responses:
+        '200':
+          description: Completed quick-mode analysis.
+          content: {application/json: {schema: {$ref: '#/components/schemas/AnalyzeResponse'}}}
+        '202':
+          description: Planned standard-mode job.
+          content: {application/json: {schema: {$ref: '#/components/schemas/AnalyzeResponse'}}}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '413': {$ref: '#/components/responses/Problem'}
+  /jobs:
+    get:
+      tags: [jobs]
+      operationId: listJobs
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+        - {name: cursor, in: query, schema: {type: string}}
+      responses:
+        '200': {description: Cursor-paginated jobs, content: {application/json: {schema: {$ref: '#/components/schemas/JobList'}}}}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+  /jobs/{job_id}:
+    parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
+    get:
+      tags: [jobs]
+      operationId: getJob
+      responses:
+        '200': {description: Job status, content: {application/json: {schema: {$ref: '#/components/schemas/AnalyzeResponse'}}}}
+        '404': {$ref: '#/components/responses/Problem'}
+    delete:
+      tags: [jobs]
+      operationId: deleteJob
+      responses:
+        '204': {description: Job deleted.}
+        '404': {$ref: '#/components/responses/Problem'}
+  /jobs/{job_id}/advance:
+    post:
+      tags: [jobs]
+      operationId: advanceJob
+      parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        '200': {description: One bounded executor batch, content: {application/json: {schema: {type: object}}}}
+        '503': {$ref: '#/components/responses/Problem'}
+  /jobs/{job_id}/tree:
+    get:
+      tags: [jobs]
+      operationId: getTree
+      parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses: {'200': {description: Symbol tree, content: {application/json: {schema: {type: object}}}}}
+  /jobs/{job_id}/symbols/{symbol_id}:
+    get:
+      tags: [jobs]
+      operationId: getSymbol
+      parameters:
+        - {name: job_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: symbol_id, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Symbol facts and documentation, content: {application/json: {schema: {type: object}}}}}
+  /jobs/{job_id}/graph:
+    get:
+      tags: [jobs]
+      operationId: getGraph
+      parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses: {'200': {description: Dependency graph, content: {application/json: {schema: {type: object}}}}}
+  /jobs/{job_id}/diagram:
+    get:
+      tags: [jobs]
+      operationId: getDiagram
+      parameters:
+        - {name: job_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: type, in: query, schema: {type: string, enum: [architecture, callflow, class]}}
+        - {name: root, in: query, schema: {type: string}}
+        - {name: depth, in: query, schema: {type: integer, minimum: 0}}
+      responses: {'200': {description: Mermaid diagram, content: {application/json: {schema: {type: object}}}}}
+  /jobs/{job_id}/insights:
+    get:
+      tags: [jobs]
+      operationId: getInsights
+      parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses: {'200': {description: Project insights, content: {application/json: {schema: {type: object}}}}}
+  /jobs/{job_id}/overview:
+    get:
+      tags: [jobs]
+      operationId: getOverview
+      parameters: [{name: job_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses: {'200': {description: Project overview, content: {application/json: {schema: {type: object}}}}}
+  /jobs/{job_id}/export:
+    get:
+      tags: [jobs]
+      operationId: exportJob
+      parameters:
+        - {name: job_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: format, in: query, schema: {type: string, enum: [md, html, json], default: json}}
+      responses:
+        '200': {description: Export file, content: {application/json: {}, text/markdown: {}, text/html: {}}}
+        '404': {$ref: '#/components/responses/Problem'}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: false, schema: {type: string, maxLength: 255}}
+  responses:
+    Problem:
+      description: RFC 9457 problem details.
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}
+    Unauthenticated:
+      description: Authentication required.
+      content: {application/problem+json: {schema: {$ref: '#/components/schemas/Problem'}}}
+  schemas:
+    AnalyzeRequest:
+      type: object
+      required: [source, mode]
+      properties:
+        source:
+          type: object
+          required: [kind]
+          properties:
+            kind: {type: string, enum: [paste, github, zip]}
+            code: {type: string}
+            url: {type: string, format: uri}
+            ref: {type: string}
+        mode: {type: string, enum: [quick, standard]}
+        options: {type: object}
+    AnalyzeResponse:
+      type: object
+      required: [job_id, status, mode, stats, warnings]
+      properties:
+        job_id: {type: string, format: uuid}
+        status: {type: string}
+        mode: {type: string}
+        stats: {type: object}
+        warnings: {type: array, items: {type: object}}
+    JobList:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/AnalyzeResponse'}}
+        next_cursor: {type: [string, 'null']}
+    Health:
+      type: object
+      required: [status, db, ai_enabled, auth_mode, providers]
+      properties:
+        status: {type: string}
+        db: {type: string}
+        ai_enabled: {type: boolean}
+        auth_mode: {type: string}
+        providers: {type: object}
+    Problem:
+      type: object
+      required: [type, title, status, detail, code, request_id]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        code: {type: string}
+        request_id: {type: string}
