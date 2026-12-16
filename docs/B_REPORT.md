@@ -14,7 +14,7 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-05 | done | `pytest tests/contract -q` -> 3 passed in 2.41s | Auth/database/quota dependencies are tracked; contract coverage is green. |
 | B-06 | partial | `pytest tests/integration -q` -> 19 passed in 2.66s | `TEST_DATABASE_URL` is unset; psql is absent and Docker is not running, so live Neon/Postgres acceptance was not run. |
 | B-07 | done | `pytest tests/integration/test_auth_policy.py -q` -> 2 passed | None known in the acceptance scope. |
-| B-08 | partial | Spectral 6.17.1 -> 0 errors/18 warnings; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; no project Spectral ruleset is present. |
+| B-08 | partial | Spectral 6.17.1 -> no error-severity results; contract suite -> 3 passed; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; no project Spectral ruleset is present. |
 | B-09 | done | `pytest tests/unit/test_router.py -q` -> 5 passed | Live provider calls are intentionally disabled. |
 | B-10 | done | verifier + prompt tests -> 6 passed | None known in the acceptance scope. |
 | B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed | In-memory executor is the deterministic local implementation; live SQL lease behavior needs Neon. |
@@ -36,12 +36,12 @@ The backend ledger is complete through B-23. The table below mirrors
 The final matrix reran the available pytest accepts: B-01 (3), B-02 (26),
 B-03 (7), B-04 (5), B-05 (3), B-06 (19 integration tests), B-07 (2), B-09 (5), B-10 (6),
 B-11 (2), B-12 (4), B-13 (3), B-14 (3), B-15 (1), B-16 (1), B-17 (2),
-B-18 (6), B-19 (1), and B-20 (1); all passed. Spectral lint completed with
-zero errors, while Schemathesis loaded the schema but its HTTP probes timed
-out at localhost. The B-22 dry-run was rerun with workspace ACL elevation and
-exited 0, writing the expected artifacts. B-01's live curl smoke and B-08's
-Schemathesis runtime remain namespace-blocked; B-06 remains database-blocked;
-B-21 remains Windows-platform-blocked.
+B-18 (6), B-19 (1), and B-20 (1); all passed. Spectral lint completed with no
+error-severity results, while Schemathesis loaded the schema but its HTTP
+probes timed out at localhost. The B-22 dry-run was rerun with workspace ACL
+elevation and exited 0, writing the expected artifacts. B-01's live curl smoke
+and B-08's Schemathesis runtime remain namespace-blocked; B-06 remains
+database-blocked; B-21 remains Windows-platform-blocked.
 
 The staged-secret check was clean before every Agent B commit. No force-pushes
 were used.
