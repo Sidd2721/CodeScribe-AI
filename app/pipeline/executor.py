@@ -23,12 +23,14 @@ from app.pipeline.cache import DocumentCache, cache_key
 
 
 class PipelineExecutor:
-    def __init__(self, *, router: Router | None = None, cache: DocumentCache | None = None, now: Callable[[], float] = time.monotonic, metrics: Any = None, fault_inject: str | None = None) -> None:
+    def __init__(self, *, router: Router | None = None, cache: DocumentCache | None = None, now: Callable[[], float] = time.monotonic, metrics: Any = None, fault_inject: str | None = None, store: Any = None, lease_seconds: int = 60) -> None:
         self.router = router
         self.cache = cache or DocumentCache()
         self.now = now
         self.metrics = metrics
         self.fault_inject = fault_inject
+        self.store = store
+        self.lease_seconds = lease_seconds
         self._fault_symbols = 0
         self._locks: dict[str, threading.RLock] = {}
         self._locks_guard = threading.Lock()
@@ -110,7 +112,15 @@ class PipelineExecutor:
                     if processed >= threshold:
                         job["status"] = "generating"
                         raise RuntimeError("FAULT_INJECT crash_after_n_symbols")
-                symbol_id = self._candidate(job)
+                if self.store is not None and hasattr(self.store, "claim_next_symbol"):
+                    if self.store.active_leases() >= overload_max_leased:
+                        raise RuntimeError("OVERLOADED")
+                    claim = self.store.claim_next_symbol(job_id, self.lease_seconds)
+                    symbol_id = claim["id"] if claim else None
+                    if symbol_id is not None:
+                        job["pipeline"].setdefault(symbol_id, {})["attempts"] = claim["attempts"]
+                else:
+                    symbol_id = self._candidate(job)
                 if symbol_id is None:
                     break
                 state = job["pipeline"][symbol_id]
@@ -124,7 +134,8 @@ class PipelineExecutor:
                 try:
                     self._process(job, symbol_id, state)
                 except Exception as exc:
-                    state["attempts"] += 1
+                    if not (self.store is not None and hasattr(self.store, "claim_next_symbol")):
+                        state["attempts"] += 1
                     state["last_error"] = type(exc).__name__
                     if state["attempts"] >= max_attempts:
                         state["status"] = "failed"
@@ -132,7 +143,24 @@ class PipelineExecutor:
                         job["degraded_count"] += 1
                     else:
                         state["status"] = "pending"
+                    if self.store is not None and hasattr(self.store, "update_symbol"):
+                        self.store.update_symbol(
+                            job_id,
+                            symbol_id,
+                            status="failed" if state["status"] == "failed" else "pending",
+                            attempts=state["attempts"],
+                            last_error=state["last_error"],
+                            doc=job["docs"].get(symbol_id),
+                        )
                 finally:
+                    if self.store is not None and hasattr(self.store, "update_symbol") and state["status"] == "done":
+                        self.store.update_symbol(
+                            job_id,
+                            symbol_id,
+                            status="done",
+                            attempts=state.get("attempts", 0),
+                            doc=job["docs"].get(symbol_id),
+                        )
                     self._leased -= 1
                 self._fault_symbols += 1
                 if state["status"] in {"done", "failed"}:

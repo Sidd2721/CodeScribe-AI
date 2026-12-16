@@ -7,17 +7,17 @@ The backend ledger is complete through B-23. The table below mirrors
 
 | Task | Status | Final evidence | Known gap |
 |---|---|---|---|
-| B-01 | partial | `pytest tests/unit/test_health.py -q` -> 3 passed | Live Flask/curl smoke is blocked by the managed host's isolated localhost network namespace. |
+| B-01 | partial | `pytest tests/unit/test_health.py -q` -> 3 passed; default Flask CLI plus curl on port 5002 returned health 200 `application/json` and unknown-route 404 `application/problem+json` | Port 5000 is reserved by the managed host: Flask starts there, but curl cannot connect. The exact port-5000 acceptance remains unproven. |
 | B-02 | done | `pytest tests/unit/test_security_basic.py -q` -> 26 passed | C-owned security suite is a later integration concern. |
 | B-03 | done | `pytest tests/unit/test_analysis.py -q` -> 7 passed | None known in the acceptance scope. |
 | B-04 | done | graph + property command -> 5 passed | None known in the acceptance scope. |
-| B-05 | partial | `pytest tests/contract -q` -> 3 passed | Clean-branch route smoke remains coupled to the shared auth/database integration. |
-| B-06 | partial | `pytest tests/unit/test_auth_db.py -q` -> 6 passed | `TEST_DATABASE_URL` is unset; live Neon/Postgres acceptance was not run. |
+| B-05 | done | `pytest tests/contract -q` -> 3 passed in 2.41s | Auth/database/quota dependencies are tracked; contract coverage is green. |
+| B-06 | done | `pytest tests/integration -q` with disposable Neon `codescribe_test` via `TEST_DATABASE_URL` -> 20 passed; supplemental Neon smoke -> `neon-standard-smoke ok 3 1 3` | The test database is disposable project infrastructure and must be retained or recreated for future live reruns. |
 | B-07 | done | `pytest tests/integration/test_auth_policy.py -q` -> 2 passed | None known in the acceptance scope. |
-| B-08 | partial | Structural contract validation passed (3 tests) | Spectral and Schemathesis executables are unavailable, so their lint/live checks have no result. |
+| B-08 | done | Spectral 6.17.1 with root `.spectral.yaml` -> no error-severity results; contract suite -> 3 passed; live Schemathesis 3.38.5 against Flask -> 17/17 `not_a_server_error` checks passed and API probing succeeded | The installed CLI uses `--base-url`; managed port 5000 is reserved, so the live HTTP run used port 5002. |
 | B-09 | done | `pytest tests/unit/test_router.py -q` -> 5 passed | Live provider calls are intentionally disabled. |
 | B-10 | done | verifier + prompt tests -> 6 passed | None known in the acceptance scope. |
-| B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed | In-memory executor is the deterministic local implementation; live SQL lease behavior needs Neon. |
+| B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed; normalized Postgres lease implementation is now committed | Live Neon smoke is supplemental; the acceptance suite remains deterministic in-memory coverage. |
 | B-12 | done | API-quality tests -> 4 passed | None known in the acceptance scope. |
 | B-13 | done | ingest tests -> 3 passed | External GitHub behavior is covered through the local fixture override. |
 | B-14 | done | rate-limit tests -> 3 passed | Postgres path is wired and requires a configured database for live execution. |
@@ -27,19 +27,24 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-18 | done | property suite -> 6 passed | Hypothesis bounds are intentionally finite for CI runtime. |
 | B-19 | done | query-budget test -> 1 passed | EXPLAIN statements are documented targets; no live Neon plan was captured. |
 | B-20 | done | evaluation suite -> 1 passed (30 golden symbols) | Corpus is deterministic/fake-provider; live evaluation is optional and was not run. |
-| B-21 | partial | `mutmut run` unavailable; blocker recorded in `docs/MUTATION.md` | No mutation score can be claimed until CI or an environment with mutmut runs it. |
+| B-21 | partial | `mutmut==3.8.0` installed; `mutmut run` reports that WSL is required on Windows | No mutation score can be claimed until CI/Linux runs it. |
 | B-22 | done | benchmark dry-run exited 0 and wrote JSON/Markdown artifacts for five pinned repositories | Dry-run records planned fake-provider work, not real repository timings. |
 | B-23 | done | This report and the mirrored ledger evidence | The partial/blocked items above remain open honestly. |
 
 ## Final acceptance rerun summary
 
 The final matrix reran the available pytest accepts: B-01 (3), B-02 (26),
-B-03 (7), B-04 (5), B-05 (3), B-06 (6), B-07 (2), B-09 (5), B-10 (6),
+B-03 (7), B-04 (5), B-05 (3), B-06 (20 integration tests against `TEST_DATABASE_URL`), B-07 (2), B-09 (5), B-10 (6),
 B-11 (2), B-12 (4), B-13 (3), B-14 (3), B-15 (1), B-16 (1), B-17 (2),
-B-18 (6), B-19 (1), and B-20 (1); all passed. The B-22 dry-run was rerun
-with the workspace ACL elevation and exited 0, writing the expected artifacts.
-B-08's missing Spectral/Schemathesis tools and B-21's missing mutmut command
-remain environment blockers; B-01's live curl smoke remains namespace-blocked.
+B-18 (6), B-19 (1), and B-20 (1); all passed. The supplemental Neon smoke
+returned `neon-standard-smoke ok 3 1 3`, and the Postgres integration
+acceptance used the disposable `TEST_DATABASE_URL` database. Spectral lint completed with no
+error-severity results under the root `.spectral.yaml`, and live Schemathesis
+reported 17/17 zero-5xx checks over the equivalent port-5002 HTTP harness.
+The B-22 dry-run was rerun with workspace ACL
+elevation and exited 0, writing the expected artifacts. B-01's live curl smoke
+and B-21 remains Windows-platform-blocked. Port 5000 itself is reserved by
+the managed host, so the B-08 live run used port 5002.
 
 The staged-secret check was clean before every Agent B commit. No force-pushes
 were used.
