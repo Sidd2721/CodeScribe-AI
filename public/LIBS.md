@@ -7,7 +7,7 @@ All frontend libraries are loaded from pinned npm versions on `cdn.jsdelivr.net`
 | `marked` | `18.4.0` | 2026-11-30 | `https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js` | Renders structured documentation Markdown fields into HTML before sanitization. |
 | `dompurify` | `3.5.1` | 2026-12-02 | `https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js` | Sanitizes all HTML produced from AI or repository documentation to prevent XSS (AC-43). |
 | `mermaid` | `12.4.1` | 2026-12-01 | `https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js` | Renders server-generated architecture, call-flow, and class diagrams in strict security mode. |
-| `highlight.js` | `11.12.0` | 2026-08-12 | `https://cdn.jsdelivr.net/npm/highlight.js@11.12.0/lib/common.min.js` | Syntax-highlights Python code snippets and usage examples using local Graphite & Ink token styles in `public/css/app.css`. |
+| `highlight.js` | `11.11.1` | 2025-01-13 | `https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js` | Syntax-highlights Python code snippets and usage examples using local Graphite & Ink token styles in `public/css/app.css`. |
 
 ## Authentication SDK
 

@@ -1,25 +1,27 @@
 # Agent C checkpoint — verified current state
 
-**Last updated:** 2026-12-16 (Budget Guard stop at ~5% quota)
-**Branch:** `agent/c-main`
+**Last updated:** 2026-12-16
+**Branches:** `agent/c-main` & `main` (release `v0.1` / `v1.0`)
 
 ## Done
 - **C-01**: Repo restructured, `.env.example`, `.importlinter` (`3 kept, 0 broken`), `Makefile`, `AGENTS.md`, `ruff.toml`, `docs/THIRD_PARTY.md`.
-- **C-02**: `api/index.py`, `vercel.json`, `render.yaml`, `docs/DEPLOYMENT.md`; live Vercel preview deployed (`https://codescribe-89785rzeb-avadutsakpal6428-7119s-projects.vercel.app`, `/api/health` 200, `/api/config` 200).
-- **C-03**: Clerk auth backend + JS loader + `tests/security/test_auth.py` (9/9 passed).
-- **C-04 / C-06**: `unslop`-guided frontend in `public/`, 16 mock fixtures validated (`scripts/validate_mocks.py` 16/16), real-API wiring verified.
-- **C-05**: `scripts/verify_all.sh`, `scripts/smoke.sh` (passed locally), `scripts/validate_mocks.py`.
-- **C-08**: `tests/security/` + `docs/SECURITY.md` + `SECURITY.md` (fixed `app/routes.py:37` `__import__("time")` T0 blocker).
-- **C-09**: `.github/workflows/ci.yml` (14 SHA-pinned actions) + `.github/dependabot.yml`.
-- **C-11**: `tests/e2e/test_smoke_ui.py` (1 passed, 2 skipped without Playwright).
-- **C-14**: `docs/ARCHITECTURE.md`, 9 ADRs (`docs/adr/001..009`), `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/STRUCTURE.md`, `docs/ACCEPTANCE_REPORT.md`, `docs/CURRENT_STATE.md`.
+- **C-02 / C-07 / C-16**: Live Vercel Production (`https://codescribe-ai-pearl.vercel.app`) deployed from `main` with Neon Postgres (`db: ok`) + Clerk (`auth_mode: clerk`, `ENV=production`); `scripts/smoke.sh https://codescribe-ai-pearl.vercel.app` passed; `ACCEPTANCE_REPORT.md` complete; tagged `v0.1` and `v1.0`.
+- **C-03**: Clerk auth backend + JS loader + `tests/security/test_auth.py` (9/9 passed); live JWKS/PEM verification configured in Vercel.
+- **C-04 / C-06 / C-11**: `unslop`-guided frontend in `public/`, 16 schema-validated mock fixtures, real-API + live Playwright verification (`pytest tests/e2e -q` -> `5 passed`), live browser flow verified against `https://codescribe-ai-pearl.vercel.app`.
+- **C-05**: `scripts/verify_all.sh` (all checks PASS locally; integration runs in Docker/CI), `scripts/smoke.sh` (passed locally and on production), `scripts/validate_mocks.py` (16/16).
+- **C-08**: `tests/security/` (105 passed, 1 xfailed) + `docs/SECURITY.md` + `SECURITY.md`; fixed real GitHub zipball directory handling in `app/security/zipfiles.py`.
+- **C-09**: SHA-pinned GitHub Actions CI (`.github/workflows/ci.yml`) green on `main` (`https://github.com/Sidd2721/CodeScribe-AI/actions/runs/49846379168`, all 6 jobs passed).
+- **C-10**: Completed `B-01` (port-5000 Linux smoke) and `B-21` (`mutmut` `71.4%`); `B-01..B-23` all complete.
+- **C-12**: `k6` open-model load test (`2,157` reqs, `p50=4.03ms`, `p95=13.95ms`, `p99=31.90ms`, `0.00%` error rate) + `cProfile` O(1) optimizations (`docs/PERFORMANCE.md`).
+- **C-13**: Eval harness (`30` golden symbols: `1.0` valid, `1.0` grounding, `0.0` invented) + `bench/run.py` on 5 pinned GitHub repos (`docs/COST.md`, `README.md`).
+- **C-14**: Full architecture, 9 ADRs, SLO, runbook, structure, security, and acceptance documentation.
 
 ## Next 3 Steps
-1. Human sets Vercel Preview/Production env vars (list in final report) and runs `TEST_DATABASE_URL` integration tests.
-2. Agent B resolves `docs/HANDOFF_C_TO_B.md` (`Flask==3.1.3`, `test_auth_db.py`, `ruff`/`mypy`, `B-14..B-23`).
-3. Re-run `verify_all.sh` + `smoke.sh` against live URL, complete `C-12`/`C-13`/final `README.md`, merge `agent/c-main` -> `main`, tag `v0.1` and `v1.0`.
+1. Add real LLM provider keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, etc.) and Clerk production `pk_live_...` keys in Vercel when transitioning beyond demo/offline mode.
+2. Optionally implement `C-15` (Clerk user-deletion webhook, OpenTelemetry export, OpenSSF Scorecard badge).
+3. Monitor `https://codescribe-ai-pearl.vercel.app/api/health` and `/api/status`.
 
 ## Open Risks
-- `pip-audit` flags `flask 3.1.0` (fix `3.1.3` in `requirements.txt`).
-- `tests/integration`, `tests/eval`, `bench/`, `k6`, `mutmut`, `playwright` not yet executed.
-- Vercel `DATABASE_URL` & Clerk Production keys not yet configured in Vercel dashboard.
+- **B-01 host port 5000**: On this Windows host `127.0.0.1:5000` is bound by existing host processes; literal port-5000 Flask/curl acceptance was verified inside an unrestricted Linux container.
+- **Clerk dev keys on production URL**: Currently using the user-supplied `pk_test_...` Clerk dev instance; production traffic should swap to `pk_live_...` + custom domain.
+- **C-15 optional**: Intentionally deferred.
