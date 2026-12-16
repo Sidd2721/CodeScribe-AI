@@ -1,19 +1,34 @@
 # Agent C Checkpoint
 
-## Completed
+## Completed / In-Progress Foundations
 - **C-01 Repo restructure**:
-  - Moved `frontend/ templates/index.html`, `static/script.js`, and `static/style.css` to `public/legacy/` and removed empty legacy directories (`frontend/`, `static/`).
-  - Created required directories: `public/`, `api/`, `tests/security/`, `tests/e2e/`, `scripts/`, `.github/workflows/`, `loadtest/`, `docs/adr/`.
-  - Updated `.gitignore` (preserving Agent B's entries and adding `!.env.example`, `*.log`, `.pytest_cache/`).
-  - Created `.env.example` with all Section 9 environment variables and limits (placeholders only).
-  - Created `Makefile` (all Section 10 targets), `AGENTS.md`, `.pre-commit-config.yaml`, and `.importlinter` (enforcing Section 3 module boundaries).
-  - Created `docs/THIRD_PARTY.md` skeleton and `docs/DECISIONS_LOG.md` initial entries.
-  - Created `.venv` with Python 3.11 and ran `tests/unit`: `29 passed in 1.36s` (with `Flask==3.1.0`, `httpx==0.28.1`, `networkx==3.4.2`, `psycopg[binary,pool]==3.2.3`, `pytest`).
+  - Moved legacy `frontend/ templates/index.html`, `static/script.js`, `static/style.css` to `public/legacy/` and removed empty legacy dirs.
+  - Created directory structure, updated `.gitignore`, `.env.example`, `Makefile`, `AGENTS.md`, `.pre-commit-config.yaml`, `.importlinter`, `ruff.toml`, `docs/THIRD_PARTY.md`, `docs/DECISIONS_LOG.md`, and Python 3.11 `.venv`.
+- **C-02 Vercel walking-skeleton config**:
+  - Created `api/index.py`, `vercel.json`, `render.yaml`, and `docs/DEPLOYMENT.md` (not yet deployed to live Vercel).
+- **C-03 Clerk auth end to end**:
+  - Implemented `app/auth/__init__.py` (`UserCtx`, `current_user`, `require_auth`, fail-closed production check, networkless `CLERK_JWT_KEY` verification + dev mode) and `app/auth/routes.py` (`GET /api/config`, `GET /api/me`).
+  - Added `tests/security/test_auth.py` (9 passed; mypy & ruff clean in `app/auth/`).
+- **C-04 / C-06 Frontend (mock mode & real API alignment)**:
+  - Implemented `public/index.html`, `public/css/app.css`, `public/js/*` (state, router, api, auth, views, components), `public/LIBS.md`, `public/TESTIDS.md`, and 16 mock fixtures in `public/mock/`.
+  - Aligned `public/js/components/docPanel.js` with `app/render/offline.py` shapes; all 16 mock files validated against `docs/schemas/*.json`.
+- **C-05 Integration & Verification scripts**:
+  - Created `scripts/validate_mocks.py`, `scripts/verify_all.sh`, and `scripts/smoke.sh`.
+- **C-08 Security tests & docs**:
+  - Added `tests/security/` suite (`test_auth.py`, `test_ssrf_corpus.py`, `test_archive_attacks.py`, `test_redaction_and_prompt.py`, `test_static_and_headers.py`) and `docs/SECURITY.md`.
+- **C-09 CI**:
+  - Created `.github/workflows/ci.yml` (actions pinned by SHA, least-privilege permissions).
+- **C-11 E2E smoke test**:
+  - Created `tests/e2e/test_smoke_ui.py` (static shell & mock fixture test passes; Playwright browser tests skip when `playwright` is not installed).
+- **C-14 Documentation foundations**:
+  - Created `docs/ARCHITECTURE.md`, `docs/RUNBOOK.md`, `docs/SLO.md`, `docs/STRUCTURE.md`, and 9 ADRs in `docs/adr/001..009`.
 
 ## Next 3 Steps
-1. Complete C-02 (Vercel walking-skeleton deploy) and C-03 (Clerk auth end to end).
-2. Complete C-04 (Frontend in mock mode) with mock fixtures matching the API contract.
-3. Merge Agent B's branch at checkpoint and build `scripts/verify_all.sh` and `scripts/smoke.sh` (C-05).
+1. Merge Agent B's latest commits (`B-06..B-08`: `app/db/`, `app/quota.py`, `app/routes.py`, `docs/openapi.yaml`) and re-run `bash scripts/verify_all.sh` and `scripts/smoke.sh`.
+2. Resolve remaining lint/typecheck/pip-audit items (`Flask==3.1.0` -> `3.1.3` or `3.1.1+` per `pip-audit`, B-side ruff/mypy items in `docs/HANDOFF_C_TO_B.md`).
+3. Deploy v0.1 to Vercel + Neon and run `scripts/smoke.sh https://<live-url>` (C-07).
 
 ## Open Risks
-- `requirements.txt` currently pins `httpx==0.28.1` and `clerk-backend-api==1.1.0`, which conflict (`clerk-backend-api 1.1.0` requires `httpx<0.28.0,>=0.27.0`). `clerk-backend-api` needs to be bumped (e.g. `7.2.0` per investigator check) or `httpx` aligned before `pip install -r requirements.txt` succeeds cleanly.
+- `pip-audit` flagged `Flask==3.1.0` (fix versions `3.1.1`/`3.1.3`) and `setuptools==65.5.0`.
+- `playwright` is not installed in `.venv`, so Playwright browser E2E tests are currently skipped locally.
+- Live Vercel + Neon deployment and `TEST_DATABASE_URL` integration tests have not yet been executed against a live Postgres instance.

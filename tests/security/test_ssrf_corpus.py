@@ -6,7 +6,6 @@ import pytest
 
 from app.security import GitHubURLRejected, parse_github_url, validate_redirect_hop
 
-
 HOSTILE_URLS = [
     # IPv4 loopback & unspecified
     "https://127.0.0.1/owner/repo",

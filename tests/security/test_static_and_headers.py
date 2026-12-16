@@ -9,7 +9,6 @@ from flask import Response
 
 from app.security import apply_security_headers, scan_and_redact, wrap_untrusted_code
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 APP_DIR = REPO_ROOT / "app"
 

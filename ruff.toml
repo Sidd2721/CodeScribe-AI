@@ -1,0 +1,12 @@
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    "tests/fixtures",
+    "public/legacy",
+    "ref",
+    ".venv",
+]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
