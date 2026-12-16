@@ -1,7 +1,7 @@
 # Pinned development, testing, and CI tools
 pytest==8.3.3
 jsonschema==4.23.0
-hypothesis==6.122.1
+hypothesis==6.170.27
 # --- agent C ---
 ruff==0.8.4
 mypy==1.13.0
