@@ -3,9 +3,34 @@ import * as auth from './auth.js';
 import { api } from './api.js';
 import { router, startRouter } from './router.js';
 
-if (new URLSearchParams(window.location.search).get('ui') === 'v2') {
-  window.location.replace(`./v2/index.html${window.location.search}${window.location.hash}`);
+async function applyDefaultUi() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedUi = params.get('ui');
+
+  if (requestedUi === 'legacy') return false;
+
+  if (requestedUi === 'v2') {
+    window.location.replace(`./v2/index.html${window.location.search}${window.location.hash}`);
+    return true;
+  }
+
+  try {
+    const response = await fetch('./ui-flags.json', { cache: 'no-store' });
+    if (!response.ok) return false;
+    const flags = await response.json();
+    if (flags.default === 'v2') {
+      window.location.replace(`./v2/index.html${window.location.search}${window.location.hash}`);
+      return true;
+    }
+  } catch {
+    // Keep the legacy shell available if the rollout flag cannot be read.
+  }
+
+  return false;
 }
+
+// Prevent the legacy application from booting while the root route redirects.
+if (await applyDefaultUi()) await new Promise(() => {});
 
 let currentRetryFn = null;
 
