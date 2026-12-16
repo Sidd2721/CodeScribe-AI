@@ -1,0 +1,67 @@
+{
+  "root": {
+    "id": "project::root",
+    "kind": "project",
+    "name": "codescribe-sample",
+    "doc_status": "ready",
+    "children": [
+      {
+        "id": "app.py",
+        "kind": "module",
+        "name": "app.py",
+        "qualified_name": "app",
+        "path": "app.py",
+        "doc_status": "ready",
+        "children": [
+          {
+            "id": "app.py::normalize",
+            "kind": "function",
+            "name": "normalize",
+            "qualified_name": "normalize",
+            "path": "app.py",
+            "doc_status": "ready",
+            "children": []
+          },
+          {
+            "id": "app.py::main",
+            "kind": "function",
+            "name": "main",
+            "qualified_name": "main",
+            "path": "app.py",
+            "doc_status": "ready",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "pkg/util.py",
+        "kind": "module",
+        "name": "util.py",
+        "qualified_name": "pkg.util",
+        "path": "pkg/util.py",
+        "doc_status": "degraded",
+        "children": [
+          {
+            "id": "pkg/util.py::Helper",
+            "kind": "class",
+            "name": "Helper",
+            "qualified_name": "Helper",
+            "path": "pkg/util.py",
+            "doc_status": "ready",
+            "children": [
+              {
+                "id": "pkg/util.py::Helper.run",
+                "kind": "method",
+                "name": "run",
+                "qualified_name": "Helper.run",
+                "path": "pkg/util.py",
+                "doc_status": "degraded",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

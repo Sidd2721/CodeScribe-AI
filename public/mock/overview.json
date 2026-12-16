@@ -1,0 +1,20 @@
+{
+  "title": "CodeScribe Sample Repository",
+  "summary": "A compact Python project demonstrating input normalization and helper execution.",
+  "components": [
+    {
+      "name": "CLI Entry & Normalization",
+      "description": "Normalizes raw text inputs and coordinates execution.",
+      "symbols": ["app.py::main", "app.py::normalize"]
+    },
+    {
+      "name": "Execution Helpers",
+      "description": "Processes normalized payloads via Helper.",
+      "symbols": ["pkg/util.py::Helper", "pkg/util.py::Helper.run"]
+    }
+  ],
+  "reading_order": ["app.py::normalize", "pkg/util.py::Helper", "pkg/util.py::Helper.run", "app.py::main"],
+  "labels": {
+    "inferred_sections": ["components", "reading_order"]
+  }
+}
