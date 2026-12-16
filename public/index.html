@@ -1,21 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeScribe AI</title>
+  <title>CodeScribe AI — Python Repository Documentation</title>
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css" />
 </head>
 <body>
-  <main style="font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem;">
-    <h1>CodeScribe AI</h1>
-    <p>Walking skeleton — static frontend served from <code>public/</code>, API routed to <code>/api/index.py</code>.</p>
-    <pre id="health-status">Checking /api/health...</pre>
+  <header class="topbar">
+    <div class="brand">
+      <span>CodeScribe AI</span>
+      <span id="auth-badge" class="badge badge-neutral">Loading...</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Primary navigation">
+      <button type="button" class="nav-tab" data-screen="analyze" aria-selected="true">Analyze</button>
+      <button type="button" class="nav-tab" data-screen="workspace" aria-selected="false">Workspace</button>
+      <button type="button" class="nav-tab" data-screen="diagrams" aria-selected="false">Diagrams</button>
+      <button type="button" class="nav-tab" data-screen="insights" aria-selected="false">Insights</button>
+      <button type="button" class="nav-tab" data-screen="history" aria-selected="false">History</button>
+      <button type="button" class="nav-tab" data-screen="status" aria-selected="false">Status</button>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" id="theme-toggle" class="btn">Dark theme</button>
+      <button type="button" id="sign-in-btn" class="btn btn-primary hidden">Sign in</button>
+      <button type="button" id="sign-out-btn" class="btn hidden">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="alert hidden" role="alert" aria-live="assertive">
+      <div>
+        <strong id="error-title">Error</strong>
+        <p id="error-detail" style="margin: 0.25rem 0 0 0;"></p>
+      </div>
+      <button type="button" id="error-dismiss" class="btn">Dismiss</button>
+    </div>
+
+    <div id="warning-banner" class="alert alert-warning hidden" role="status" aria-live="polite">
+      <div id="warning-detail"></div>
+    </div>
+
+    <!-- ANALYZE SCREEN -->
+    <section data-panel="analyze">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h1 style="margin: 0; font-size: 1.35rem;">Analyze Python Code</h1>
+          <button type="button" id="load-sample-btn" class="btn">Load sample</button>
+        </div>
+        <p style="color: var(--text-muted); margin-top: 0.35rem;">
+          Deterministic AST extraction + graph ranking, with verified AI explanations or offline docs.
+        </p>
+
+        <div class="row" style="margin-bottom: 0.9rem;">
+          <button type="button" class="btn btn-primary" data-source-tab="paste" aria-pressed="true">Paste Python</button>
+          <button type="button" class="btn" data-source-tab="github" aria-pressed="false">GitHub URL</button>
+          <button type="button" class="btn" data-source-tab="zip" aria-pressed="false">Upload .zip (max 4 MB)</button>
+        </div>
+
+        <form id="analyze-form">
+          <div id="source-paste-box" class="field">
+            <label for="code-input">Python Source Code</label>
+            <textarea id="code-input" class="code-input" placeholder="Paste Python code here..."></textarea>
+          </div>
+
+          <div id="source-github-box" class="field hidden">
+            <label for="github-url">Public GitHub Repository URL</label>
+            <input id="github-url" type="url" placeholder="https://github.com/owner/repo" />
+            <label for="github-ref" style="margin-top: 0.5rem;">Branch or Tag (optional)</label>
+            <input id="github-ref" type="text" placeholder="main" />
+          </div>
+
+          <div id="source-zip-box" class="field hidden">
+            <label for="zip-file">Repository Archive (.zip, max 4 MB)</label>
+            <input id="zip-file" type="file" accept=".zip" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="mode-select">Documentation Mode</label>
+              <select id="mode-select">
+                <option value="quick">Quick (Offline AST only)</option>
+                <option value="standard">Standard (AI + Verifier, signed-in)</option>
+              </select>
+            </div>
+            <div class="field" style="display: flex; align-items: flex-end; padding-bottom: 0.45rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                <input id="include-tests" type="checkbox" checked />
+                Include test files
+              </label>
+            </div>
+          </div>
+
+          <p id="privacy-notice" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0;"></p>
+          <button type="submit" class="btn btn-primary">Generate Documentation</button>
+        </form>
+      </div>
+
+      <div id="progress-card" class="card hidden" aria-live="polite">
+        <h2 style="margin-top: 0; font-size: 1.1rem;">Job Progress</h2>
+        <p id="progress-summary" style="margin: 0.25rem 0;"></p>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill" style="width: 0%;"></div></div>
+        <p id="progress-meta" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0;"></p>
+      </div>
+
+      <div id="mock-error-simulator" class="card hidden">
+        <h2 style="margin-top: 0; font-size: 1rem;">Mock Error State Simulator</h2>
+        <div class="row">
+          <select id="simulate-error-select" style="max-width: 280px;"></select>
+          <button type="button" id="simulate-error-btn" class="btn">Trigger Error</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE SCREEN -->
+    <section data-panel="workspace" class="hidden">
+      <div class="card row" style="justify-content: space-between;">
+        <div>
+          <h1 id="overview-title" style="margin: 0; font-size: 1.25rem;">Workspace</h1>
+          <p id="overview-summary" style="margin: 0.2rem 0 0 0; color: var(--text-muted);"></p>
+        </div>
+        <div class="row">
+          <button type="button" id="export-md-btn" class="btn">Export Markdown (.zip)</button>
+          <button type="button" id="export-json-btn" class="btn">Export JSON</button>
+          <button type="button" id="export-html-btn" class="btn">Export HTML</button>
+        </div>
+      </div>
+
+      <div class="workspace-layout">
+        <aside class="card" aria-label="Symbol navigation">
+          <label for="tree-filter" class="sr-only">Filter symbols</label>
+          <input id="tree-filter" type="text" placeholder="Filter symbols..." />
+          <ul id="symbol-tree" class="tree-list"></ul>
+        </aside>
+        <article id="symbol-detail" class="card">
+          <p style="color: var(--text-muted);">Select a symbol from the tree to inspect its documentation and AST evidence.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIAGRAMS SCREEN -->
+    <section data-panel="diagrams" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h1 style="margin: 0; font-size: 1.25rem;">Mermaid Diagrams</h1>
+          <div class="row">
+            <select id="diagram-type" aria-label="Diagram type" style="width: auto;">
+              <option value="architecture">Architecture</option>
+              <option value="callflow">Callflow</option>
+              <option value="class">Class</option>
+            </select>
+            <input id="diagram-root" type="text" placeholder="Root symbol (optional)" style="width: 190px;" />
+            <input id="diagram-depth" type="number" min="1" max="6" value="3" aria-label="Depth" style="width: 75px;" />
+            <button type="button" id="diagram-refresh-btn" class="btn btn-primary">Render</button>
+          </div>
+        </div>
+        <p id="diagram-meta" style="color: var(--text-muted); font-size: 0.85rem;"></p>
+        <div id="mermaid-container" class="mermaid-box"></div>
+        <details style="margin-top: 0.75rem;">
+          <summary>Raw Mermaid source</summary>
+          <pre id="diagram-raw" class="code-block"></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- INSIGHTS SCREEN -->
+    <section data-panel="insights" class="hidden">
+      <h1 style="font-size: 1.25rem; margin-top: 0;">Repository Insights</h1>
+      <div id="insights-content"></div>
+    </section>
+
+    <!-- HISTORY SCREEN -->
+    <section data-panel="history" class="hidden">
+      <div class="card row" style="justify-content: space-between;">
+        <h1 style="margin: 0; font-size: 1.25rem;">Job History &amp; Privacy</h1>
+        <div class="row">
+          <button type="button" id="export-my-data-btn" class="btn">Export My Data</button>
+          <button type="button" id="erase-my-data-btn" class="btn btn-danger">Erase My Data</button>
+        </div>
+      </div>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Job ID</th><th>Source</th><th>Mode</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STATUS SCREEN -->
+    <section data-panel="status" class="hidden">
+      <h1 style="font-size: 1.25rem; margin-top: 0;">System Health &amp; 24h Status</h1>
+      <div id="status-content"></div>
+    </section>
   </main>
-  <script>
-    fetch("/api/health")
-      .then((r) => r.json())
-      .then((d) => { document.getElementById("health-status").textContent = JSON.stringify(d, null, 2); })
-      .catch((e) => { document.getElementById("health-status").textContent = "Error: " + e; });
-  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

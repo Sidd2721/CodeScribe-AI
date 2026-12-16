@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "job_id": "11111111-2222-4333-8444-555555555555",
+      "status": "done",
+      "mode": "standard",
+      "source": {
+        "kind": "paste",
+        "label": "pasted-snippet.py"
+      },
+      "stats": {
+        "files": 3,
+        "symbols": 4,
+        "bytes": 1840
+      },
+      "created_at": "2026-12-16T12:00:00Z",
+      "expires_at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "job_id": "22222222-3333-4444-8555-666666666666",
+      "status": "done_degraded",
+      "mode": "quick",
+      "source": {
+        "kind": "github",
+        "label": "pallets/flask@main"
+      },
+      "stats": {
+        "files": 24,
+        "symbols": 142,
+        "bytes": 94210
+      },
+      "created_at": "2026-12-15T18:30:00Z",
+      "expires_at": "2026-12-29T18:30:00Z"
+    }
+  ],
+  "next_cursor": null
+}

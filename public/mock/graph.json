@@ -1,0 +1,14 @@
+{
+  "nodes": [
+    { "id": "app.py::normalize", "kind": "function", "name": "normalize", "rank": 0.34, "level": 0 },
+    { "id": "pkg/util.py::Helper.run", "kind": "method", "name": "Helper.run", "rank": 0.1, "level": 0 },
+    { "id": "pkg/util.py::Helper", "kind": "class", "name": "Helper", "rank": 0.14, "level": 1 },
+    { "id": "app.py::main", "kind": "function", "name": "main", "rank": 0.42, "level": 2 }
+  ],
+  "edges": [
+    { "source": "app.py::main", "target": "app.py::normalize", "type": "calls", "confidence": "resolved" },
+    { "source": "app.py::main", "target": "pkg/util.py::Helper", "type": "instantiates", "confidence": "resolved" },
+    { "source": "app.py::main", "target": "pkg/util.py::Helper.run", "type": "calls", "confidence": "ambiguous" }
+  ],
+  "cycles": []
+}
