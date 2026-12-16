@@ -14,7 +14,7 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-05 | done | `pytest tests/contract -q` -> 3 passed in 2.41s | Auth/database/quota dependencies are tracked; contract coverage is green. |
 | B-06 | done | `pytest tests/integration -q` with disposable Neon `codescribe_test` via `TEST_DATABASE_URL` -> 20 passed; supplemental Neon smoke -> `neon-standard-smoke ok 3 1 3` | The test database is disposable project infrastructure and must be retained or recreated for future live reruns. |
 | B-07 | done | `pytest tests/integration/test_auth_policy.py -q` -> 2 passed | None known in the acceptance scope. |
-| B-08 | partial | Spectral 6.17.1 with root `.spectral.yaml` -> no error-severity results; contract suite -> 3 passed; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; zero-5xx runtime coverage remains unproven. |
+| B-08 | done | Spectral 6.17.1 with root `.spectral.yaml` -> no error-severity results; contract suite -> 3 passed; live Schemathesis 3.38.5 against Flask -> 17/17 `not_a_server_error` checks passed and API probing succeeded | The installed CLI uses `--base-url`; managed port 5000 is reserved, so the live HTTP run used port 5002. |
 | B-09 | done | `pytest tests/unit/test_router.py -q` -> 5 passed | Live provider calls are intentionally disabled. |
 | B-10 | done | verifier + prompt tests -> 6 passed | None known in the acceptance scope. |
 | B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed; normalized Postgres lease implementation is now committed | Live Neon smoke is supplemental; the acceptance suite remains deterministic in-memory coverage. |
@@ -39,11 +39,12 @@ B-11 (2), B-12 (4), B-13 (3), B-14 (3), B-15 (1), B-16 (1), B-17 (2),
 B-18 (6), B-19 (1), and B-20 (1); all passed. The supplemental Neon smoke
 returned `neon-standard-smoke ok 3 1 3`, and the Postgres integration
 acceptance used the disposable `TEST_DATABASE_URL` database. Spectral lint completed with no
-error-severity results under the root `.spectral.yaml`, while Schemathesis loaded the schema but its HTTP
-probes timed out at localhost. The B-22 dry-run was rerun with workspace ACL
+error-severity results under the root `.spectral.yaml`, and live Schemathesis
+reported 17/17 zero-5xx checks over the equivalent port-5002 HTTP harness.
+The B-22 dry-run was rerun with workspace ACL
 elevation and exited 0, writing the expected artifacts. B-01's live curl smoke
-and B-08's Schemathesis runtime remain namespace-blocked; B-06's exact test
-B-21 remains Windows-platform-blocked.
+and B-21 remains Windows-platform-blocked. Port 5000 itself is reserved by
+the managed host, so the B-08 live run used port 5002.
 
 The staged-secret check was clean before every Agent B commit. No force-pushes
 were used.
