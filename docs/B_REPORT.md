@@ -14,10 +14,10 @@ The backend ledger is complete through B-23. The table below mirrors
 | B-05 | done | `pytest tests/contract -q` -> 3 passed in 2.41s | Auth/database/quota dependencies are tracked; contract coverage is green. |
 | B-06 | partial | `pytest tests/integration -q` -> 19 passed; supplemental Neon smoke -> `neon-standard-smoke ok 3 1 3` | The exact `TEST_DATABASE_URL` integration harness is not configured; the smoke used `DATABASE_URL` and does not replace that acceptance. |
 | B-07 | done | `pytest tests/integration/test_auth_policy.py -q` -> 2 passed | None known in the acceptance scope. |
-| B-08 | partial | Spectral 6.17.1 -> no error-severity results; contract suite -> 3 passed; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; no project Spectral ruleset is present. |
+| B-08 | partial | Spectral 6.17.1 with root `.spectral.yaml` -> no error-severity results; contract suite -> 3 passed; Schemathesis 3.38.5 loaded 17 operations | Live probes timed out at isolated localhost; zero-5xx runtime coverage remains unproven. |
 | B-09 | done | `pytest tests/unit/test_router.py -q` -> 5 passed | Live provider calls are intentionally disabled. |
 | B-10 | done | verifier + prompt tests -> 6 passed | None known in the acceptance scope. |
-| B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed | The committed acceptance is the in-memory executor; normalized live SQL lease changes remain uncommitted concurrent work. |
+| B-11 | done | `pytest tests/integration/test_pipeline.py -q` -> 2 passed; normalized Postgres lease implementation is now committed | Live Neon smoke is supplemental; the acceptance suite remains deterministic in-memory coverage. |
 | B-12 | done | API-quality tests -> 4 passed | None known in the acceptance scope. |
 | B-13 | done | ingest tests -> 3 passed | External GitHub behavior is covered through the local fixture override. |
 | B-14 | done | rate-limit tests -> 3 passed | Postgres path is wired and requires a configured database for live execution. |
@@ -39,7 +39,7 @@ B-11 (2), B-12 (4), B-13 (3), B-14 (3), B-15 (1), B-16 (1), B-17 (2),
 B-18 (6), B-19 (1), and B-20 (1); all passed. The supplemental Neon smoke
 returned `neon-standard-smoke ok 3 1 3`, but it did not use the missing
 `TEST_DATABASE_URL` harness. Spectral lint completed with no
-error-severity results, while Schemathesis loaded the schema but its HTTP
+error-severity results under the root `.spectral.yaml`, while Schemathesis loaded the schema but its HTTP
 probes timed out at localhost. The B-22 dry-run was rerun with workspace ACL
 elevation and exited 0, writing the expected artifacts. B-01's live curl smoke
 and B-08's Schemathesis runtime remain namespace-blocked; B-06's exact test
