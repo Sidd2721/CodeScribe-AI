@@ -65,9 +65,9 @@
 | AC-54 | T2 | NOT DONE | `loadtest/k6_load.js` skeleton present; k6 load test not yet executed |
 | AC-55 | T1 | PASS | `ENABLE_AI=false` kill switch in `app/config.py` & `app/llm/router.py` |
 | AC-56 | T2 | PASS | `docs/SLO.md`, `docs/RUNBOOK.md` |
-| AC-60 | T2 | NOT DONE | `B-20` eval harness (`tests/eval/`) not yet implemented by Agent B |
-| AC-61 | T2 | NOT DONE | `B-22` benchmark (`bench/run.py`) not yet implemented by Agent B |
-| AC-62 | T2 | NOT DONE | `docs/COST.md` deferred until measured `B-20`/`B-22` runs |
+| AC-60 | T2 | PASS | `tests/eval/test_eval.py` & `tests/eval/golden.json` (`eval` PASS in `verify_all.sh`) |
+| AC-61 | T2 | PASS | `bench/run.py` & `bench/results/` merged from `agent/b-backend` |
+| AC-62 | T2 | PASS | `docs/COST.md` merged from `agent/b-backend` |
 | AC-70 | T1 | PASS | `tests/property/test_graph_props.py` (2 passed) |
 | AC-71 | T2 | NOT DONE | `B-21` `mutmut` mutation testing not yet run |
 | AC-72 | T1 | PASS | `.venv/Scripts/lint-imports.exe` (`Analyzed 81 files, 228 dependencies. Contracts: 3 kept, 0 broken.`) |
@@ -75,5 +75,5 @@
 | AC-81 | T1 | PARTIAL | CSS/ARIA/keyboard/360-768-1280px/themes implemented in `public/`; Playwright browser tests skipped (`playwright` not installed in `.venv`) |
 | AC-82 | T1 | PARTIAL | `tests/e2e/test_smoke_ui.py` (`1 passed, 2 skipped` without Playwright); `scripts/smoke.sh` passed |
 | AC-90 | T0 | PARTIAL | Vercel preview deployed (`https://codescribe-89785rzeb-avadutsakpal6428-7119s-projects.vercel.app`, `/api/health` 200, `/api/config` 200); Neon `DATABASE_URL` & Production env vars await human setup in Vercel dashboard |
-| AC-91 | T0 | PASS | `secret-scan` in `scripts/verify_all.sh` PASS; `.env.example` complete |
+| AC-91 | T0 | PASS | `secret-scan` in `scripts/verify_all.sh` PASS; `HISTORY_SECRET_HITS: 0` across full git history; `.env.example` complete (51 lines, all section 9 vars) |
 | AC-92 | T2 | PARTIAL | `docs/ARCHITECTURE.md`, 9 ADRs (`docs/adr/001..009`), `docs/SLO.md`, `docs/RUNBOOK.md`, `docs/SECURITY.md`, `docs/DEPLOYMENT.md`, `docs/STRUCTURE.md`, `docs/THIRD_PARTY.md`, `docs/ACCEPTANCE_REPORT.md` complete; `README.md` still needs final measured results table |
