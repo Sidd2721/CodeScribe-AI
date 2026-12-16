@@ -1,0 +1,140 @@
+{
+  "app.py::normalize": {
+    "id": "app.py::normalize",
+    "kind": "function",
+    "qualified_name": "normalize",
+    "file": "app.py",
+    "start_line": 4,
+    "end_line": 14,
+    "signature": "def normalize(text: str, strip_whitespace: bool = True) -> str",
+    "params": [
+      { "name": "text", "annotation": "str", "default": null, "kind": "POSITIONAL_OR_KEYWORD" },
+      { "name": "strip_whitespace", "annotation": "bool", "default": "True", "kind": "POSITIONAL_OR_KEYWORD" }
+    ],
+    "returns_annotation": "str",
+    "decorators": [],
+    "existing_docstring": "Normalize user input string.",
+    "doc": {
+      "summary": "Normalizes raw input text by collapsing whitespace and lowercasing.",
+      "description": "Accepts `text` and optionally trims leading and trailing whitespace when `strip_whitespace` is `True`.",
+      "parameters": [
+        { "name": "text", "type": "str", "description": "Input string to normalize." },
+        { "name": "strip_whitespace", "type": "bool", "description": "Whether to strip surrounding whitespace." }
+      ],
+      "returns": "Normalized lowercase string.",
+      "raises": ["ValueError"],
+      "side_effects": [],
+      "notes": "Pure deterministic helper.",
+      "example": "normalize('  Hello ') -> 'hello'",
+      "interpretation_notes": "Verified against AST parameter and return facts."
+    },
+    "doc_tier": "ai",
+    "grounding": { "score": 0.96, "badge": "green", "issues": [] },
+    "provenance": { "provider": "gemini", "model": "gemini-2.5-flash", "cache_hit": false, "prompt_version": "v1", "commit": "abc1234" },
+    "calls": [],
+    "called_by": [{ "source": "app.py::main", "confidence": "resolved" }],
+    "rank": 0.34,
+    "is_entry_point": false
+  },
+  "app.py::main": {
+    "id": "app.py::main",
+    "kind": "function",
+    "qualified_name": "main",
+    "file": "app.py",
+    "start_line": 17,
+    "end_line": 28,
+    "signature": "def main() -> int",
+    "params": [],
+    "returns_annotation": "int",
+    "decorators": [],
+    "existing_docstring": null,
+    "doc": {
+      "summary": "Entry point orchestrating input normalization and Helper execution.",
+      "description": "Reads sample input, calls `normalize`, and invokes `Helper.run`.",
+      "parameters": [],
+      "returns": "Exit status code (0 on success).",
+      "raises": [],
+      "side_effects": ["Writes formatted output to stdout."],
+      "notes": "",
+      "example": "main()",
+      "interpretation_notes": "Entry point detected from __main__ guard."
+    },
+    "doc_tier": "ai",
+    "grounding": { "score": 0.89, "badge": "green", "issues": [] },
+    "provenance": { "provider": "groq", "model": "llama-3.3-70b", "cache_hit": true, "prompt_version": "v1", "commit": "abc1234" },
+    "calls": [
+      { "target": "app.py::normalize", "confidence": "resolved" },
+      { "target": "pkg/util.py::Helper.run", "confidence": "ambiguous" }
+    ],
+    "called_by": [],
+    "rank": 0.42,
+    "is_entry_point": true
+  },
+  "pkg/util.py::Helper": {
+    "id": "pkg/util.py::Helper",
+    "kind": "class",
+    "qualified_name": "Helper",
+    "file": "pkg/util.py",
+    "start_line": 1,
+    "end_line": 22,
+    "signature": "class Helper",
+    "params": [],
+    "returns_annotation": null,
+    "decorators": [],
+    "existing_docstring": "Stateful runner.",
+    "doc": {
+      "summary": "Encapsulates execution of normalized payloads.",
+      "description": "Provides `run` to process normalized strings.",
+      "parameters": [],
+      "returns": "",
+      "raises": [],
+      "side_effects": [],
+      "notes": "",
+      "example": "Helper().run('abc')",
+      "interpretation_notes": ""
+    },
+    "doc_tier": "ai",
+    "grounding": { "score": 0.78, "badge": "amber", "issues": ["Missing explicit attribute list"] },
+    "provenance": { "provider": "gemini", "model": "gemini-2.5-flash", "cache_hit": false, "prompt_version": "v1", "commit": "abc1234" },
+    "calls": [],
+    "called_by": [{ "source": "app.py::main", "confidence": "resolved" }],
+    "rank": 0.14,
+    "is_entry_point": false
+  },
+  "pkg/util.py::Helper.run": {
+    "id": "pkg/util.py::Helper.run",
+    "kind": "method",
+    "qualified_name": "Helper.run",
+    "file": "pkg/util.py",
+    "start_line": 6,
+    "end_line": 22,
+    "signature": "def run(self, value: str) -> dict",
+    "params": [
+      { "name": "self", "annotation": null, "default": null, "kind": "POSITIONAL_OR_KEYWORD" },
+      { "name": "value", "annotation": "str", "default": null, "kind": "POSITIONAL_OR_KEYWORD" }
+    ],
+    "returns_annotation": "dict",
+    "decorators": [],
+    "existing_docstring": null,
+    "doc": {
+      "summary": "Offline AST summary: method `Helper.run(self, value: str) -> dict`.",
+      "description": "Generated from deterministic AST facts because AI verification flagged an unverified identifier.",
+      "parameters": [
+        { "name": "value", "type": "str", "description": "Input value." }
+      ],
+      "returns": "dict",
+      "raises": [],
+      "side_effects": [],
+      "notes": "Degraded to offline tier after verifier check.",
+      "example": "",
+      "interpretation_notes": "Fallback offline doc."
+    },
+    "doc_tier": "offline",
+    "grounding": { "score": 0.52, "badge": "red", "issues": ["AI draft referenced nonexistent symbol `sanitize_extra`"] },
+    "provenance": { "provider": "offline", "model": "ast-deterministic", "cache_hit": false, "prompt_version": "v1", "commit": "abc1234" },
+    "calls": [],
+    "called_by": [{ "source": "app.py::main", "confidence": "ambiguous" }],
+    "rank": 0.1,
+    "is_entry_point": false
+  }
+}
